@@ -1,7 +1,7 @@
 /** The website is plain files. This small program hands out the film in pieces, which iPhones insist on, and adds up what is pressed, one total per day. No address, name or identifier is read or kept. */
 import { tallinn } from '../data/hours';
 interface Env { ASSETS: { fetch(r: Request): Promise<Response> }; DB?: { prepare(q: string): { bind(...v: unknown[]): { run(): Promise<unknown> } } } }
-const WHAT = ['open', 'reserve', 'phone', 'email', 'directions', 'enquiry', 'category', 'instagram', 'facebook', 'language-et', 'language-en', 'nav-menu', 'nav-restaurant', 'nav-groups', 'nav-contact'];
+const WHAT = ['open', 'reserve', 'phone', 'email', 'directions', 'events', 'category', 'instagram', 'facebook', 'language-et', 'language-en', 'nav-menu', 'nav-restaurant', 'nav-groups', 'nav-contact'];
 const DETAIL = ['', 'home', 'menu', 'groups', 'privacy', 'lost', 'bar', 'panel', 'hero', 'contact', 'closing', 'foot', 'eelroad', 'supid', 'kala', 'liha', 'koogiviljad', 'magustoidud'];
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|monitor|curl|wget|python|facebookexternalhit|whatsapp|telegram/i;
 /** The part of a file that was asked for. Cloudflare's own file server always sends the whole. */

@@ -1,39 +1,39 @@
 ---
-import Page from '../layouts/Page.astro'; import Photo from './Photo.astro'; import Book from './Book.astro';
+import Page from '../layouts/Page.astro'; import Photo from './Photo.astro'; import Book from './Book.astro'; import Banners from './Banners.astro'; import Oks from './Oks.astro'; import Ending from './Ending.astro';
 import { copy, pictured } from '../data/copy'; import type { Lang } from '../data/site'; import { menu, price } from '../data/menu';
 const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].menu; const dish = (p: string) => menu.flatMap((g) => g.dishes).find((d) => d.id === pictured[p]);
-let side = 0; const groups = menu.map((g) => ({ ...g, flip: g.photos.length ? side++ % 2 === 1 : false }));
 ---
 <Page lang={lang} page="menu">
-  <div class="menu paper">
-    <header><h1>{t.h}</h1><p>{t.euro} {t.allergy}</p></header>
-    <nav class="cats" aria-label={t.parts} data-cats><div class="wrap"><button type="button" aria-expanded="false" aria-controls="osad" data-cat-open><span data-cat-now>{menu[0][lang]}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.500 6 6 6-6"/></svg></button><ul id="osad">{menu.map((g) => <li><a href={`#${g.id}`} data-cat={g.id} data-count="category" data-at={g.id}>{g[lang]}</a></li>)}</ul></div></nav>
-    {groups.map((g) => <section id={g.id} class:list={['wrap', g.photos.length ? 'pic' : 'plain', { flip: g.flip }]} aria-labelledby={`${g.id}-h`} data-group>
-      <div class="list"><h2 id={`${g.id}-h`}>{g[lang]} <span class="zh" lang="zh" aria-hidden="true">{g.zh}</span></h2>
+  <section class="head oak" data-fall=".6"><Oks kind="oks" side="left" class="m1" first /><Oks kind="kobar" side="right" class="m2" first slow={3} /><h1>{t.h}</h1><Banners lang={lang} here /></section>
+  <div class="menu rice" data-fall=".16">
+    <nav class="cats" aria-label={t.parts} data-cats><ul>{menu.map((g) => <li><a href={`#${g.id}`} data-cat={g.id} data-count="category" data-at={g.id}><span class="zh" lang="zh" aria-hidden="true">{g.zh}</span>{g[lang]}</a></li>)}</ul></nav>
+    <p class="note">{t.euro} {t.allergy}</p>
+    {menu.map((g) => <section id={g.id} aria-labelledby={`${g.id}-h`} data-group>
+      <p class="tall zh" lang="zh" aria-hidden="true"><span>{g.zh}</span></p>
+      <div class="list"><h2 id={`${g.id}-h`}>{g[lang]}</h2>
         <ul>{g.dishes.map((d) => <li id={d.id}><h3>{d[lang].name}</h3>{d.zh && <span class="zh" lang="zh">{d.zh}</span>}{d[lang].text && <p>{d[lang].text}</p>}<b class="num">{price(d.price, lang)}</b></li>)}</ul></div>
-      {g.photos.length > 0 && <div class="photos">{g.photos.map((p, i) => <figure><Photo name={p} lang={lang} sizes="(max-width: 900px) 100vw, 42vw" first={g.id === 'eelroad' && i === 0} />{dish(p) && <figcaption>{t.shown}: {dish(p)![lang].name}</figcaption>}</figure>)}</div>}
+      <div class="photos">{g.photos.map((p) => <figure data-in="pilt"><div class="cut"><Photo name={p} lang={lang} sizes="(max-width: 900px) 100vw, 34vw" /></div>{dish(p) && <figcaption>{t.shown}: {dish(p)![lang].name}</figcaption>}</figure>)}</div>
     </section>)}
-    <aside class="wrap"><h2>{t.allergyH}</h2><p>{t.allergy}</p><div class="acts"><Book lang={lang} at="menu" /></div></aside>
+    <aside data-in><h2>{t.allergyH}</h2><p>{t.allergy}</p><Book lang={lang} at="menu" /></aside>
   </div>
+  <Ending lang={lang} />
 </Page>
 <style>
-  .menu{padding-bottom:var(--gap)}header{padding:clamp(30px,3.400vw,54px) var(--gut) clamp(20px,2vw,30px);max-width:calc(var(--wide) + var(--gut)*2);margin:0 auto;display:flex;align-items:baseline;gap:10px clamp(28px,4vw,70px);flex-wrap:wrap}h1{font-size:clamp(42px,4.700vw,76px);color:var(--wine)}header p{color:var(--mute);font-size:15.500px;max-width:none}
-  .cats{position:sticky;top:var(--bar);z-index:30;background:var(--paper);border-block:1px solid var(--rule)}.cats .wrap{padding:0 var(--gut);max-width:calc(var(--wide) + var(--gut)*2)}.cats ul{display:flex;gap:clamp(18px,2.500vw,44px);margin-left:-2px}.cats a{position:relative;display:block;padding:14px 2px;font-weight:500;font-size:16px;text-decoration:none;white-space:nowrap}.cats a::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--red);transform:scaleX(0);transition:transform .3s var(--ease)}.cats a[aria-current]{color:var(--wine)}.cats a[aria-current]::after{transform:none}@media(hover:hover){.cats a:hover{color:var(--red)}}.cats button{display:none}
-  section{padding:clamp(44px,5vw,88px) var(--gut) 0;max-width:calc(var(--wide) + var(--gut)*2);scroll-margin-top:calc(var(--bar) + 36px)}
-  .pic{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5.200vw,96px)}.pic.flip{grid-template-columns:5fr 7fr}.flip .list{order:2}
-  .plain ul{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,5.200vw,96px)}.plain li{align-content:start}
-  h2{color:var(--wine);margin-bottom:clamp(10px,1.200vw,20px)}h2 .zh{font-size:.42em;color:var(--red);white-space:nowrap;margin-left:.3em;letter-spacing:.08em}
-  li[id]{display:grid;grid-template-columns:1fr 2.600em;column-gap:20px;padding:15px 0;border-top:1px solid var(--rule);scroll-margin-top:calc(var(--bar) + 80px)}li h3{font:600 17.500px/1.400 var(--text);text-wrap:wrap}li .zh{grid-column:1;font-size:14.500px;line-height:1.500;color:#7d5a50}li p{grid-column:1;color:var(--mute);font-size:16px;line-height:1.500}li b{grid-column:2;grid-row:1;text-align:right;font-weight:600;font-size:18px;line-height:1.360}li:target{background:linear-gradient(90deg,rgba(183,146,90,.26),rgba(183,146,90,0));box-shadow:-14px 0 0 rgba(183,146,90,.26)}
-  .photos{display:grid;gap:clamp(24px,2.600vw,44px);align-content:start}figure{margin:0}.photos :global(img){width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}figcaption{font-size:14.500px;color:var(--mute);margin-top:9px}
-  .flip .photos :global(img),#liha .photos :global(img){aspect-ratio:1/1}
-  aside{padding:var(--gap) var(--gut) 0;max-width:calc(var(--wide) + var(--gut)*2)}aside h2{font-size:var(--h3);margin-bottom:8px}aside .acts{margin-top:22px}
-  @media(max-width:1100px) and (min-width:901px){.cats ul{gap:16px}.cats a{font-size:15px}}
+  .head{position:relative;overflow:clip;padding:clamp(48px,5.600vw,96px) var(--gut) 0}h1{position:relative;z-index:3;text-align:center;font-size:clamp(62px,11vw,190px);line-height:.95;margin-bottom:clamp(30px,3.600vw,60px)}.head :global(.m1){width:clamp(240px,28vw,520px);left:-5vw;top:-2vw}.head :global(.m2){width:clamp(230px,24vw,450px);right:-3vw;top:-3vw}
+  .menu{padding-bottom:var(--gap)}.note{max-width:none;text-align:center;color:var(--mute);font-size:15.500px;padding:26px var(--gut) 0}
+  .cats{position:sticky;top:var(--bar);z-index:30;background:var(--oak),var(--night);color:var(--ivory);--focus:#ffd9a0;border-bottom:1px solid var(--line)}.cats ul{display:flex;justify-content:safe center;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.cats ul::-webkit-scrollbar{display:none}.cats li{flex:none}.cats{transition:opacity .35s,visibility 0s}:global(.js) .cats{margin-bottom:-64px}:global(.js) .cats:not(:global(.stuck)){opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}.cats li+li{border-left:1px solid rgba(224,189,134,.22)}
+  .cats a{position:relative;display:grid;justify-items:center;gap:1px;padding:10px clamp(16px,2.400vw,42px) 13px;font-weight:500;font-size:15px;line-height:1.300;text-decoration:none;white-space:nowrap;transition:background .4s}.cats .zh{font-size:19px;letter-spacing:.08em;color:var(--gold)}.cats a::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;margin-left:-5px;background:var(--gold);transform:rotate(45deg) scale(0);transition:transform .35s var(--ease)}.cats a[aria-current]{background:linear-gradient(rgba(148,50,50,.85),rgba(98,20,20,.9))}.cats a[aria-current]::after{transform:rotate(45deg)}@media(hover:hover){.cats a:hover{background:rgba(148,50,50,.5)}}.cats a:focus-visible{outline-offset:-4px}
+  .menu>section{max-width:calc(var(--wide) + var(--gut)*2);margin:0 auto;padding:clamp(56px,6.400vw,112px) var(--gut) 0;display:grid;grid-template-columns:clamp(84px,9vw,150px) minmax(0,1fr) minmax(0,33%);gap:clamp(24px,4.600vw,84px);scroll-margin-top:calc(var(--bar) + 34px)}
+  .tall{max-width:none}.tall span{position:sticky;top:calc(var(--bar) + 110px);display:block;writing-mode:vertical-rl;font-size:clamp(58px,6.600vw,112px);line-height:1;letter-spacing:.08em;color:var(--red)}
+  .menu h2{font-size:clamp(31px,3.300vw,56px);color:var(--wine)}.list h2{padding-bottom:18px;border-bottom:1px solid var(--wine)}
+  li[id]{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:22px;padding:17px 0;border-bottom:1px solid var(--rule);scroll-margin-top:calc(var(--bar) + 86px)}li h3{font:600 17.500px/1.400 var(--text);text-wrap:wrap}li[id] .zh{grid-column:1;font-size:15.500px;line-height:1.500;color:var(--red)}li p{grid-column:1;color:var(--mute);font-size:16px;line-height:1.500}li b{grid-column:2;grid-row:1/4;align-self:center;text-align:right;font:400 27px/1 var(--title);color:var(--wine)}li:target{background:linear-gradient(90deg,rgba(224,189,134,.42),rgba(224,189,134,0));box-shadow:-16px 0 0 rgba(224,189,134,.42)}
+  .photos{display:grid;gap:clamp(26px,2.800vw,48px);align-content:start}.photos figure{margin:0}.cut{overflow:hidden;box-shadow:0 0 0 9px #1f0b0a,0 0 0 10px #5a322c,0 26px 50px rgba(59,15,16,.28);margin:10px}.cut :global(img){width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform 1.700s var(--ease)}:global(.js) figure:not(:global(.seen)) .cut :global(img){transform:scale(1.200)}:global(.js) .photos figure{transform:none;opacity:1}.cut{background:#1f0b0a}figcaption{font-size:14.500px;color:var(--mute);margin:20px 10px 0}
+  aside{text-align:center;max-width:640px;margin:var(--gap) auto 0;padding:0 var(--gut)}aside h2{font-size:clamp(24px,2.200vw,36px)}aside p{margin:12px auto 26px}
   @media(max-width:900px){
-    header{padding-top:24px}section,.pic,.pic.flip{grid-template-columns:1fr;scroll-margin-top:calc(var(--bar) + 30px)}.pic{gap:20px}.pic .photos{order:-1}.photos{grid-template-columns:1fr;margin:0 calc(var(--gut)*-1)}.photos figure+figure{display:none}.photos :global(img),.flip .photos :global(img),#liha .photos :global(img){aspect-ratio:4/3}figcaption{padding:0 var(--gut)}.plain ul{grid-template-columns:1fr}
-    li[id]{column-gap:14px;padding:14px 0}
-  }
-  @media(max-width:700px){
-    .cats .wrap{padding:0}:global(.js) .cats button{display:flex;width:100%;min-height:52px;align-items:center;justify-content:space-between;padding:0 var(--gut);font-weight:600}.cats svg{width:24px;height:24px;fill:none;stroke:var(--red);stroke-width:1.700;transition:rotate .25s}.cats [aria-expanded=true] svg{rotate:180deg}
-    .cats ul{flex-wrap:wrap;gap:0 20px;padding:0 var(--gut)}:global(.js) .cats ul{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);border-block:1px solid var(--rule);box-shadow:0 22px 40px rgba(59,15,16,.18);padding:6px var(--gut) 12px}:global(.js) .cats .open ul{display:block}:global(.js) .cats a{padding:13px 0;font-size:17px}:global(.js) .cats a::after{display:none}:global(.js) .cats a[aria-current]{color:var(--red);font-weight:600}
+    .head{padding-top:clamp(92px,27vw,220px)}h1{font-size:clamp(58px,18.500vw,150px);margin-bottom:22px}.head :global(.m1){width:56vw;left:-19vw;top:-4px}.head :global(.m2){width:44vw;right:-15vw;top:-14px}
+    .cats a{padding:9px 16px 12px;font-size:14.500px}.cats .zh{font-size:17px}.note{padding-top:22px;text-align:left;font-size:15px}
+    .menu>section{display:block;position:relative;padding-top:52px;scroll-margin-top:calc(var(--bar) + 50px)}.photos{margin:0 calc(var(--gut)*-1) 26px;display:block}.photos figure+figure{display:none}.menu>section{display:flex;flex-direction:column}.photos{order:-1}.cut{margin:0;box-shadow:0 -8px #1f0b0a,0 8px #1f0b0a}.cut :global(img){aspect-ratio:1/1}figcaption{margin:18px var(--gut) 0}
+    .tall{position:absolute;z-index:2;left:var(--gut);top:44px;background:linear-gradient(#8f2f2f,#5d1414);box-shadow:0 0 0 1px #c9785c,0 12px 26px rgba(27,7,6,.5);padding:22px 13px 16px}.tall span{position:static;font-size:clamp(34px,9.600vw,60px);color:#fff0dc;letter-spacing:.1em}.menu h2{font-size:clamp(31px,9vw,60px)}
+    li[id]{column-gap:14px;padding:15px 0}
   }
 </style>

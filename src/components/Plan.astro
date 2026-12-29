@@ -6,10 +6,10 @@ const sx = 0.4734965, kx = 111320 * Math.cos((59.44 * Math.PI) / 180); const at 
 const sights = [[{ et: 'Oleviste kirik', en: 'St Olaf’s Church' }, 59.4413, 24.74796], [{ et: 'Raekoja plats', en: 'Town Hall Square' }, 59.4373, 24.74525], [{ et: 'Paks Margareeta', en: 'Fat Margaret' }, 59.44259, 24.74959], [{ et: 'Balti jaam', en: 'Baltic Station' }, 59.44093, 24.73969], [{ et: 'Aleksander Nevski katedraal', en: 'Alexander Nevsky Cathedral' }, 59.43575, 24.7394], [{ et: 'Viru väravad', en: 'Viru Gate' }, 59.43625, 24.75035]] as const;
 const streets = [['Pikk', 1262, 1262, -58], ['Lai', 1089, 1183, -66], ['Vene', 1349, 1641, -62], ['Uus', 1576, 959, -89], ['Sulevimägi', 1441, 1058, -59], ['Olevimägi', 1499, 1101, -35], ['Rannamäe tee', 1371, 569, -28], ['Viru', 1743, 1977, -6], ['Aia', 1780, 1742, 85]] as const;
 ---
-<section class="plan dark" id="kontakt">
+<section class="plan dark" id="kontakt" data-fall=".3">
   <div class="map" role="group" aria-label={t.map} data-map data-c={at(facts.lat, facts.lon)}>
     <noscript><img src="/map/vanalinn.svg" alt="" width="3072" height="2304" /></noscript>
-    <div class="tags" aria-hidden="true">{streets.map(([n, X, Y, r]) => <span class="st" data-at={`${X} ${Y}`} style={`--r:${r}deg`}>{n}</span>)}{sights.map(([n, la, lo]) => <span class="si" data-at={at(la, lo)}>{n[lang]}</span>)}<span class="pin" data-at={at(facts.lat, facts.lon)}><i></i><b>Chedi</b></span></div>
+    <div class="tags" aria-hidden="true">{streets.map(([n, X, Y, r]) => <span class="st" data-at={`${X} ${Y}`} style={`--r:${r}deg`}>{n}</span>)}{sights.map(([n, la, lo]) => <span class="si" data-at={at(la, lo)}>{n[lang]}</span>)}<span class="pin" data-at={at(facts.lat, facts.lon)}><em></em><em></em><i></i><b>Chedi</b></span></div>
     <div class="zoom"><button type="button" aria-label={t.zoomIn} data-zoom=".62"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" aria-label={t.zoomOut} data-zoom="1.610"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
     <a class="osm" href="https://www.openstreetmap.org/copyright" {...x}>{t.osm}</a>
   </div>
@@ -24,15 +24,15 @@ const streets = [['Pikk', 1262, 1262, -58], ['Lai', 1089, 1183, -66], ['Vene', 1
   </div>
 </section>
 <style>
-  .plan{display:grid;grid-template-columns:7fr 5fr;background:var(--oxblood)}
-  .map{position:relative;overflow:hidden;min-height:clamp(480px,46vw,760px);background:#1c0504;touch-action:pan-y;cursor:grab;user-select:none}.map:global(.held){cursor:grabbing}.map :global(svg.ground),.map noscript img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .tags>*{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none}.st{font-size:13px;font-weight:500;color:#e3b9a8;transition:opacity .3s}.si{font:400 17px/1.200 var(--title);color:#ffe9dc;text-shadow:0 0 8px #1c0504,0 0 4px #1c0504}
-  .pin{display:block}.pin i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;background:var(--ivory);transform:rotate(45deg);box-shadow:0 0 0 7px rgba(244,236,224,.22)}.pin b{position:absolute;right:24px;top:-19px;font:400 30px/1.200 var(--title);color:#fff;text-shadow:0 0 10px #1c0504,0 0 5px #1c0504}
+  .plan{scroll-margin-top:calc(var(--bar) - 1px);display:grid;grid-template-columns:7fr 5fr;background:var(--oak),var(--oxblood)}
+  .map:not(:global(.near)) .si{opacity:0}.map{position:relative;overflow:hidden;min-height:clamp(560px,52vw,900px);box-shadow:inset 0 0 120px #120302;background:#1c0504;touch-action:pan-y;cursor:grab;user-select:none}.map:global(.held){cursor:grabbing}.map :global(svg.ground),.map noscript img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tags>*{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none}.st{font-size:13px;font-weight:500;color:#e3b9a8;transition:opacity .3s}.si{font:400 17px/1.200 var(--title);color:#ffe9dc;transition:opacity .4s;text-shadow:0 0 8px #1c0504,0 0 4px #1c0504}
+  .pin{display:block}.pin em{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border:1px solid var(--gold);transform:rotate(45deg) scale(.1);opacity:0}.map:global(.near) .pin em{animation:ring 3.400s infinite}.map:global(.near) .pin em+em{animation-delay:1.700s}@keyframes ring{0%{opacity:.9;transform:rotate(45deg) scale(.16)}100%{opacity:0;transform:rotate(45deg) scale(1.250)}}.pin i,.pin b{transition:scale .6s var(--ease),opacity .5s}.map:not(:global(.near)) .pin b{opacity:0}:global(html:not(.js)) .pin b{opacity:1}.pin i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;background:var(--ivory);transform:rotate(45deg);box-shadow:0 0 0 7px rgba(244,236,224,.22)}.pin b{position:absolute;right:24px;top:-19px;font:400 30px/1.200 var(--title);color:#fff;text-shadow:0 0 10px #1c0504,0 0 5px #1c0504}
   .zoom{position:absolute;right:16px;top:16px;display:grid;gap:8px}.zoom button{width:48px;height:48px;display:grid;place-items:center;background:var(--ivory);color:var(--wine)}.zoom svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.700;fill:none}:global(html:not(.js)) :is(.zoom,.tags){display:none}
   .osm{position:absolute;left:0;bottom:0;font-size:12.500px;line-height:1.300;padding:7px 10px;background:rgba(28,5,4,.86);color:#f0d9cf;text-decoration:none}
-  .side{padding:clamp(44px,5vw,84px) var(--side) clamp(44px,5vw,84px) clamp(28px,4.200vw,72px);align-self:center;max-width:860px}.side>p{margin:18px 0 26px;color:#ecd9cb}
+  .side{padding:clamp(44px,5vw,84px) var(--side) clamp(44px,5vw,84px) clamp(28px,4.200vw,72px);align-self:center;max-width:860px}.side h2{font-size:clamp(33px,3.600vw,62px)}.side>p{margin:18px 0 26px;color:#ecd9cb}
   dl{margin-top:clamp(26px,2.600vw,42px)}dl>div{display:grid;grid-template-columns:9.500em 1fr;gap:4px 16px;padding:13px 0;border-top:1px solid rgba(211,176,124,.32)}dt{color:var(--gold)}dd{margin:0}dd a{padding:3px 0}.now{display:block;font-weight:600}.now:empty{display:none}li{white-space:nowrap}li span{display:inline-block;min-width:5.300em}.ways{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:4px}
   @media(max-width:1180px) and (min-width:901px){dl>div{grid-template-columns:1fr;gap:2px;padding:10px 0}}
-  @media(max-width:900px){.plan{grid-template-columns:1fr}.map{order:2;min-height:0;height:min(400px,70svh)}.side{max-width:none;padding:var(--gap) var(--gut)}dl>div{grid-template-columns:8.500em 1fr}.pin b{font-size:26px}}
+  @media(max-width:900px){.plan{grid-template-columns:1fr}.map{min-height:0;height:min(128vw,66svh)}.side{max-width:none;padding:var(--gap) var(--gut)}dl>div{grid-template-columns:8.500em 1fr}.pin b{font-size:26px}}
   @media(max-width:480px){dl>div{grid-template-columns:1fr;gap:2px}.ways a,dd a{padding:8px 0;display:inline-block}}
 </style>

@@ -1,26 +1,37 @@
 ---
-import Page from '../layouts/Page.astro'; import Photo from './Photo.astro';
+/** For larger parties. One address, written large, and nothing to fill in. */
+import Page from '../layouts/Page.astro'; import Photo from './Photo.astro'; import Oks from './Oks.astro'; import Ending from './Ending.astro';
 import { copy } from '../data/copy'; import { facts, type Lang } from '../data/site';
-const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].groups; const f = t.form;
+const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].groups;
 ---
 <Page lang={lang} page="groups">
-  <section class="top dark"><div class="text"><h1>{t.page}</h1><p>{t.lead}</p><ul>{t.list.map((x) => <li>{x}</li>)}</ul></div><Photo name="suur-laud" lang={lang} sizes="(max-width: 900px) 100vw, 62vw" first /></section>
-  <section class="ask ivory sec" id="paring"><div class="wrap">
-    <div class="text"><h2>{f.h}</h2><p>{f.p}</p><p class="or">{f.rather}<a href={`tel:${facts.tel}`} data-count="phone">{facts.phone}</a><a href={`mailto:${facts.email}`} data-count="email">{facts.email}</a></p></div>
-    <form action={`mailto:${facts.email}`} method="post" enctype="text/plain" data-enquiry data-to={facts.email} data-words={JSON.stringify({ subject: f.subject, hello: f.hello, copied: f.copied, failed: f.failed, need: f.need })} novalidate>
-      <label>{f.kind}<select name="kind" data-label={f.kind}>{f.kinds.map((k) => <option>{k}</option>)}</select></label>
-      <label>{f.date}<input type="date" name="date" data-label={f.date} required /></label>
-      <label>{f.guests}<input type="number" name="guests" min="1" max="999" inputmode="numeric" data-label={f.guests} required /></label>
-      <label class="wide">{f.notes}<textarea name="notes" rows="4" data-label={f.notes}></textarea></label>
-      <div class="acts wide"><button class="btn" type="submit" data-count="enquiry">{f.go}</button><button class="more" type="button" data-copy>{f.copy}</button></div>
-      <p class="say wide" role="status" data-say></p>
-    </form>
-  </div></section>
+  <section class="top dark" data-fall=".7">
+    <Photo name="must-laud" lang={lang} sizes="100vw" class="back" first widths={[640, 1000, 1500, 2100, 2800]} />
+    <Oks kind="kobar" side="right" class="g1" first />
+    <div class="text"><h1>{t.page}</h1><p data-in>{t.lead}</p></div>
+  </section>
+  <section class="ask oak" data-fall=".5">
+    <Oks kind="oks" side="left" class="g2" slow={2} />
+    <ul class="kinds">{t.list.map((x) => <li data-in>{x}</li>)}</ul>
+    <div class="card" data-in>
+      <h2>{t.write}</h2>
+      <a class="mail" href={`mailto:${facts.events}`} data-count="events">{facts.events}</a>
+      <p>{t.what}</p>
+      <div class="acts"><a class="btn" href={`mailto:${facts.events}`} data-count="events">{t.write}</a><button class="btn line" type="button" data-copy={facts.events} data-done={t.copied} data-failed={t.failed}>{t.copy}</button></div>
+      <p class="call">{t.call} <a href={`tel:${facts.tel}`} data-count="phone">{facts.phone}</a></p><p class="sr" role="status" data-copy-say></p>
+    </div>
+  </section>
+  <div class="lit" aria-hidden="true"></div>
+  <section class="share"><Photo name="suur-laud" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" /><Photo name="jagamine" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" /></section>
+  <Ending lang={lang} />
 </Page>
 <style>
-  .top{display:grid;grid-template-columns:5fr 7fr}.top .text{align-self:center;padding:var(--gap) clamp(28px,4vw,72px) var(--gap) var(--side)}.top h1{font-size:clamp(42px,4.700vw,80px)}.top p{margin:18px 0 26px;font-size:18px;color:#eadfce}.top li{padding:11px 0;border-top:1px solid rgba(211,176,124,.35);font:400 clamp(20px,1.700vw,26px)/1.300 var(--title)}.top :global(img){width:100%;height:100%;min-height:clamp(420px,46vw,760px);object-fit:cover}
-  .ask .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5.600vw,100px)}.ask p{margin-top:16px}.or a{display:block;width:fit-content;padding:5px 0;font-weight:600}
-  form{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 24px;align-content:start}form label:first-child,.wide{grid-column:1/-1}label{display:grid;gap:7px;font-weight:600;font-size:15px}input,select,textarea{width:100%;min-height:52px;padding:12px 14px;border:1px solid #8a7466;border-radius:0;background:#fffdf9;font-weight:400;font-size:17px;appearance:none;-webkit-appearance:none}select{background:#fffdf9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23943232' stroke-width='1.700'%3E%3Cpath d='m6 9.500 6 6 6-6'/%3E%3C/svg%3E") right 12px center/24px no-repeat;padding-right:46px}[aria-invalid=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}.say{font-weight:600;color:var(--wine);margin:0!important;min-height:1.700em}:global(html:not(.js)) [data-copy]{display:none}
-  @media(max-width:900px){.top,.ask .wrap{grid-template-columns:1fr}.top .text{padding:44px var(--gut) 34px}.top :global(img){min-height:0;height:min(74vw,520px);order:-1}}
-  @media(max-width:420px){form{grid-template-columns:1fr}}
+  section{position:relative;overflow:clip}
+  .top{height:clamp(480px,82svh,860px);display:grid;align-items:end;isolation:isolate;text-align:center}.top :global(.back){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(27,7,6,.5),rgba(27,7,6,.05) 34%,rgba(27,7,6,.94))}.top .text{position:relative;z-index:3;padding:0 var(--gut) clamp(40px,5vw,80px)}.top p{margin:16px auto 0;font:400 clamp(18px,1.600vw,25px)/1.450 var(--title);max-width:44ch}.top :global(.g1){width:clamp(270px,30vw,560px);right:-3vw;top:-3vw}
+  .ask{padding:var(--gap) var(--gut)}.ask :global(.g2){width:clamp(280px,32vw,580px);left:-7vw;top:-2vw}
+  .kinds{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(26px,4vw,72px);margin-bottom:clamp(44px,5vw,80px);font:400 clamp(22px,2vw,32px)/1.300 var(--title)}.kinds li+li::before{content:"";display:inline-block;width:8px;height:8px;margin-right:clamp(26px,4vw,72px);background:var(--gold);transform:rotate(45deg);vertical-align:.18em}
+  .card{position:relative;z-index:3;max-width:980px;margin:auto;text-align:center;padding:clamp(48px,5.600vw,96px) clamp(20px,4vw,70px);background:linear-gradient(#8f2f2f,#641717);box-shadow:0 0 0 1px #c9785c,0 0 0 11px #220a09,0 0 0 12px #5a322c,0 50px 90px rgba(0,0,0,.6)}.card::before{content:"";position:absolute;inset:14px;border:1px solid rgba(255,220,180,.35);pointer-events:none}.card>*{position:relative}
+  .card h2{font-size:clamp(28px,3vw,50px)}.mail{display:inline-block;margin:20px 0 14px;font:400 clamp(29px,6vw,86px)/1.150 var(--title);color:#ffe8c8;text-decoration-color:var(--gold);text-decoration-thickness:1px;white-space:nowrap}.card p{margin-inline:auto;max-width:46ch}.card .acts{justify-content:center;margin:28px 0 20px}.card .btn:not(.line){background:#fff3e4;color:var(--wine)}.card .btn:not(.line)::before{border-color:rgba(98,20,20,.3)}.call a{font-weight:600;padding:8px 0;white-space:nowrap}
+  .share{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#1a0a09;padding:0 12px 12px}.share :global(img){width:100%;height:clamp(320px,40vw,680px);object-fit:cover}
+  @media(max-width:900px){.top{height:min(86svh,760px)}.top :global(.g1){width:70vw;right:-18vw;top:-20px}.ask{padding-top:clamp(170px,46vw,300px)}.ask :global(.g2){width:84vw;left:-24vw;top:-14px}.kinds{display:grid;justify-items:center;gap:0;font-size:25px}.kinds li+li::before{display:block;margin:10px auto;width:7px;height:7px}.kinds li{text-align:center}.card{margin-inline:2px}.share{grid-template-columns:1fr}.share :global(img){height:78vw}.card .acts :global(.btn){flex:1 1 200px}}
 </style>

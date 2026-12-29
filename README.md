@@ -7,7 +7,7 @@ Astro, in Estonian and English, on Cloudflare. The pages are plain files; a smal
 Everything a manager changes is in two files. On GitHub open the file, press the pencil, change it and press **Commit changes**. The website is rebuilt by itself in a few minutes. If something is written wrongly, the build stops and the website stays as it was.
 
 - `content/menu.json`: one line per dish. The price is a plain number without a euro sign. Both languages, the turning table and the page addresses use this one line.
-- `content/restaurant.json`: address, phone, email, booking links, weekly hours and holidays.
+- `content/restaurant.json`: address, phone, email, the address for groups, booking links, weekly hours and holidays.
 
 A holiday goes into `"holidays"`:
 
@@ -21,7 +21,7 @@ A holiday goes into `"holidays"`:
 ## Where things are
 
 - `src/data/copy.ts`: all texts in both languages, and descriptions of the photographs
-- `src/components/`: Bar, Hero, Table, Plan (map), Foot, Book (the booking button), Photo, and one file per page
+- `src/components/`: Doors (between the pages), Bar with the hanging sign, Hero, Table, Banners (the six parts of the menu), Screen (the folding screen), Plan (map), Ending, Foot, Oks (the cherry branches), Book (the booking button), Photo, and one file per page
 - `src/styles/global.css`: colours, sizes and spacing
 - `src/assets/photos/`: original photographs, 2800 px. The sizes for phones and computers are made during the build
 - `src/scripts/`: what moves. Every page reads and works without it
@@ -38,4 +38,4 @@ chedi.ee is not connected. On the day it moves, after the owner has said yes: ad
 
 `src/worker/index.ts` counts page openings and button presses per day in the D1 database `chedi-website`. There are no cookies, no addresses and no identifiers.
 
-Map data © OpenStreetMap contributors (ODbL). Fonts: Philosopher, Montserrat, Noto Serif (OFL). Two icons from Feather (MIT). Photographs by R. Kooskora.
+Map data © OpenStreetMap contributors (ODbL). Fonts: Philosopher, Montserrat, Noto Serif (OFL). Two icons from Feather (MIT). Photographs by R. Kooskora and from Chedi's earlier shoots.

@@ -1,52 +1,59 @@
 ---
-import Page from '../layouts/Page.astro'; import Hero from './Hero.astro'; import Table from './Table.astro'; import Plan from './Plan.astro'; import Photo from './Photo.astro'; import Book from './Book.astro';
-import { copy } from '../data/copy'; import { paths, route, type Lang } from '../data/site'; import { menu, count } from '../data/menu';
+import Page from '../layouts/Page.astro'; import Hero from './Hero.astro'; import Table from './Table.astro'; import Plan from './Plan.astro'; import Photo from './Photo.astro'; import Banners from './Banners.astro'; import Screen from './Screen.astro'; import Oks from './Oks.astro'; import Ending from './Ending.astro';
+import { copy } from '../data/copy'; import { facts, paths, type Lang } from '../data/site'; import { count } from '../data/menu';
 const { lang } = Astro.props as { lang: Lang }; const t = copy[lang];
 ---
 <Page lang={lang} page="home">
-  <Fragment slot="first"><script is:inline>(function(){var h=document.documentElement;try{if(location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches||sessionStorage.getItem('chedi-uks'))return;sessionStorage.setItem('chedi-uks','1');h.classList.add('arrive');setTimeout(function(){h.classList.remove('arrive')},1700)}catch(e){}})()</script><div class="doors" aria-hidden="true"><div class="pair l"><div class="leaf"><i></i><div class="leaf"><i></i></div></div></div><div class="pair r"><div class="leaf"><i></i><div class="leaf"><i></i></div></div></div></div></Fragment>
   <Hero lang={lang} />
 
-  <section class="idea ivory"><div class="text"><h2>{t.idea.h}</h2>{t.idea.p.map((p) => <p>{p}</p>)}</div><Photo name="vokk" lang={lang} sizes="(max-width: 900px) 100vw, 60vw" /></section>
+  <section class="idea oak" data-fall=".5">
+    <Oks kind="oks" side="left" class="i1" />
+    <h2 aria-label={t.idea.h} data-words>{t.idea.h.split(' ').map((w) => <span aria-hidden="true">{w} </span>)}</h2>
+    <div class="three">
+      <p data-in>{t.idea.p[0]}</p>
+      <figure class="win" data-win><div class="pic"><video muted loop playsinline preload="none" data-still="/film/klipp-vokk.webp" data-clip="/film/klipp-vokk.mp4" aria-label={t.idea.film}></video></div><i class="sh a" aria-hidden="true"></i><i class="sh b" aria-hidden="true"></i></figure>
+      <p data-in>{t.idea.p[1]}</p>
+    </div>
+  </section>
+  <div class="lit" aria-hidden="true"></div>
 
   <Table lang={lang} />
 
-  <section class="carte paper"><div class="wrap">
-    <figure><Photo name="laud-ylalt" lang={lang} sizes="(max-width: 900px) 100vw, 55vw" /></figure>
-    <div class="text"><h2>{t.menu.intro}</h2><p>{t.menu.p(count)}</p><ul>{menu.map((g) => <li><a href={`${paths.menu[lang]}#${g.id}`} data-count="category" data-at={g.id}>{g[lang]}</a></li>)}</ul><a class="more" href={paths.menu[lang]} data-count="nav-menu">{t.seeMenu}</a></div>
+  <section class="carte rice" data-fall=".25"><div class="wrap">
+    <div class="top"><h2>{t.menu.intro}</h2><div data-in><p>{t.menu.p(count)}</p><a class="btn" href={paths.menu[lang]} data-doors data-count="nav-menu">{t.seeMenu}</a></div></div>
+    <Banners lang={lang} />
   </div></section>
 
-  <section class="room dark" id="restoran">
-    <Photo name="saal" lang={lang} sizes="100vw" class="big" widths={[640, 1000, 1500, 2100, 2800]} />
-    <div class="low"><div class="text"><h2>{t.room.h}</h2><p>{t.room.p}</p></div><Photo name="nikerdus" lang={lang} sizes="(max-width: 900px) 46vw, 26vw" class="tall" /><Photo name="kirsilaud" lang={lang} sizes="(max-width: 900px) 54vw, 34vw" class="near" /></div>
+  <section class="room oak" id="restoran" data-fall=".7">
+    <Oks kind="kobar" side="right" class="r1" slow={2} />
+    <div class="say"><h2>{t.room.h}</h2><p data-in>{t.room.p}</p></div>
+    <Screen lang={lang} />
   </section>
 
-  <section class="party ivory"><div class="wrap"><div class="text"><h2>{t.groups.h}</h2><p>{t.groups.p}</p><a class="btn" href={paths.groups[lang]} data-count="nav-groups">{t.groups.send}</a></div><Photo name="jagamine" lang={lang} sizes="(max-width: 900px) 100vw, 58vw" /></div></section>
+  <section class="party" data-fall=".8">
+    <Photo name="volvid" lang={lang} sizes="100vw" class="back" widths={[700, 1100, 1600, 2048]} />
+    <Oks kind="oks" side="right" class="p1" slow={4} />
+    <div class="text" data-in><h2>{t.groups.h}</h2><p>{t.groups.p}</p><a class="mail" href={`mailto:${facts.events}`} data-count="events">{facts.events}</a><a class="btn" href={paths.groups[lang]} data-doors data-count="nav-groups">{t.groups.more}</a></div>
+  </section>
 
   <Plan lang={lang} />
-
-  <section class="close dark"><Photo name="puu-ja-laud" lang={lang} sizes="100vw" widths={[640, 1000, 1400, 1868]} /><div class="text"><h2>{t.end.h}</h2><div class="acts"><Book lang={lang} at="closing" /><a class="more" href={route.google} target="_blank" rel="noopener" data-count="directions">{t.contact.route}</a></div></div></section>
+  <Ending lang={lang} />
 </Page>
 <style>
-  .text p{margin-top:18px}
-  .idea{display:grid;grid-template-columns:5fr 7fr;align-items:stretch}.idea .text{align-self:center;padding:var(--gap) clamp(28px,4.600vw,84px) var(--gap) var(--side)}.idea :global(img){width:100%;height:100%;min-height:clamp(420px,42vw,720px);max-height:820px;object-fit:cover}
-  .carte{padding:var(--gap) var(--gut)}.carte .wrap{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5.600vw,100px);align-items:center}.carte :global(img){width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}
-  .carte ul{margin:clamp(18px,2vw,30px) 0 12px;border-bottom:1px solid var(--rule)}.carte li a{display:block;padding:clamp(8px,.8vw,12px) 0;border-top:1px solid var(--rule);font:400 clamp(20px,1.700vw,27px)/1.300 var(--title);text-decoration:none;transition:padding .3s var(--ease),color .3s}@media(hover:hover){.carte li a:hover{padding-left:12px;color:var(--red)}}
-  .room{background:var(--oxblood)}.room .big,.room :global(.big){width:100%;height:clamp(380px,46vw,820px);object-fit:cover}
-  .low{display:grid;grid-template-columns:5fr 3fr 4fr;gap:clamp(16px,2.400vw,40px);padding:clamp(28px,3.400vw,56px) var(--gut) var(--gap);max-width:calc(var(--wide) + var(--gut)*2);margin:0 auto;align-items:start}.low .text{padding-right:clamp(0px,2vw,40px);align-self:center}.low p{color:#ecd9cb}.low :global(img){width:100%;object-fit:cover}.low :global(.tall){aspect-ratio:3/4;height:auto}.low :global(.near){aspect-ratio:1/1;height:auto}
-  .party{padding:var(--gap) 0 var(--gap) var(--side)}.party .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,90px);align-items:center;max-width:none}.party .btn{margin-top:28px}.party :global(img){width:100%;height:clamp(360px,36vw,640px);object-fit:cover}
-  .close{position:relative;height:clamp(420px,44vw,720px);max-height:88svh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}.close :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.close::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(23,18,15,.94),rgba(23,18,15,.72) 38%,rgba(23,18,15,0) 72%)}.close .text{padding:0 var(--side) clamp(38px,4.600vw,80px)}.close h2{max-width:11em}.close .acts{margin-top:26px}
+  section{position:relative;overflow:clip}
+  .idea{padding:clamp(130px,13vw,250px) var(--gut) calc(var(--gap)*1.100)}.idea h2{position:relative;z-index:3;max-width:13em;margin:0 auto clamp(56px,6.600vw,112px);text-align:center;font-size:clamp(38px,6.800vw,116px)}.idea :global(.i1){width:clamp(270px,27vw,520px);left:-5vw;top:-2px}
+  .three{display:grid;grid-template-columns:1fr minmax(260px,min(27vw,430px)) 1fr;gap:clamp(48px,12.500vw,230px);align-items:center;max-width:1560px;margin:auto}.three p{max-width:29ch;font-size:18px}.three p:first-child{justify-self:end;text-align:right}
+  .win{position:relative;margin:0;aspect-ratio:608/1000;perspective:1300px;padding:12px;background:var(--oak),#1a0a09;box-shadow:inset 0 0 0 1px #5a322c,0 40px 90px rgba(0,0,0,.6)}.win .pic{height:100%;overflow:hidden}.win video{width:100%;height:100%;object-fit:cover}
+  .sh{position:absolute;inset-block:0;width:50%;background:var(--lat) 50% 50%/clamp(60px,5.400vw,92px) auto,linear-gradient(90deg,#a8471d,#ffd28a);border:9px solid #1a0a09;box-shadow:inset 0 0 0 1px #5a322c,inset 0 0 30px #140504;backface-visibility:visible}.sh.a{left:0;transform-origin:0 50%;transform:rotateY(calc(var(--o,1)*-116deg))}.sh.b{right:0;transform-origin:100% 50%;transform:rotateY(calc(var(--o,1)*116deg));background:var(--lat) 50% 50%/clamp(60px,5.400vw,92px) auto,linear-gradient(270deg,#a8471d,#ffd28a)}
+  .carte{padding:var(--gap) var(--gut)}.top{display:grid;grid-template-columns:7fr 5fr;gap:24px clamp(32px,6vw,110px);align-items:end;margin-bottom:clamp(40px,4.600vw,76px)}.top h2{color:var(--wine)}.top .btn{margin-top:20px}
+  .room{padding:var(--gap) 0 calc(var(--gap)*1.050);scroll-margin-top:calc(var(--bar) - 1px)}.say{position:relative;z-index:3;text-align:center;padding:0 var(--gut);margin-bottom:clamp(44px,5vw,84px)}.say p{margin:20px auto 0;font:400 clamp(18px,1.600vw,24px)/1.500 var(--title);max-width:46ch}.room :global(.r1){width:clamp(260px,25vw,480px);right:-3vw;top:-2vw}
+  .party{color:var(--ivory);min-height:clamp(560px,54vw,900px);display:grid;align-items:center;isolation:isolate;padding:var(--gap) var(--side)}.party :global(.back){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.party::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(44,8,8,.96),rgba(60,12,12,.82) 40%,rgba(60,12,12,.05) 78%)}.party .text{max-width:640px;position:relative;z-index:3}.party p{margin-top:18px}.party :global(.p1){width:clamp(300px,32vw,600px);right:-2vw;top:-2vw}
+  .mail{display:block;width:fit-content;margin:26px 0 24px;font:400 clamp(27px,3vw,50px)/1.2 var(--title);color:#ffe3bd;text-decoration-color:var(--gold)}
   @media(max-width:900px){
-    .idea,.carte .wrap,.party .wrap{grid-template-columns:1fr}.idea .text{padding:var(--gap) var(--gut) 34px}.idea :global(img){height:min(74vw,520px);min-height:0}
-    .carte{padding-top:0}.carte figure{margin:0 calc(var(--gut)*-1)}.carte :global(img){aspect-ratio:4/3}.carte .wrap{gap:36px}.carte li a{padding:11px 0;font-size:23px}
-    .room :global(.big){height:min(84vw,560px)}.low{grid-template-columns:46fr 54fr;gap:12px}.low .text{grid-column:1/-1;padding:12px 0 18px}.low :global(.tall),.low :global(.near){aspect-ratio:auto;height:min(62vw,430px)}
-    .party{padding:var(--gap) 0 0}.party .text{padding:0 var(--gut)}.party .wrap{gap:36px}.party :global(img){height:min(72vw,500px)}
-    .close{height:clamp(440px,118vw,640px)}.close::before{background:linear-gradient(rgba(23,18,15,.05) 30%,rgba(23,18,15,.94) 82%)}.close .text{padding-bottom:36px}.close h2{max-width:9em}
+    .idea{padding-top:clamp(190px,50vw,330px)}.idea h2{font-size:clamp(35px,10.400vw,76px)}.idea :global(.i1){width:86vw;left:-22vw;top:-14px}
+    .three{grid-template-columns:1fr;gap:58px;justify-items:center}.three p,.three p:first-child{text-align:center;justify-self:center;max-width:34ch;font-size:17px}.win{width:min(66vw,360px)}
+    .carte{padding-bottom:0}.top{grid-template-columns:1fr;gap:18px}.top .btn{margin-top:18px}
+    .room{padding-top:clamp(196px,54vw,350px)}.room :global(.r1){width:62vw;right:-13vw;top:-26px}
+    .party{min-height:clamp(600px,168vw,900px);align-items:end;padding:0 var(--gut) var(--gap)}.party::before{background:linear-gradient(rgba(44,8,8,.1) 12%,rgba(44,8,8,.86) 52%,rgba(44,8,8,.97))}.party :global(.back){height:74%;object-position:74% 50%}.party :global(.p1){width:70vw;right:-20vw;top:-16px}.mail{font-size:clamp(25px,7.800vw,50px)}
   }
-  /* The carved wall of the dining room opens once per visit. It never stands in the way of a click. */
-  .doors{display:none}:global(.arrive) .doors{display:block;position:fixed;inset:0;z-index:60;perspective:1900px;overflow:hidden;pointer-events:none}
-  .pair{position:absolute;inset-block:0;width:50.200%;transform-style:preserve-3d}.pair.l{left:0}.pair.r{right:0;transform:scaleX(-1)}.leaf{position:absolute;inset-block:0;left:0;width:50.050%;transform-origin:0 50%;transform-style:preserve-3d;animation:one 1.250s .12s cubic-bezier(.62,.02,.18,1) both}.leaf .leaf{left:100%;width:100%;animation-name:two}
-  @keyframes one{to{transform:rotateY(-94deg)}}@keyframes two{to{transform:rotateY(176deg)}}
-  .leaf>i{position:absolute;inset:0;border:clamp(10px,1.300vw,20px) solid #1b0d0c;box-shadow:inset 0 0 0 1px #5a322c,inset 0 0 70px rgba(0,0,0,.75),0 0 0 1px #050202;background:var(--lat) 50% 50%/clamp(112px,11.700vw,168px) auto,linear-gradient(90deg,#120808,#241110 45%,#0e0606)}
-  .doors{--lat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='336' viewBox='0 0 168 336'%3E%3Cdefs%3E%3Cpath id='l' d='M0 0H112M0 56H168M0 112H112M56 168H168M0 224H112M112 280H168M0 280H56M0 112V224M0 280V336M56 0V112M56 168V280M112 112V168M112 224V336M168 112V224M168 280V336M0 336H112'/%3E%3C/defs%3E%3Cg fill='none' stroke-linecap='square'%3E%3Cuse href='%23l' stroke='%23050202' stroke-width='13' transform='translate(3 4)'/%3E%3Cuse href='%23l' stroke='%23361d1b' stroke-width='11'/%3E%3Cuse href='%23l' stroke='%236a4038' stroke-width='1.200' transform='translate(-4.600 -4.600)'/%3E%3Cuse href='%23l' stroke='%23241211' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E")}
 </style>

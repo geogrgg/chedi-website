@@ -1,0 +1,16 @@
+---
+/** A branch cut out of a photograph of Chedi's own cherry trees. It opens flower by flower when it comes into view and sways a little after that. */
+import { Picture } from 'astro:assets'; import oks from '../assets/blossom/oks.png'; import kobar from '../assets/blossom/kobar.png';
+const { kind = 'oks', side = 'right', sizes = '(max-width: 900px) 70vw, 40vw', first = false, class: cls, slow = 0 } = Astro.props as { kind?: 'oks' | 'kobar'; side?: 'left' | 'right'; sizes?: string; first?: boolean; class?: string; slow?: number };
+const src = kind === 'oks' ? oks : kobar;
+---
+<div class:list={['oks', side, cls]} aria-hidden="true" data-oks><div class="sway" style={`--d:${slow}s`}><Picture src={src} formats={['avif']} fallbackFormat="webp" quality={60} widths={[360, 560, 800, src.width]} sizes={sizes} alt="" loading={first ? 'eager' : 'lazy'} fetchpriority="low" decoding="async" draggable="false" /></div></div>
+<style>
+  .oks{position:absolute;pointer-events:none;z-index:2}.oks.left{transform:scaleX(-1)}
+  .sway{transform-origin:100% 0;animation:sway 7.500s calc(var(--d)*-1) ease-in-out infinite alternate}
+  @keyframes sway{0%{transform:rotate(-.9deg) skewY(-.3deg)}45%{transform:rotate(.35deg) skewY(.35deg)}100%{transform:rotate(1.200deg) skewY(-.2deg)}}
+  .oks :global(img){width:100%;height:auto;filter:drop-shadow(-10px 22px 18px rgba(10,2,2,.42))}
+  /* From the root outwards. Without scripts, or in a browser that cannot do this, the branch is simply there. */
+  :global(.js) .oks{--g:0;transition:--g 2.600s .15s cubic-bezier(.3,.6,.3,1);-webkit-mask-image:radial-gradient(125% 125% at 100% 0,#000 calc(var(--g)*122% - 22%),transparent calc(var(--g)*122%));mask-image:radial-gradient(125% 125% at 100% 0,#000 calc(var(--g)*122% - 22%),transparent calc(var(--g)*122%))}:global(.js) .oks:global(.seen){--g:1}
+  @media(prefers-reduced-motion:reduce){:global(.js) .oks{--g:1}}
+</style>

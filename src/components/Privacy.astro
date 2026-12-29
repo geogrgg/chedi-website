@@ -2,5 +2,5 @@
 import Page from '../layouts/Page.astro'; import { copy } from '../data/copy'; import type { Lang } from '../data/site';
 const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].privacy;
 ---
-<Page lang={lang} page="privacy"><div class="paper sec"><div class="in"><h1>{t.h}</h1>{t.parts.map(([h, p]) => <section><h2>{h}</h2><p>{p}</p></section>)}</div></div></Page>
-<style>.in{max-width:720px;margin:0 auto}h1{font-size:clamp(42px,4.700vw,72px);color:var(--wine);margin-bottom:12px}section{padding-top:26px}h2{font-size:25px;margin-bottom:6px}</style>
+<Page lang={lang} page="privacy"><div class="rice sec" data-fall=".3"><div class="in"><h1>{t.h}</h1>{t.parts.map(([h, p]) => <section><h2>{h}</h2><p>{p}</p></section>)}</div></div></Page>
+<style>.sec{padding:clamp(70px,8vw,130px) var(--gut) var(--gap)}.in{max-width:720px;margin:0 auto}h1{font-size:clamp(42px,4.700vw,72px);color:var(--wine);margin-bottom:12px}section{padding-top:26px}h2{font-size:25px;margin-bottom:6px}</style>

@@ -1,0 +1,18 @@
+---
+/** The end of the evening: the logo, one last invitation, and a floor that keeps the petals which have fallen. */
+import { copy } from '../data/copy'; import type { Lang } from '../data/site'; import Book from './Book.astro'; import Oks from './Oks.astro';
+const { lang } = Astro.props as { lang: Lang }; const t = copy[lang];
+---
+<section class="end oak" data-fall="1">
+  <Oks kind="oks" side="left" class="e1" slow={1} /><Oks kind="kobar" side="right" class="e2" slow={5} />
+  <img src="/brand/chedi-logo-white.svg" alt="Chedi, Far East Fine Dining" width="420" height="471" loading="lazy" data-in />
+  <h2 data-in>{t.end.h}</h2><div data-in><Book lang={lang} at="closing" /></div>
+  <canvas aria-hidden="true" data-floor></canvas>
+</section>
+<style>
+  .end{position:relative;overflow:clip;display:grid;justify-items:center;text-align:center;padding:clamp(96px,9vw,150px) var(--gut) clamp(170px,16vw,260px);background:var(--oak),radial-gradient(60% 60% at 50% 36%,#4a1210,var(--night))}
+  img{position:relative;z-index:3;width:clamp(210px,24vw,380px);height:auto}h2{position:relative;z-index:3;font-size:clamp(28px,3.200vw,54px);margin:34px 0 28px}div{position:relative;z-index:3}
+  .end :global(.e1){position:absolute;z-index:2;width:clamp(300px,38vw,700px);left:-7vw;top:-2vw}.end :global(.e2){position:absolute;z-index:2;width:clamp(280px,33vw,620px);right:-4vw;top:-2vw}
+  canvas{position:absolute;inset:auto 0 0;width:100%;height:clamp(150px,15vw,240px);z-index:1}
+  @media(max-width:900px){.end{padding-top:clamp(170px,46vw,300px)}.end :global(.e1){width:78vw;left:-34vw;top:-4px}.end :global(.e2){width:62vw;right:-16vw;top:-20px}}
+</style>

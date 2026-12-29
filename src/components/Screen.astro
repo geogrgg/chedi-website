@@ -1,0 +1,20 @@
+---
+/** The folding screen: seven tall views of the restaurant. It unfolds with the scroll. On a phone it is turned with the finger. */
+import Photo from './Photo.astro'; import { copy } from '../data/copy'; import type { Lang } from '../data/site';
+const { lang } = Astro.props as { lang: Lang }; const t = copy[lang];
+const views: { p?: string; v?: string; at?: string }[] = [{ p: 'punapuu', at: '19% 50%' }, { p: 'pagood', at: '61% 50%' }, { p: 'umarlaud', at: '80% 50%' }, { p: 'sissepaas', at: '50% 40%' }, { v: 'oied' }, { p: 'oied-saal', at: '38% 50%' }, { v: 'leek' }];
+---
+<div class="screen" role="group" aria-label={t.room.see} tabindex="0" data-screen><div class="row">{views.map((q, i) => <figure class="pan" style={`--i:${i}`}><i class="lat"></i><div class="pic">{q.v ? <video muted loop playsinline preload="none" data-still={`/film/klipp-${q.v}.webp`} data-clip={`/film/klipp-${q.v}.mp4`} aria-label={t.room.clips[q.v]}></video> : <Photo name={q.p!} lang={lang} at={q.at} sizes="(max-width: 900px) 190vw, 58vw" widths={[700, 1100, 1600, 2048]} />}</div><i class="low"></i></figure>)}</div></div>
+<p class="hint" aria-hidden="true">{views.map((_, i) => <i data-mark={i}></i>)}</p>
+<style>
+  .screen{perspective:1700px;perspective-origin:50% 42%;outline-offset:-3px}.row{--w:min(13.900vw,320px);position:relative;height:min(84vh,calc(var(--w)*3.200));transform-style:preserve-3d}
+  .pan{position:absolute;top:0;left:50%;margin:0 0 0 calc(var(--w)*-.5);width:var(--w);height:100%;display:grid;grid-template-rows:17% minmax(0,1fr) 8%;gap:8px;padding:9px;background:var(--oak),linear-gradient(90deg,#120605,#2b1210 12% 88%,#120605);box-shadow:inset 0 0 0 1px #5a322c,0 40px 60px -20px rgba(0,0,0,.75);transform:translateX(calc((var(--i) - 3)*100%*.956)) rotateY(calc((1 - mod(var(--i),2)*2)*-17deg))}
+  .pan::after{content:"";position:absolute;inset:0;background:#0b0202;opacity:var(--dim,0);pointer-events:none}.lat{background:var(--lat) 50% 50%/clamp(56px,5.200vw,92px) auto,var(--amber);box-shadow:inset 0 0 0 1px #050202,inset 0 0 26px #140504}.low{background:var(--oak),#1b0a08;box-shadow:inset 0 0 0 1px #050202,inset 0 0 0 6px #230f0d,inset 0 0 0 7px #5a322c}
+  .pic{overflow:hidden;min-height:0;background:#120605}.pic :global(img),.pic video{width:100%;height:100%;object-fit:cover;transition:transform 1.400s var(--ease)}@media(hover:hover){.pan:hover .pic>:global(*){transform:scale(1.050)}}
+  .hint{display:none}
+  @media(max-width:900px){
+    .screen{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;perspective:none}.screen::-webkit-scrollbar{display:none}
+    .row{--w:min(68vw,360px);display:flex;width:max-content;height:auto;padding:0 calc(50vw - var(--w)/2)}.pan{position:relative;left:auto;margin:0;flex:none;scroll-snap-align:center;height:min(74svh,calc(var(--w)*2.150));transform:none}.lat{background-size:66px auto,auto}
+    .hint{display:flex;justify-content:center;gap:15px;margin-top:26px}.hint i{width:9px;height:9px;border:1px solid var(--gold);transform:rotate(45deg);transition:background .3s,scale .3s}.hint i:global(.on){background:var(--gold);scale:1.300}:global(html:not(.js)) .hint{display:none}
+  }
+</style>

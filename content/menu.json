@@ -1,7 +1,7 @@
 {
-  "table": ["dim-sum-krevett", "karrikrevetid", "rostitud-part", "krobe-lootosejuur", "vurtsikas-kana", "searibi"],
+  "table": ["dim-sum-krevett", "karrikrevetid", "pi-pa-part", "krobe-lootosejuur", "vurtsikas-kana", "searibi"],
   "groups": [
-    { "id": "eelroad", "zh": "開胃菜", "et": "Eelroad", "en": "Starters", "photos": ["dimsum", "ribi"], "dishes": [
+    { "id": "eelroad", "zh": "開胃菜", "et": "Eelroad", "en": "Starters", "photos": ["dimsum", "hirv"], "dishes": [
       {"id": "dim-sum-krevett", "price": 15, "zh": "双式点心拼", "et": {"name": "Dim sum’i valik", "text": "Krevett ja bambus, krevett ja kammkarp"}, "en": {"name": "Dim sum platter", "text": "Prawn and bamboo, prawn and scallop"}},
       {"id": "dim-sum-seened", "price": 13, "zh": "双式点心拼(斋)", "et": {"name": "Dim sum’i valik", "text": "Seened ja köögiviljad"}, "en": {"name": "Dim sum platter", "text": "Mushrooms and vegetables"}},
       {"id": "dim-sum-hirv", "price": 13, "zh": "蜜汁鹿肉酥", "et": {"name": "Küpsetatud dim sum’id", "text": "Hirveliha"}, "en": {"name": "Baked venison puff"}},
@@ -15,7 +15,7 @@
       {"id": "pardisalat", "price": 22, "zh": "沙律香酥鸭", "et": {"name": "Krõbe pardilihasalat", "text": "Seedermänniseemned ja šalottsibul"}, "en": {"name": "Crispy duck salad", "text": "Pine nuts and shallot"}},
       {"id": "searibi", "price": 22, "zh": "茶香薰乳骨", "et": {"name": "Jasmiiniteega suitsutatud searibi"}, "en": {"name": "Jasmine tea-smoked pork ribs"}}
     ] },
-    { "id": "supid", "zh": "湯類", "et": "Supid", "en": "Soups", "photos": [], "dishes": [
+    { "id": "supid", "zh": "湯類", "et": "Supid", "en": "Soups", "photos": ["supp"], "dishes": [
       {"id": "teravhapu-supp", "price": 11, "zh": "辣湯", "et": {"name": "Teravhapu supp", "text": "Kana, shiitake ja pomelo"}, "en": {"name": "Hot and sour soup", "text": "Chicken, shiitake and pomelo"}},
       {"id": "meriahvenasupp", "price": 11, "zh": "黃燜鱸魚湯", "et": {"name": "Tšiili meriahvena supp"}, "en": {"name": "Chilean sea bass soup"}}
     ] },
@@ -35,14 +35,14 @@
       {"id": "veiseliha", "price": 29, "zh": "蒜子黑椒牛仔粒", "et": {"name": "Vokitud veiseliha", "text": "Must pipar ja Merlot"}, "en": {"name": "Stir-fried rib-eye beef", "text": "Black pepper and Merlot"}},
       {"id": "hirveliha", "price": 33, "zh": "蒙古酱鹿肉", "et": {"name": "Vokitud hirveliha", "text": "Mongoolia stiilis"}, "en": {"name": "Stir-fried venison", "text": "Mongolian style"}}
     ] },
-    { "id": "koogiviljad", "zh": "蔬菜類", "et": "Köögiviljad", "en": "Vegetables", "photos": ["lootos"], "dishes": [
+    { "id": "koogiviljad", "zh": "蔬菜類", "et": "Köögiviljad", "en": "Vegetables", "photos": ["vesikastan"], "dishes": [
       {"id": "vesikastan", "price": 16, "zh": "清炒爽菜", "et": {"name": "Vokitud vesikastan", "text": "Suhkruhernes ja must seen"}, "en": {"name": "Stir-fried water chestnut", "text": "Sugar snap peas and cloud ear mushroom"}},
       {"id": "krobe-lootosejuur", "price": 15, "zh": "罗汉斋", "et": {"name": "Vokitud köögiviljad", "text": "Krõbe lootosejuur"}, "en": {"name": "Stir-fried vegetables", "text": "Mock abalone and crispy lotus root"}},
       {"id": "lootosejuur-spargel", "price": 21, "et": {"name": "Vokitud lootosejuur ja spargel", "text": "Must pipar"}, "en": {"name": "Stir-fried lotus root and asparagus", "text": "Black pepper"}},
       {"id": "chedi-tofu", "price": 14, "zh": "咖哩麻婆豆腐", "et": {"name": "Chedi tofu", "text": "Karrikaste"}, "en": {"name": "Chedi tofu", "text": "Curry sauce"}},
       {"id": "vegetaarne-kana", "price": 17, "zh": "黑椒素鸡炒甜豆", "et": {"name": "Vokitud vegetaarne „kana“", "text": "Must pipar"}, "en": {"name": "Stir-fried vegetarian “chicken”", "text": "Black pepper"}}
     ] },
-    { "id": "magustoidud", "zh": "甜點", "et": "Magustoidud", "en": "Desserts", "photos": [], "dishes": [
+    { "id": "magustoidud", "zh": "甜點", "et": "Magustoidud", "en": "Desserts", "photos": ["magustoit"], "dishes": [
       {"id": "liu-sha-bao", "price": 7, "et": {"name": "Liu Sha Bao", "text": "Voolava täidisega Hiina kukkel"}, "en": {"name": "Liu Sha Bao", "text": "Chinese bun with a flowing filling"}},
       {"id": "sokolaadikook", "price": 9, "zh": "巧克力熔岩蛋糕与香草冰淇淋和黑加仑果酱", "et": {"name": "Šokolaadi-halvaakook", "text": "Vanillijäätis ja mustasõstramoos"}, "en": {"name": "Chocolate halva cake", "text": "Vanilla ice cream and blackcurrant jam"}},
       {"id": "puuviljad-marjad", "price": 12, "zh": "混合水果和浆果与香槟果冻和薄荷泡沫", "et": {"name": "Puuviljad ja marjad", "text": "Šampanjaželee ja piparmündivaht"}, "en": {"name": "Fruit and berries", "text": "Champagne jelly and peppermint foam"}},

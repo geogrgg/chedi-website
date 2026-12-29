@@ -17,5 +17,9 @@ export async function plan(box: HTMLElement) {
   const up = (e: PointerEvent) => { pts.delete(e.pointerId); gap = 0; if (!pts.size) box.classList.remove('held'); }; (['pointerup', 'pointercancel', 'lostpointercapture'] as const).forEach((n) => box.addEventListener(n, up));
   box.addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
   box.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const q = box.getBoundingClientRect(); zoom(Math.exp(e.deltaY * .008), e.clientX - q.left, e.clientY - q.top); }, { passive: false });
-  new ResizeObserver(draw).observe(box); draw();
+  new ResizeObserver(draw).observe(box);
+  /* First the whole Old Town, and then closer, street by street, to Chedi's door. */
+  if (calm) { box.classList.add('near'); draw(); return; }
+  const far = box.clientWidth < 700 ? 3.1 : 2.3; x = goal.x = hx - 130 * far; y = goal.y = hy + 90 * far; z = goal.z = far; draw(); const x0 = x, y0 = y; let held = false; const hold = () => { held = true; box.classList.add('near'); }; box.addEventListener('pointerdown', hold, { once: true });
+  const io = new IntersectionObserver((es) => { if (!es.at(-1)!.isIntersecting) return; io.disconnect(); if (held) return; const t0 = performance.now(), T = 3000; const f = (t: number) => { if (held) return; const k = Math.min(1, (t - t0) / T), q = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; z = goal.z = far * Math.pow(.86 / far, q); x = goal.x = hx + (x0 - hx) * (1 - q) * (z / far); y = goal.y = hy + (y0 - hy) * (1 - q) * (z / far); draw(); if (k > .72) box.classList.add('near'); if (k < 1) requestAnimationFrame(f); else { x = goal.x = hx; y = goal.y = hy; draw(); } }; requestAnimationFrame(f); }, { threshold: .4 }); io.observe(box);
 }

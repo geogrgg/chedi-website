@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import End from '../components/End.astro';
+import { copy, facts, paths, hours, type Lang } from '../data/site';
+import { hoursLd } from '../data/hours';
+const { lang, page } = Astro.props as { lang: Lang; page: 'home' | 'menu' };
+const t = copy[lang]; const abs = (p: string) => new URL(p, Astro.site).href;
+const title = page === 'home' ? t.title : t.titleMenu, desc = page === 'home' ? t.desc : t.descMenu;
+const ld = { '@context': 'https://schema.org', '@type': 'Restaurant', '@id': 'https://chedi.ee/#restaurant', name: lang === 'et' ? 'Restoran Chedi' : 'Restaurant Chedi', url: abs(paths.home[lang]), image: abs('/og.jpg'), servesCuisine: ['Asian', 'Chinese'], telephone: facts.tel, email: facts.email, address: { '@type': 'PostalAddress', streetAddress: facts.street, postalCode: facts.postal, addressLocality: facts.city, addressCountry: 'EE' }, geo: { '@type': 'GeoCoordinates', latitude: facts.lat, longitude: facts.lon }, acceptsReservations: facts.book[lang], hasMenu: abs(paths.menu[lang]), sameAs: [facts.instagram, facts.facebook], ...hoursLd(hours, '2026-12-29') };
+---
+<!doctype html>
+<html lang={lang} data-doors="shut" data-first>
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title><meta name="description" content={desc} />
+    <link rel="canonical" href={abs(paths[page][lang])} /><link rel="alternate" hreflang="et" href={abs(paths[page].et)} /><link rel="alternate" hreflang="en" href={abs(paths[page].en)} /><link rel="alternate" hreflang="x-default" href={abs(paths[page].et)} />
+    <meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:image" content={abs('/og.jpg')} /><meta property="og:url" content={abs(paths[page][lang])} /><meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#280000" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/philosopher.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
+    <noscript><style>.doors{display:none}.leaf{transform:none}</style></noscript>
+    <script is:inline>addEventListener('DOMContentLoaded',function(){var h=document.documentElement;setTimeout(function(){h.dataset.doors='open';setTimeout(function(){h.removeAttribute('data-first')},1100)},260)})</script>
+  </head>
+  <body>
+    <div id="page" data-page={`${lang}/${page}`} data-title={title}>
+      <a class="skip" href="#sisu">{t.nav.skip}</a>
+      <Nav lang={lang} page={page} />
+      <main id="sisu"><slot /></main>
+      <End lang={lang} />
+    </div>
+    <canvas id="petals" data-branch-src="/brand/oks.webp" aria-hidden="true"></canvas>
+    <div class="doors" aria-hidden="true"><div class="pair l"><div class="leaf"><i></i><div class="leaf"><i></i></div></div></div><div class="pair r"><div class="leaf"><i></i><div class="leaf"><i></i></div></div></div></div>
+    <script>import '../scripts/main';</script>
+  </body>
+</html>

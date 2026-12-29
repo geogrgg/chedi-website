@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chedi-website",
+  "compatibility_date": "2026-12-01",
+  // Only the test address for now: https://chedi-website.pihelpuugeorg.workers.dev
+  // chedi.ee still shows the old website and is not mentioned here on purpose.
+  "workers_dev": true,
+  "assets": { "directory": "./dist" }
+}

@@ -1,0 +1,25 @@
+---
+import { copy, facts, paths, type Lang } from '../data/site';
+const { lang } = Astro.props as { lang: Lang }; const t = copy[lang];
+---
+<footer class="end" data-petals=".9">
+  <div class="in">
+    <img src="/brand/chedi-logo-white.svg" alt="Chedi, Far East Fine Dining" width="420" height="437" loading="lazy" />
+    <p class="line">{t.end.line}</p>
+    <ul class="soc">
+      <li><a class="dia" href={facts.facebook} target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.6 21v-8.2h2.9l.5-3.3h-3.4V7.6c0-1 .4-1.8 1.9-1.8H17V2.9c-.3 0-1.300-.1-2.300-.1-2.600 0-4.300 1.500-4.300 4.300v2.400H7.500v3.300h2.900V21"/></svg></a></li>
+      <li><a class="dia" href={facts.instagram} target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><path d="M16.900 7.100h.01"/></svg></a></li>
+      <li><a class="dia" href={facts.tripadvisor} target="_blank" rel="noopener" aria-label="Tripadvisor"><svg viewBox="0 0 24 24"><circle cx="7" cy="13.500" r="4.500"/><circle cx="17" cy="13.500" r="4.500"/><path d="M7 13.500h.01M17 13.500h.01M2.500 9H5.500c3.500-3.400 9.500-3.400 13 0h3M10.500 16.500 12 18.700l1.500-2.200"/></svg></a></li>
+    </ul>
+    <p class="fine"><span>{facts.street}, {facts.postal} {facts.city}</span><a href={`tel:${facts.tel}`}>{facts.phone}</a><a href={`mailto:${facts.email}`}>{facts.email}</a><a href={paths.menu[lang]} data-go={`${lang}/menu`}>{t.nav.menu}</a></p>
+  </div>
+  <div class="floor" data-floor></div>
+</footer>
+<style>
+  .end{position:relative;background:radial-gradient(80% 60% at 50% 38%,#2a0a08,transparent),linear-gradient(#170303,#0b0404 70%,#1a0b09);overflow:hidden}
+  .in{display:grid;justify-items:center;text-align:center;padding:var(--gap) var(--gut) 30px}.in img{width:clamp(220px,28vw,400px);height:auto}
+  .line{font:400 clamp(24px,2.600vw,38px)/1.3 var(--title);margin-top:46px}.soc{list-style:none;padding:0;display:flex;gap:14px;margin:26px 0 34px}
+  .fine{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 30px;font-size:15px}.fine>*{padding:8px 0}
+  .floor{height:clamp(130px,17vw,240px)}
+  @media(max-width:860px){.floor{height:190px}.fine{flex-direction:column;align-items:center}}
+</style>

@@ -1,0 +1,17 @@
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=2592000
+/photos/*
+  Cache-Control: public, max-age=3600
+/dishes/*
+  Cache-Control: public, max-age=3600
+/film/*
+  Cache-Control: public, max-age=3600
+/brand/*
+  Cache-Control: public, max-age=3600
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+https://:project.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

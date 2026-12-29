@@ -1,0 +1,37 @@
+---
+/** The bar at the top: the same on every page, and always within reach. */
+import { copy } from '../data/copy'; import { facts, paths, type Lang, type PageId } from '../data/site'; import Book from './Book.astro';
+const { lang, page } = Astro.props as { lang: Lang; page: PageId | 'lost' }; const t = copy[lang]; const other: Lang = lang === 'et' ? 'en' : 'et';
+const home = paths.home[lang]; const there = paths[page === 'lost' ? 'home' : page][other];
+const links = [['menu', paths.menu[lang]], ['restaurant', `${home}#restoran`], ['groups', paths.groups[lang]], ['contact', `${home}#kontakt`]] as const;
+const now = (k: string) => (k === page ? 'page' : undefined);
+---
+<header class:list={['bar', { over: page === 'home' }]} data-bar>
+  <a class="burger" href="#jalus" role="button" aria-haspopup="dialog" aria-label={t.open} data-burger><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.500h18M3 15.500h18"/></svg></a>
+  <a class="name" href={home} aria-label={`Chedi, ${t.nav.home}`}>Chedi</a>
+  <nav aria-label={t.nav.menu}>{links.map(([k, h]) => <a href={h} aria-current={now(k)} data-count={`nav-${k}`}>{t.nav[k]}</a>)}</nav>
+  <a class="lang" href={there} hreflang={other} lang={other} aria-label={`${t.other.short}, ${t.other.long}`} data-lang data-count={`language-${other}`}>{t.other.short}</a>
+  <Book lang={lang} at="bar" class="small" />
+</header>
+<dialog class="panel" aria-label={t.nav.menu} data-panel>
+  <div class="in">
+    <div class="top"><span class="name">Chedi</span><button type="button" aria-label={t.close} data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+    <nav aria-label={t.nav.menu}>{links.map(([k, h]) => <a href={h} aria-current={now(k)} data-count={`nav-${k}`}>{t.nav[k]}</a>)}</nav>
+    <Book lang={lang} at="panel" />
+    <p class="info"><span data-status></span><a href={`tel:${facts.tel}`} data-count="phone">{facts.phone}</a><a href={`mailto:${facts.email}`} data-count="email">{facts.email}</a><a href={there} hreflang={other} lang={other} data-lang data-count={`language-${other}`}>{t.other.long}</a></p>
+  </div>
+</dialog>
+<style>
+  .bar{position:sticky;top:0;z-index:50;height:var(--bar);display:flex;align-items:center;gap:clamp(18px,2.300vw,36px);padding:0 var(--side);background:var(--charcoal);color:var(--ivory);view-transition-name:bar}
+  .bar.over{position:fixed;inset-inline:0}.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--charcoal);border-bottom:1px solid rgba(183,146,90,.28);transition:opacity .3s}.bar.over{background:none}:global(.js) .bar.over:not(.past)::before{opacity:0}
+  .name{font:400 29px/1 var(--title);text-decoration:none;color:inherit;margin-right:auto;padding:10px 0;transition:opacity .3s}@media(min-width:901px) and (min-height:561px),(orientation:landscape) and (min-height:561px){:global(.js) .over:not(.past)>.name{opacity:0;visibility:hidden}}
+  .bar nav{display:flex;gap:clamp(18px,2.300vw,36px)}.bar nav a,.lang{position:relative;text-decoration:none;font-weight:500;font-size:15px;padding:12px 2px}.lang{min-width:30px;text-align:center}.bar nav a::after,.lang::after{content:"";position:absolute;inset:auto 2px 7px;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}.bar nav a[aria-current]::after{transform:none}@media(hover:hover){.bar nav a:hover::after,.lang:hover::after{transform:none}}
+  .burger{display:none}
+  .panel{border:0;padding:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;background:var(--charcoal);color:var(--ivory);overflow-y:auto}.panel::backdrop{background:var(--charcoal)}
+  .in{min-height:100%;display:flex;flex-direction:column;align-items:flex-start;gap:26px;padding:0 var(--gut) 34px}.top{align-self:stretch;display:flex;align-items:center;justify-content:space-between;height:var(--bar)}.top button{width:48px;height:48px;margin-right:-12px;display:grid;place-items:center}
+  .panel nav{display:grid;gap:2px;margin-block:auto 0;width:100%}.panel nav a{font:400 clamp(34px,10.500vw,46px)/1.15 var(--title);text-decoration:none;padding:7px 0}.panel nav a[aria-current]{color:var(--gold)}
+  .info{display:grid;gap:2px;margin-bottom:auto}.info>*{padding:8px 0}.info span:empty{display:none}.info span{color:var(--mute-d)}
+  svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.500}
+  @media(max-width:900px){.bar nav{display:none}.burger{display:grid;place-items:center;width:44px;height:44px;margin-left:-10px;color:inherit}.bar{gap:8px}.name{font-size:26px}.bar :global(.btn){margin-left:6px}.lang{padding:12px 10px}}
+  @media(max-width:349px){.name{font-size:22px}.lang{padding:12px 5px}}
+</style>

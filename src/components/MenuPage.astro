@@ -1,0 +1,39 @@
+---
+import Page from '../layouts/Page.astro'; import Photo from './Photo.astro'; import Book from './Book.astro';
+import { copy, pictured } from '../data/copy'; import type { Lang } from '../data/site'; import { menu, price } from '../data/menu';
+const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].menu; const dish = (p: string) => menu.flatMap((g) => g.dishes).find((d) => d.id === pictured[p]);
+let side = 0; const groups = menu.map((g) => ({ ...g, flip: g.photos.length ? side++ % 2 === 1 : false }));
+---
+<Page lang={lang} page="menu">
+  <div class="menu paper">
+    <header><h1>{t.h}</h1><p>{t.euro} {t.allergy}</p></header>
+    <nav class="cats" aria-label={t.parts} data-cats><div class="wrap"><button type="button" aria-expanded="false" aria-controls="osad" data-cat-open><span data-cat-now>{menu[0][lang]}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.500 6 6 6-6"/></svg></button><ul id="osad">{menu.map((g) => <li><a href={`#${g.id}`} data-cat={g.id} data-count="category" data-at={g.id}>{g[lang]}</a></li>)}</ul></div></nav>
+    {groups.map((g) => <section id={g.id} class:list={['wrap', g.photos.length ? 'pic' : 'plain', { flip: g.flip }]} aria-labelledby={`${g.id}-h`} data-group>
+      <div class="list"><h2 id={`${g.id}-h`}>{g[lang]} <span class="zh" lang="zh" aria-hidden="true">{g.zh}</span></h2>
+        <ul>{g.dishes.map((d) => <li id={d.id}><h3>{d[lang].name}</h3>{d.zh && <span class="zh" lang="zh">{d.zh}</span>}{d[lang].text && <p>{d[lang].text}</p>}<b class="num">{price(d.price, lang)}</b></li>)}</ul></div>
+      {g.photos.length > 0 && <div class="photos">{g.photos.map((p, i) => <figure><Photo name={p} lang={lang} sizes="(max-width: 900px) 100vw, 42vw" first={g.id === 'eelroad' && i === 0} />{dish(p) && <figcaption>{t.shown}: {dish(p)![lang].name}</figcaption>}</figure>)}</div>}
+    </section>)}
+    <aside class="wrap"><h2>{t.allergyH}</h2><p>{t.allergy}</p><div class="acts"><Book lang={lang} at="menu" /></div></aside>
+  </div>
+</Page>
+<style>
+  .menu{padding-bottom:var(--gap)}header{padding:clamp(30px,3.400vw,54px) var(--gut) clamp(20px,2vw,30px);max-width:calc(var(--wide) + var(--gut)*2);margin:0 auto;display:flex;align-items:baseline;gap:10px clamp(28px,4vw,70px);flex-wrap:wrap}h1{font-size:clamp(42px,4.700vw,76px);color:var(--wine)}header p{color:var(--mute);font-size:15.500px;max-width:none}
+  .cats{position:sticky;top:var(--bar);z-index:30;background:var(--paper);border-block:1px solid var(--rule)}.cats .wrap{padding:0 var(--gut);max-width:calc(var(--wide) + var(--gut)*2)}.cats ul{display:flex;gap:clamp(18px,2.500vw,44px);margin-left:-2px}.cats a{position:relative;display:block;padding:14px 2px;font-weight:500;font-size:16px;text-decoration:none;white-space:nowrap}.cats a::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--red);transform:scaleX(0);transition:transform .3s var(--ease)}.cats a[aria-current]{color:var(--wine)}.cats a[aria-current]::after{transform:none}@media(hover:hover){.cats a:hover{color:var(--red)}}.cats button{display:none}
+  section{padding:clamp(44px,5vw,88px) var(--gut) 0;max-width:calc(var(--wide) + var(--gut)*2);scroll-margin-top:calc(var(--bar) + 36px)}
+  .pic{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5.200vw,96px)}.pic.flip{grid-template-columns:5fr 7fr}.flip .list{order:2}
+  .plain ul{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,5.200vw,96px)}.plain li{align-content:start}
+  h2{color:var(--wine);margin-bottom:clamp(10px,1.200vw,20px)}h2 .zh{font-size:.42em;color:var(--red);white-space:nowrap;margin-left:.3em;letter-spacing:.08em}
+  li[id]{display:grid;grid-template-columns:1fr 2.600em;column-gap:20px;padding:15px 0;border-top:1px solid var(--rule);scroll-margin-top:calc(var(--bar) + 80px)}li h3{font:600 17.500px/1.400 var(--text);text-wrap:wrap}li .zh{grid-column:1;font-size:14.500px;line-height:1.500;color:#7d5a50}li p{grid-column:1;color:var(--mute);font-size:16px;line-height:1.500}li b{grid-column:2;grid-row:1;text-align:right;font-weight:600;font-size:18px;line-height:1.360}li:target{background:linear-gradient(90deg,rgba(183,146,90,.26),rgba(183,146,90,0));box-shadow:-14px 0 0 rgba(183,146,90,.26)}
+  .photos{display:grid;gap:clamp(24px,2.600vw,44px);align-content:start}figure{margin:0}.photos :global(img){width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}figcaption{font-size:14.500px;color:var(--mute);margin-top:9px}
+  .flip .photos :global(img),#liha .photos :global(img){aspect-ratio:1/1}
+  aside{padding:var(--gap) var(--gut) 0;max-width:calc(var(--wide) + var(--gut)*2)}aside h2{font-size:var(--h3);margin-bottom:8px}aside .acts{margin-top:22px}
+  @media(max-width:1100px) and (min-width:901px){.cats ul{gap:16px}.cats a{font-size:15px}}
+  @media(max-width:900px){
+    header{padding-top:24px}section,.pic,.pic.flip{grid-template-columns:1fr;scroll-margin-top:calc(var(--bar) + 30px)}.pic{gap:20px}.pic .photos{order:-1}.photos{grid-template-columns:1fr;margin:0 calc(var(--gut)*-1)}.photos figure+figure{display:none}.photos :global(img),.flip .photos :global(img),#liha .photos :global(img){aspect-ratio:4/3}figcaption{padding:0 var(--gut)}.plain ul{grid-template-columns:1fr}
+    li[id]{column-gap:14px;padding:14px 0}
+  }
+  @media(max-width:700px){
+    .cats .wrap{padding:0}:global(.js) .cats button{display:flex;width:100%;min-height:52px;align-items:center;justify-content:space-between;padding:0 var(--gut);font-weight:600}.cats svg{width:24px;height:24px;fill:none;stroke:var(--red);stroke-width:1.700;transition:rotate .25s}.cats [aria-expanded=true] svg{rotate:180deg}
+    .cats ul{flex-wrap:wrap;gap:0 20px;padding:0 var(--gut)}:global(.js) .cats ul{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);border-block:1px solid var(--rule);box-shadow:0 22px 40px rgba(59,15,16,.18);padding:6px var(--gut) 12px}:global(.js) .cats .open ul{display:block}:global(.js) .cats a{padding:13px 0;font-size:17px}:global(.js) .cats a::after{display:none}:global(.js) .cats a[aria-current]{color:var(--red);font-weight:600}
+  }
+</style>

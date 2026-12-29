@@ -1,0 +1,38 @@
+---
+/** The round table of a Chinese dinner. It turns to bring one dish at a time in front of the guest. */
+import { Picture } from 'astro:assets'; import type { ImageMetadata } from 'astro'; import { copy } from '../data/copy'; import { paths, type Lang } from '../data/site'; import { price, table } from '../data/menu';
+const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].table; const n = table.length;
+const plates = import.meta.glob<{ default: ImageMetadata }>('../assets/dishes/*.png', { eager: true }); const plate = (id: string) => { const p = plates[`../assets/dishes/${id}.png`]; if (!p) throw new Error(`There is no cut-out photograph of ${id}`); return p.default; };
+---
+<section class="turn dark" aria-labelledby="laud-h" aria-roledescription={t.role} data-turn>
+  <div class="words">
+    <h2 id="laud-h">{t.h}</h2>
+    <div class="names" aria-live="polite" data-names>
+      {table.map((d, i) => <article class:list={{ on: i === 0 }} data-name><p class="sr">{t.of(i + 1, n)}</p><h3>{d[lang].name}</h3>{d[lang].text && <p>{d[lang].text}</p>}<p class="row"><span class="sr">{t.price}: </span><b class="num">{price(d.price, lang)}</b><a class="more" href={`${paths.menu[lang]}#${d.id}`} aria-label={`${t.see}: ${d[lang].name}`}>{t.see}</a></p></article>)}
+    </div>
+    <div class="keys" data-keys>
+      <button type="button" aria-label={t.prev} data-step="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.500 7.500 12l7.500 7.500"/></svg></button>
+      <div class="dots" role="group" aria-label={t.pick}>{table.map((d, i) => <button type="button" aria-label={d[lang].name} aria-current={i === 0 ? 'true' : undefined} data-dot={i}><i></i></button>)}</div>
+      <button type="button" aria-label={t.next} data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500 16.500 12 9 19.500"/></svg></button>
+    </div>
+  </div>
+  <div class="stage" aria-hidden="true" data-stage><div class="disc" data-disc><span class="wood"></span>{table.map((d, i) => <div class:list={['dish', { on: i === 0 }]} style={`--i:${i}`} data-dish={i}><Picture src={plate(d.id)} formats={['avif']} fallbackFormat="webp" quality={64} widths={[260, 400, 560, 820]} sizes="(max-width: 900px) min(56vw, 360px), min(27vw, 480px)" alt="" loading="lazy" decoding="async" draggable="false" /></div>)}</div></div>
+</section>
+<style>
+  .turn{--r:clamp(330px,30vw,540px);--dish:calc(var(--r)*.79);--base:180deg;position:relative;overflow:hidden;height:clamp(600px,54vw,900px);max-height:max(600px,100svh);display:flex;align-items:center;background:radial-gradient(60% 90% at 78% 50%,#2b1a13,var(--charcoal) 75%)}
+  .words{position:relative;z-index:2;width:min(41%,600px);margin-left:var(--side)}.names{display:grid;margin:clamp(22px,2.600vw,44px) 0 clamp(18px,2vw,30px)}
+  article{padding-top:20px;border-top:1px solid rgba(183,146,90,.45)}:global(.js) article{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}:global(.js) article.on{visibility:visible;opacity:1;transition:opacity .5s .2s,visibility 0s}
+  h3{color:var(--ivory)}article p{margin-top:8px;color:var(--mute-d)}.row{display:flex;align-items:center;gap:26px;margin-top:14px!important}.row b{font:500 24px/1 var(--text);color:var(--gold)}.row a{color:var(--ivory)}
+  .keys{display:flex;align-items:center;margin-left:-12px}.keys button{width:48px;height:48px;display:grid;place-items:center;flex:none}:global(html:not(.js)) .keys{display:none}.keys svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.500}.dots{display:flex}.dots button{width:36px}.dots i{width:9px;height:9px;border:1px solid var(--gold);transform:rotate(45deg);transition:background .3s,scale .3s}.dots [aria-current] i{background:var(--gold);scale:1.350}
+  @media(hover:hover){.keys button:hover svg{stroke:var(--gold)}.dots button:hover i{background:rgba(211,176,124,.5)}}
+  .stage{position:absolute;left:100%;top:50%;width:0;height:0;z-index:1}
+  .disc{position:absolute;width:calc(var(--r)*2 + var(--dish)*1.180);aspect-ratio:1;left:0;top:0;translate:-50% -50%;rotate:calc(var(--base) - var(--turn,0deg));transition:rotate .95s cubic-bezier(.3,.7,.15,1);cursor:grab;touch-action:pan-y;user-select:none}.disc.held{transition:none;cursor:grabbing}
+  .wood{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 26% 34%,rgba(255,214,170,.13),transparent 46%),url(/brand/kivi.webp) 0 0/256px,#2a1b14;background-blend-mode:normal,soft-light;box-shadow:inset 0 0 0 1px rgba(211,176,124,.35),inset 0 0 0 9px rgba(0,0,0,.35),inset 0 0 0 10px rgba(211,176,124,.18),0 30px 90px rgba(0,0,0,.6)}
+  .dish{position:absolute;left:50%;top:50%;width:var(--dish);aspect-ratio:1;margin:calc(var(--dish)/-2);transform:rotate(calc(var(--i)*60deg)) translateX(var(--r)) rotate(calc(var(--base)*-1)) scale(.84);transition:transform .95s cubic-bezier(.3,.7,.15,1),filter .6s;filter:brightness(.62)}.dish.on{transform:rotate(calc(var(--i)*60deg)) translateX(var(--r)) rotate(calc(var(--base)*-1)) scale(1.120);filter:none;z-index:2}
+  .dish::before{content:"";position:absolute;inset:3%;border-radius:50%;box-shadow:0 10px 30px 8px rgba(0,0,0,.65)}.dish :global(img){position:relative;width:100%;height:100%;pointer-events:none}
+  @media(max-width:900px){
+    .turn{--r:clamp(240px,66vw,420px);--dish:calc(var(--r)*.860);--base:270deg;height:auto;max-height:none;flex-direction:column;align-items:stretch;padding:var(--gap) 0 calc(var(--gap)*.8);background:linear-gradient(var(--charcoal),#24160f 55%,var(--charcoal))}
+    .words{display:contents}h2{order:1;padding:0 var(--gut)}.stage{order:2;position:relative;left:auto;top:auto;width:100%;height:calc(var(--dish)*1.260);margin-top:18px;z-index:0;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);overflow:hidden}.disc{left:50%;top:calc(var(--r) + var(--dish)*.600)}
+    .names{order:4;position:relative;z-index:2;margin:0;padding:0 var(--gut);text-align:center}.names article{border:0;padding-top:12px}.row{justify-content:center}article p{margin-inline:auto}.keys{order:3;position:relative;z-index:2;justify-content:center;margin:0}.dots button{height:48px;width:clamp(28px,9vw,40px)}
+  }
+</style>

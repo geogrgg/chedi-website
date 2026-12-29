@@ -1,0 +1,26 @@
+{
+  "street": "Sulevimägi 1",
+  "postal": "10123",
+  "city": "Tallinn",
+  "phone": "+372 646 1676",
+  "email": "info@chedi.ee",
+  "lat": 59.440368,
+  "lon": 24.748098,
+  "booking": {
+    "et": "https://book.dinnerbooking.com/ee/et-EE/book/index/475/2",
+    "en": "https://book.dinnerbooking.com/ee/en-US/book/index/475/2"
+  },
+  "instagram": "https://www.instagram.com/chedirestaurant/",
+  "facebook": "https://www.facebook.com/chedirestaurant/",
+  "hours": {
+    "monday": null,
+    "tuesday": ["12:00", "23:00"],
+    "wednesday": ["12:00", "23:00"],
+    "thursday": ["12:00", "23:00"],
+    "friday": ["12:00", "00:00"],
+    "saturday": ["12:00", "00:00"],
+    "sunday": null
+  },
+  "holidays": [],
+  "askByPhone": ["2026-12-31", "2027-01-01"]
+}

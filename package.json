@@ -2,12 +2,12 @@
   "name": "chedi-website",
   "private": true,
   "type": "module",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "scripts": {
     "dev": "astro dev",
+    "test": "node --test --experimental-strip-types tests/*.test.ts",
     "build": "astro check && astro build",
-    "preview": "astro preview",
-    "artifact": "astro build && node tools/preview.mjs"
+    "preview": "npm run build && wrangler dev"
   },
   "dependencies": {
     "astro": "^7.5.3"

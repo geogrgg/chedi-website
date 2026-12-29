@@ -1,0 +1,25 @@
+---
+/** The practical end of every page. */
+import { copy } from '../data/copy'; import { facts, hours, paths, type Lang } from '../data/site'; import { rows } from '../data/hours-text';
+const { lang } = Astro.props as { lang: Lang }; const t = copy[lang]; const other: Lang = lang === 'et' ? 'en' : 'et'; const x = { target: '_blank', rel: 'noopener' };
+---
+<footer id="jalus">
+  <div class="cols">
+    <a class="logo" href={paths.home[lang]} aria-label={`Chedi, ${t.nav.home}`}><img src="/brand/chedi-logo-white.svg" alt="" width="132" height="148" loading="lazy" /></a>
+    <div><h2>{t.contact.hours}</h2><dl>{rows(hours, lang).map(([d, h]) => <div><dt>{d}</dt><dd>{h}</dd></div>)}</dl></div>
+    <div><h2>{t.nav.contact}</h2><p>{facts.street}<br />{facts.postal} {facts.city}</p><p><a href={`tel:${facts.tel}`} data-count="phone">{facts.phone}</a><a href={`mailto:${facts.email}`} data-count="email">{facts.email}</a></p></div>
+    <nav aria-label={t.foot.links}><h2>{t.foot.links}</h2><p><a href={paths.menu[lang]}>{t.nav.menu}</a><a href={paths.groups[lang]}>{t.nav.groups}</a><a href={facts.booking[lang]} {...x} data-count="reserve" data-at="foot">{t.book}</a><a href={paths.home[other]} lang={other} hreflang={other} data-count={`language-${other}`}>{t.other.long}</a></p></nav>
+    <div><h2>{t.foot.follow}</h2><p class="soc"><a href={facts.instagram} {...x} data-count="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="2.500" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.300"/><path d="M17.400 6.600h.01"/></svg>Instagram</a><a href={facts.facebook} {...x} data-count="facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.500 2.500h-3a5 5 0 0 0-5 5v3h-3v4h3v7.500h4v-7.500h3l1-4h-4v-3a1 1 0 0 1 1-1h3z"/></svg>Facebook</a></p></div>
+  </div>
+  <p class="last"><span>© {new Date().getFullYear()} Restoran Chedi</span><a href={paths.privacy[lang]}>{t.nav.privacy}</a></p>
+</footer>
+<style>
+  footer{background:var(--charcoal);color:var(--ivory);padding:clamp(44px,4.500vw,68px) var(--gut) 18px;font-size:15px;line-height:1.6}
+  .cols{display:grid;grid-template-columns:auto repeat(4,auto);justify-content:space-between;gap:36px clamp(24px,4vw,64px);max-width:var(--wide);margin:0 auto}.logo img{width:132px;height:auto}
+  h2{font:500 15px/1.4 var(--text);color:var(--gold);margin-bottom:10px}p+p{margin-top:10px}p a{display:block;text-decoration:none;padding:4px 0;width:fit-content}@media(hover:hover){a:hover{text-decoration:underline}}
+  dl>div{display:grid;grid-template-columns:4.900em auto;justify-content:start;gap:8px;padding:4px 0}dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}.soc a{display:flex;align-items:center;gap:10px;min-height:40px}.soc svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+  .last{max-width:var(--wide);margin:clamp(28px,3vw,44px) auto 0;padding-top:14px;border-top:1px solid rgba(183,146,90,.3);display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--mute-d)}
+  @media(max-width:1080px){.cols{grid-template-columns:repeat(4,auto)}.logo{display:none}}
+  @media(max-width:760px){.cols{grid-template-columns:auto auto;justify-content:start;gap:28px clamp(18px,9vw,72px)}dl>div{grid-template-columns:auto auto;gap:9px}dt{white-space:nowrap;min-width:3em}p a{padding:7px 0}.soc a{min-height:44px;padding:0}}
+  @media(max-width:359px){footer{font-size:13.500px}.cols{gap:26px 14px}}
+</style>

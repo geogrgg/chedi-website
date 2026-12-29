@@ -1,0 +1,38 @@
+---
+/** Where to find Chedi: the map of the Old Town, the hours, the contacts and the booking. */
+import { copy } from '../data/copy'; import { facts, hours, route, type Lang } from '../data/site'; import { rows } from '../data/hours-text'; import Book from './Book.astro';
+const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].contact; const x = { target: '_blank', rel: 'noopener' };
+const sx = 0.4734965, kx = 111320 * Math.cos((59.44 * Math.PI) / 180); const at = (la: number, lo: number) => `${Math.round(((lo - 24.7365) * kx) / sx)} ${Math.round(((59.445 - la) * 111320) / sx)}`;
+const sights = [[{ et: 'Oleviste kirik', en: 'St Olaf’s Church' }, 59.4413, 24.74796], [{ et: 'Raekoja plats', en: 'Town Hall Square' }, 59.4373, 24.74525], [{ et: 'Paks Margareeta', en: 'Fat Margaret' }, 59.44259, 24.74959], [{ et: 'Balti jaam', en: 'Baltic Station' }, 59.44093, 24.73969], [{ et: 'Aleksander Nevski katedraal', en: 'Alexander Nevsky Cathedral' }, 59.43575, 24.7394], [{ et: 'Viru väravad', en: 'Viru Gate' }, 59.43625, 24.75035]] as const;
+const streets = [['Pikk', 1262, 1262, -58], ['Lai', 1089, 1183, -66], ['Vene', 1349, 1641, -62], ['Uus', 1576, 959, -89], ['Sulevimägi', 1441, 1058, -59], ['Olevimägi', 1499, 1101, -35], ['Rannamäe tee', 1371, 569, -28], ['Viru', 1743, 1977, -6], ['Aia', 1780, 1742, 85]] as const;
+---
+<section class="plan dark" id="kontakt">
+  <div class="map" role="group" aria-label={t.map} data-map data-c={at(facts.lat, facts.lon)}>
+    <noscript><img src="/map/vanalinn.svg" alt="" width="3072" height="2304" /></noscript>
+    <div class="tags" aria-hidden="true">{streets.map(([n, X, Y, r]) => <span class="st" data-at={`${X} ${Y}`} style={`--r:${r}deg`}>{n}</span>)}{sights.map(([n, la, lo]) => <span class="si" data-at={at(la, lo)}>{n[lang]}</span>)}<span class="pin" data-at={at(facts.lat, facts.lon)}><i></i><b>Chedi</b></span></div>
+    <div class="zoom"><button type="button" aria-label={t.zoomIn} data-zoom=".62"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" aria-label={t.zoomOut} data-zoom="1.610"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+    <a class="osm" href="https://www.openstreetmap.org/copyright" {...x}>{t.osm}</a>
+  </div>
+  <div class="side">
+    <h2>{t.h}</h2>
+    <p>{t.p}</p>
+    <div class="acts"><Book lang={lang} at="contact" /></div>
+    <dl><div><dt>{t.hours}</dt><dd><span class="now" data-status></span><ul class="num">{rows(hours, lang).map(([d, h]) => <li><span>{d}</span> {h}</li>)}</ul></dd></div>
+      <div><dt>{t.address}</dt><dd>{facts.street}, {facts.postal} {facts.city}<span class="ways"><a href={route.google} {...x} data-count="directions" aria-label={`${t.route}: ${t.google}`}>{t.google}</a><a href={route.apple} {...x} data-count="directions" aria-label={`${t.route}: ${t.apple}`}>{t.apple}</a></span></dd></div>
+      <div><dt>{t.phone}</dt><dd><a href={`tel:${facts.tel}`} data-count="phone">{facts.phone}</a></dd></div>
+      <div><dt>{t.email}</dt><dd><a href={`mailto:${facts.email}`} data-count="email">{facts.email}</a></dd></div></dl>
+  </div>
+</section>
+<style>
+  .plan{display:grid;grid-template-columns:7fr 5fr;background:var(--oxblood)}
+  .map{position:relative;overflow:hidden;min-height:clamp(480px,46vw,760px);background:#1c0504;touch-action:pan-y;cursor:grab;user-select:none}.map:global(.held){cursor:grabbing}.map :global(svg.ground),.map noscript img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tags>*{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none}.st{font-size:13px;font-weight:500;color:#e3b9a8;transition:opacity .3s}.si{font:400 17px/1.200 var(--title);color:#ffe9dc;text-shadow:0 0 8px #1c0504,0 0 4px #1c0504}
+  .pin{display:block}.pin i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;background:var(--ivory);transform:rotate(45deg);box-shadow:0 0 0 7px rgba(244,236,224,.22)}.pin b{position:absolute;right:24px;top:-19px;font:400 30px/1.200 var(--title);color:#fff;text-shadow:0 0 10px #1c0504,0 0 5px #1c0504}
+  .zoom{position:absolute;right:16px;top:16px;display:grid;gap:8px}.zoom button{width:48px;height:48px;display:grid;place-items:center;background:var(--ivory);color:var(--wine)}.zoom svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.700;fill:none}:global(html:not(.js)) :is(.zoom,.tags){display:none}
+  .osm{position:absolute;left:0;bottom:0;font-size:12.500px;line-height:1.300;padding:7px 10px;background:rgba(28,5,4,.86);color:#f0d9cf;text-decoration:none}
+  .side{padding:clamp(44px,5vw,84px) var(--side) clamp(44px,5vw,84px) clamp(28px,4.200vw,72px);align-self:center;max-width:860px}.side>p{margin:18px 0 26px;color:#ecd9cb}
+  dl{margin-top:clamp(26px,2.600vw,42px)}dl>div{display:grid;grid-template-columns:9.500em 1fr;gap:4px 16px;padding:13px 0;border-top:1px solid rgba(211,176,124,.32)}dt{color:var(--gold)}dd{margin:0}dd a{padding:3px 0}.now{display:block;font-weight:600}.now:empty{display:none}li{white-space:nowrap}li span{display:inline-block;min-width:5.300em}.ways{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:4px}
+  @media(max-width:1180px) and (min-width:901px){dl>div{grid-template-columns:1fr;gap:2px;padding:10px 0}}
+  @media(max-width:900px){.plan{grid-template-columns:1fr}.map{order:2;min-height:0;height:min(400px,70svh)}.side{max-width:none;padding:var(--gap) var(--gut)}dl>div{grid-template-columns:8.500em 1fr}.pin b{font-size:26px}}
+  @media(max-width:480px){dl>div{grid-template-columns:1fr;gap:2px}.ways a,dd a{padding:8px 0;display:inline-block}}
+</style>

@@ -1,0 +1,14 @@
+import { test } from 'node:test'; import assert from 'node:assert/strict';
+import { tallinn, type Hours } from '../src/data/hours.ts'; import { sign, rows } from '../src/data/hours-text.ts';
+import raw from '../content/restaurant.json' with { type: 'json' };
+const D = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'] as const;
+const h: Hours = { weekly: D.map((d) => raw.hours[d]) as Hours['weekly'], specials: [], closures: [] };
+const et = (t: string, x = h, a: string[] = []) => sign(x, a, t, 'et'), en = (t: string, x = h, a: string[] = []) => sign(x, a, t, 'en');
+test('open days', () => { assert.equal(et('2027-01-05T12:00'), 'Avatud kuni 23.00'); assert.equal(en('2027-01-07T22:59'), 'Open until 23:00'); });
+test('before opening and after closing', () => { assert.equal(et('2027-01-05T11:59'), 'Suletud · Avame täna kell 12.00'); assert.equal(et('2027-01-05T23:00'), 'Suletud · Avame homme kell 12.00'); assert.equal(en('2027-01-05T23:00'), 'Closed · Opens tomorrow at noon'); });
+test('Friday and Saturday run to midnight', () => { assert.equal(et('2027-01-08T23:59'), 'Avatud kuni keskööni'); assert.equal(en('2027-01-09T23:30'), 'Open until midnight'); assert.equal(et('2027-01-09T00:00'), 'Suletud · Avame täna kell 12.00'); assert.equal(et('2027-01-10T00:00'), 'Suletud · Avame teisipäeval kell 12.00'); });
+test('closed on Sunday and Monday', () => { assert.equal(en('2027-01-10T15:00'), 'Closed · Opens on Tuesday at noon'); assert.equal(et('2027-01-11T15:00'), 'Suletud · Avame homme kell 12.00'); });
+test('holidays', () => { const x: Hours = { ...h, specials: [{ from: '2027-02-24', to: '2027-02-24', closed: true }, { from: '2027-02-25', to: '2027-02-25', closed: false, open: '17:00', close: '01:00' }] }; assert.equal(et('2027-02-24T13:00', x), 'Suletud · Avame homme kell 17.00'); assert.equal(en('2027-02-26T00:30', x), 'Open until 01:00'); });
+test('a day without confirmed hours promises nothing', () => { assert.equal(en('2026-12-31T13:00', h, raw.askByPhone), 'Please call for holiday hours'); assert.equal(et('2026-12-30T23:30', h, raw.askByPhone), 'Pühade lahtiolekuaeg telefonil'); });
+test('Tallinn time, winter and summer', () => { assert.equal(tallinn(Date.parse('2027-01-05T10:00Z')), '2027-01-05T12:00'); assert.equal(tallinn(Date.parse('2027-07-06T09:00Z')), '2027-07-06T12:00'); assert.equal(tallinn(Date.parse('2027-03-28T01:30Z')), '2027-03-28T04:30'); });
+test('the week in rows', () => assert.deepEqual(rows(h, 'et'), [['T–N', '12.00–23.00'], ['R–L', '12.00–00.00'], ['P–E', 'Suletud']]));

@@ -1,0 +1,54 @@
+{
+  "table": ["dim-sum-krevett", "karrikrevetid", "rostitud-part", "krobe-lootosejuur", "vurtsikas-kana", "searibi"],
+  "groups": [
+    { "id": "eelroad", "zh": "開胃菜", "et": "Eelroad", "en": "Starters", "photos": ["dimsum", "ribi"], "dishes": [
+      {"id": "dim-sum-krevett", "price": 15, "zh": "双式点心拼", "et": {"name": "Dim sum’i valik", "text": "Krevett ja bambus, krevett ja kammkarp"}, "en": {"name": "Dim sum platter", "text": "Prawn and bamboo, prawn and scallop"}},
+      {"id": "dim-sum-seened", "price": 13, "zh": "双式点心拼(斋)", "et": {"name": "Dim sum’i valik", "text": "Seened ja köögiviljad"}, "en": {"name": "Dim sum platter", "text": "Mushrooms and vegetables"}},
+      {"id": "dim-sum-hirv", "price": 13, "zh": "蜜汁鹿肉酥", "et": {"name": "Küpsetatud dim sum’id", "text": "Hirveliha"}, "en": {"name": "Baked venison puff"}},
+      {"id": "vegetaarne-kanasalat", "price": 18, "zh": "柚子松子素鸡沙律", "et": {"name": "Vegetaarse „kana“ salat", "text": "Seedermänniseemned ja pomelo"}, "en": {"name": "Vegetarian “chicken” salad", "text": "Pine nuts and pomelo"}},
+      {"id": "tai-tuunikalasalat", "price": 20, "et": {"name": "Taipärane tuunikalasalat", "text": "Värske tuunikala"}, "en": {"name": "Thai-style tuna salad", "text": "Fresh tuna"}},
+      {"id": "tuunikalasashimi", "price": 15, "zh": "南洋风金枪鱼刺身", "et": {"name": "Tuunikalasashimi", "text": "Nanyangi kaste"}, "en": {"name": "Tuna sashimi", "text": "Nanyang sauce"}},
+      {"id": "tuunikalasalsa", "price": 14, "zh": "青柠汁金枪鱼莎莎", "et": {"name": "Tuunikalasalsa", "text": "Laimikaste"}, "en": {"name": "Tuna salsa", "text": "Lime sauce"}},
+      {"id": "kaheksajalg", "price": 18, "zh": "姜葱汁八爪鱼", "et": {"name": "Kaheksajalg", "text": "Ingveri ja rohelise sibula kaste"}, "en": {"name": "Octopus", "text": "Ginger and spring onion sauce"}},
+      {"id": "kalmaar", "price": 22, "zh": "金丝奶香鲜鱿", "et": {"name": "Õrnalt frititud kalmaar", "text": "Tšilli ja karrilehed"}, "en": {"name": "Golden fried squid", "text": "Chilli and curry leaves"}},
+      {"id": "wasabikrevetid", "price": 16, "zh": "日式芥末脆蝦", "et": {"name": "Krõbedad wasabikrevetid", "text": "Kreeka pähklid"}, "en": {"name": "Crispy wasabi prawns", "text": "Walnuts"}},
+      {"id": "pardisalat", "price": 22, "zh": "沙律香酥鸭", "et": {"name": "Krõbe pardilihasalat", "text": "Seedermänniseemned ja šalottsibul"}, "en": {"name": "Crispy duck salad", "text": "Pine nuts and shallot"}},
+      {"id": "searibi", "price": 22, "zh": "茶香薰乳骨", "et": {"name": "Jasmiiniteega suitsutatud searibi"}, "en": {"name": "Jasmine tea-smoked pork ribs"}}
+    ] },
+    { "id": "supid", "zh": "湯類", "et": "Supid", "en": "Soups", "photos": [], "dishes": [
+      {"id": "teravhapu-supp", "price": 11, "zh": "辣湯", "et": {"name": "Teravhapu supp", "text": "Kana, shiitake ja pomelo"}, "en": {"name": "Hot and sour soup", "text": "Chicken, shiitake and pomelo"}},
+      {"id": "meriahvenasupp", "price": 11, "zh": "黃燜鱸魚湯", "et": {"name": "Tšiili meriahvena supp"}, "en": {"name": "Chilean sea bass soup"}}
+    ] },
+    { "id": "kala", "zh": "海鮮類", "et": "Kala ja mereannid", "en": "Fish and seafood", "photos": ["karri"], "dishes": [
+      {"id": "karrikrevetid", "price": 27, "zh": "咖哩汁蝦球", "et": {"name": "Krevetisabad vürtsikas karrikastmes", "text": "Vesikastan, tšilli ja mandlid"}, "en": {"name": "Prawns in spicy curry sauce", "text": "Water chestnut, chilli and almonds"}},
+      {"id": "paltus", "price": 25, "zh": "四川比木魚", "et": {"name": "Paltus", "text": "Sichuani pipar ja tšilli"}, "en": {"name": "Halibut", "text": "Sichuan pepper and chilli"}},
+      {"id": "koha", "price": 29, "zh": "台式三杯鱸魚", "et": {"name": "Koha San Bei kastmes", "text": "Taiwani stiilis"}, "en": {"name": "Pike perch in San Bei sauce", "text": "Taiwanese style"}},
+      {"id": "meriahven", "price": 49, "zh": "蜜汁焗鲈鱼", "et": {"name": "Grillitud Tšiili meriahven", "text": "Hiina mesi"}, "en": {"name": "Grilled Chilean sea bass", "text": "Chinese honey"}}
+    ] },
+    { "id": "liha", "zh": "肉類和雞類", "et": "Liha ja linnuliha", "en": "Meat and poultry", "photos": ["part"], "dishes": [
+      {"id": "jasmiinikana", "price": 17, "zh": "茶香薰脆皮鸡", "et": {"name": "Jasmiiniga küpsetatud kana"}, "en": {"name": "Jasmine roast chicken"}},
+      {"id": "vurtsikas-kana", "price": 17, "zh": "腰果宫保鸡丁", "et": {"name": "Vürtsikas kana", "text": "India pähklid"}, "en": {"name": "Spicy chicken", "text": "Cashew nuts"}},
+      {"id": "krobe-part", "price": 18, "zh": "特制香酥鴨", "et": {"name": "Krõbe part", "text": "Pannkoogid"}, "en": {"name": "Crispy aromatic duck", "text": "Pancakes"}},
+      {"id": "pi-pa-part", "price": 24, "zh": "挂炉琵琶鸭", "et": {"name": "Pi Pa part"}, "en": {"name": "Pi Pa duck"}},
+      {"id": "rostitud-part", "price": 19, "zh": "酱爆鴨片", "et": {"name": "Röstitud part", "text": "Sichuani pipra kaste"}, "en": {"name": "Roast duck", "text": "Sichuan pepper sauce"}},
+      {"id": "mee-sealiha", "price": 18, "zh": "蜜汁芝麻炒肉柳", "et": {"name": "Meega küpsetatud sealiha", "text": "Seesamiseemned"}, "en": {"name": "Honey pork", "text": "Sesame"}},
+      {"id": "veiseliha", "price": 29, "zh": "蒜子黑椒牛仔粒", "et": {"name": "Vokitud veiseliha", "text": "Must pipar ja Merlot"}, "en": {"name": "Stir-fried rib-eye beef", "text": "Black pepper and Merlot"}},
+      {"id": "hirveliha", "price": 33, "zh": "蒙古酱鹿肉", "et": {"name": "Vokitud hirveliha", "text": "Mongoolia stiilis"}, "en": {"name": "Stir-fried venison", "text": "Mongolian style"}}
+    ] },
+    { "id": "koogiviljad", "zh": "蔬菜類", "et": "Köögiviljad", "en": "Vegetables", "photos": ["lootos"], "dishes": [
+      {"id": "vesikastan", "price": 16, "zh": "清炒爽菜", "et": {"name": "Vokitud vesikastan", "text": "Suhkruhernes ja must seen"}, "en": {"name": "Stir-fried water chestnut", "text": "Sugar snap peas and cloud ear mushroom"}},
+      {"id": "krobe-lootosejuur", "price": 15, "zh": "罗汉斋", "et": {"name": "Vokitud köögiviljad", "text": "Krõbe lootosejuur"}, "en": {"name": "Stir-fried vegetables", "text": "Mock abalone and crispy lotus root"}},
+      {"id": "lootosejuur-spargel", "price": 21, "et": {"name": "Vokitud lootosejuur ja spargel", "text": "Must pipar"}, "en": {"name": "Stir-fried lotus root and asparagus", "text": "Black pepper"}},
+      {"id": "chedi-tofu", "price": 14, "zh": "咖哩麻婆豆腐", "et": {"name": "Chedi tofu", "text": "Karrikaste"}, "en": {"name": "Chedi tofu", "text": "Curry sauce"}},
+      {"id": "vegetaarne-kana", "price": 17, "zh": "黑椒素鸡炒甜豆", "et": {"name": "Vokitud vegetaarne „kana“", "text": "Must pipar"}, "en": {"name": "Stir-fried vegetarian “chicken”", "text": "Black pepper"}}
+    ] },
+    { "id": "magustoidud", "zh": "甜點", "et": "Magustoidud", "en": "Desserts", "photos": [], "dishes": [
+      {"id": "liu-sha-bao", "price": 7, "et": {"name": "Liu Sha Bao", "text": "Voolava täidisega Hiina kukkel"}, "en": {"name": "Liu Sha Bao", "text": "Chinese bun with a flowing filling"}},
+      {"id": "sokolaadikook", "price": 9, "zh": "巧克力熔岩蛋糕与香草冰淇淋和黑加仑果酱", "et": {"name": "Šokolaadi-halvaakook", "text": "Vanillijäätis ja mustasõstramoos"}, "en": {"name": "Chocolate halva cake", "text": "Vanilla ice cream and blackcurrant jam"}},
+      {"id": "puuviljad-marjad", "price": 12, "zh": "混合水果和浆果与香槟果冻和薄荷泡沫", "et": {"name": "Puuviljad ja marjad", "text": "Šampanjaželee ja piparmündivaht"}, "en": {"name": "Fruit and berries", "text": "Champagne jelly and peppermint foam"}},
+      {"id": "valge-sokolaad", "price": 9, "zh": "白巧克力慕斯配百香果奶油和椰子", "et": {"name": "Valge šokolaadi mousse", "text": "Granadillikreem ja kookos"}, "en": {"name": "White chocolate mousse", "text": "Passion fruit cream and coconut"}},
+      {"id": "sorbee", "price": 3, "zh": "血橙或芒果雪芭", "et": {"name": "Sorbee", "text": "Veriapelsin või mango"}, "en": {"name": "Sorbet", "text": "Blood orange or mango"}},
+      {"id": "karamellitartalett", "price": 6, "zh": "焦糖挞", "et": {"name": "Karamellitartalett"}, "en": {"name": "Caramel tartlet"}}
+    ] }
+  ]
+}

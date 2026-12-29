@@ -1,0 +1,41 @@
+---
+import { getImage } from 'astro:assets';
+import wide from '../assets/photos/avakaader.jpg'; import tall from '../assets/photos/avakaader-pysti.jpg';
+import { copy, photos } from '../data/copy'; import { facts, paths, type Lang } from '../data/site'; import Book from './Book.astro';
+const { lang } = Astro.props as { lang: Lang }; const t = copy[lang];
+const [w, p] = await Promise.all([getImage({ src: wide, format: 'avif', quality: 60, widths: [900, 1300, 1800, 2400] }), getImage({ src: tall, format: 'avif', quality: 58, widths: [480, 700, 900, 1200, 1600] })]);
+const back = await getImage({ src: wide, format: 'webp', quality: 74, width: 1400 }); const phone = '(max-width: 900px) and (orientation: portrait)';
+---
+<section class="hero dark" data-hero>
+  <div class="film">
+    <picture><source media={phone} type="image/avif" srcset={p.srcSet.attribute} sizes="max(100vw, 56vh)" /><source type="image/avif" srcset={w.srcSet.attribute} sizes="max(71vw, 134vh)" /><img src={back.src} width="2660" height="1995" alt={photos.avakaader[lang]} fetchpriority="high" /></picture>
+    <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-film="/film/chedi-lai" data-film-phone="/film/chedi-pysti" data-phone={phone}></video>
+    <canvas aria-hidden="true" data-petals></canvas>
+  </div>
+  <picture><source media={`${phone}, (max-height: 560px)`} srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><img class="logo" src="/brand/chedi-logo-white.svg" alt="Chedi, Far East Fine Dining" width="420" height="471" /></picture>
+  <div class="words">
+    <h1>{t.hero.h.map((l) => <span>{l}</span>)}</h1>
+    <p class="lead">{t.hero.p}</p>
+    <div class="acts"><Book lang={lang} at="hero" /><a class="more" href={paths.menu[lang]} data-count="nav-menu">{t.seeMenu}</a></div>
+    <p class="now"><span data-status></span><a href="#kontakt">{facts.street}</a></p>
+  </div>
+  <button class="stop" type="button" hidden data-stop data-play={t.hero.play} data-pause={t.hero.pause} aria-label={t.hero.pause}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ii" d="M8.500 5v14M15.500 5v14"/><path class="go" d="M8 5l11 7-11 7z"/></svg></button>
+</section>
+<style>
+  .hero{position:relative;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;display:flex;align-items:flex-end;isolation:isolate}
+  .film{position:absolute;inset:0 0 0 auto;width:71%;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 17%,#000 42%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 17%,#000 42%)}
+  .film::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(23,18,15,.78),rgba(23,18,15,0) 170px,rgba(23,18,15,0) 72%,rgba(23,18,15,.5));pointer-events:none}
+  .film img,.film video,.film canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%}.film video{height:calc(100% - 1px);opacity:0;transition:opacity .5s}.film video.on{opacity:1}.film canvas{z-index:1;pointer-events:none}
+  .logo{position:absolute;left:var(--side);top:clamp(26px,4.200vh,48px);width:clamp(142px,min(13vw,24vh),236px);height:auto}
+  .words{position:relative;padding:0 var(--side) clamp(30px,4.600vh,54px)}h1 span{display:block;white-space:nowrap}h1{font-size:clamp(44px,min(6.100vw,13vh),112px)}
+  .lead{font-size:clamp(17px,1.400vw,21px);margin:clamp(12px,2vh,20px) 0 clamp(20px,3.200vh,32px);max-width:26em}.now{display:flex;flex-wrap:wrap;gap:2px 26px;margin-top:clamp(18px,3vh,32px);font-size:15px;color:var(--mute-d)}.now a{text-decoration-color:var(--brass);padding:4px 0}.now span{padding:4px 0}.now span:empty{display:none}
+  .stop{position:absolute;right:calc(var(--side) - 14px);bottom:22px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%}.stop[hidden]{display:none}.stop svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.700;stroke-linejoin:round;filter:drop-shadow(0 1px 5px rgba(0,0,0,.7))}.stop .go,.stop.off .ii{display:none}.stop.off .go{display:block}
+  @media(max-width:900px) and (orientation:portrait){
+    .hero{min-height:520px;max-height:1100px}.film{inset:0 0 auto;width:100%;height:74%;-webkit-mask-image:linear-gradient(#000 48%,rgba(0,0,0,.55) 74%,transparent 97%);mask-image:linear-gradient(#000 48%,rgba(0,0,0,.55) 74%,transparent 97%)}.film::after{background:linear-gradient(rgba(23,18,15,.85),rgba(23,18,15,0) 140px)}
+    .logo{display:none}.words{width:100%;padding-bottom:26px}h1{font-size:clamp(40px,12.600vw,92px)}.stop{top:calc(var(--bar) + 8px);bottom:auto;right:10px}
+    .lead{margin:10px 0 20px}.now{margin-top:14px}
+  }
+  @media(max-height:560px) and (orientation:landscape){.hero{min-height:330px}.logo{display:none}h1{font-size:clamp(36px,12vh,60px)}.lead{margin:8px 0 14px}.now{margin-top:10px}.words{padding-bottom:18px}}
+  @media(max-width:359px){.acts :global(.btn){padding-inline:20px}}
+  @media(min-width:760px) and (max-width:900px) and (orientation:portrait){h1{font-size:88px}}
+</style>

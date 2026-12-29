@@ -1,0 +1,6 @@
+---
+/** The one booking button. Its words and its address are the same everywhere. */
+import { facts, type Lang } from '../data/site'; import { copy } from '../data/copy';
+const { lang, at, class: cls } = Astro.props as { lang: Lang; at: string; class?: string };
+---
+<a class:list={['btn', cls]} href={facts.booking[lang]} target="_blank" rel="noopener" data-count="reserve" data-at={at}>{copy[lang].book}<span class="sr"> ({copy[lang].newTab})</span></a>

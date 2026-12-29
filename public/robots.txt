@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://chedi.ee/sitemap.xml

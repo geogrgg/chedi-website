@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro'; import Photo from './Photo.astro';
+import { copy } from '../data/copy'; import { facts, type Lang } from '../data/site';
+const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].groups; const f = t.form;
+---
+<Page lang={lang} page="groups">
+  <section class="top dark"><div class="text"><h1>{t.page}</h1><p>{t.lead}</p><ul>{t.list.map((x) => <li>{x}</li>)}</ul></div><Photo name="suur-laud" lang={lang} sizes="(max-width: 900px) 100vw, 62vw" first /></section>
+  <section class="ask ivory sec" id="paring"><div class="wrap">
+    <div class="text"><h2>{f.h}</h2><p>{f.p}</p><p class="or">{f.rather}<a href={`tel:${facts.tel}`} data-count="phone">{facts.phone}</a><a href={`mailto:${facts.email}`} data-count="email">{facts.email}</a></p></div>
+    <form action={`mailto:${facts.email}`} method="post" enctype="text/plain" data-enquiry data-to={facts.email} data-words={JSON.stringify({ subject: f.subject, hello: f.hello, copied: f.copied, failed: f.failed, need: f.need })} novalidate>
+      <label>{f.kind}<select name="kind" data-label={f.kind}>{f.kinds.map((k) => <option>{k}</option>)}</select></label>
+      <label>{f.date}<input type="date" name="date" data-label={f.date} required /></label>
+      <label>{f.guests}<input type="number" name="guests" min="1" max="999" inputmode="numeric" data-label={f.guests} required /></label>
+      <label class="wide">{f.notes}<textarea name="notes" rows="4" data-label={f.notes}></textarea></label>
+      <div class="acts wide"><button class="btn" type="submit" data-count="enquiry">{f.go}</button><button class="more" type="button" data-copy>{f.copy}</button></div>
+      <p class="say wide" role="status" data-say></p>
+    </form>
+  </div></section>
+</Page>
+<style>
+  .top{display:grid;grid-template-columns:5fr 7fr}.top .text{align-self:center;padding:var(--gap) clamp(28px,4vw,72px) var(--gap) var(--side)}.top h1{font-size:clamp(42px,4.700vw,80px)}.top p{margin:18px 0 26px;font-size:18px;color:#eadfce}.top li{padding:11px 0;border-top:1px solid rgba(211,176,124,.35);font:400 clamp(20px,1.700vw,26px)/1.300 var(--title)}.top :global(img){width:100%;height:100%;min-height:clamp(420px,46vw,760px);object-fit:cover}
+  .ask .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5.600vw,100px)}.ask p{margin-top:16px}.or a{display:block;width:fit-content;padding:5px 0;font-weight:600}
+  form{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 24px;align-content:start}form label:first-child,.wide{grid-column:1/-1}label{display:grid;gap:7px;font-weight:600;font-size:15px}input,select,textarea{width:100%;min-height:52px;padding:12px 14px;border:1px solid #8a7466;border-radius:0;background:#fffdf9;font-weight:400;font-size:17px;appearance:none;-webkit-appearance:none}select{background:#fffdf9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23943232' stroke-width='1.700'%3E%3Cpath d='m6 9.500 6 6 6-6'/%3E%3C/svg%3E") right 12px center/24px no-repeat;padding-right:46px}[aria-invalid=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}.say{font-weight:600;color:var(--wine);margin:0!important;min-height:1.700em}:global(html:not(.js)) [data-copy]{display:none}
+  @media(max-width:900px){.top,.ask .wrap{grid-template-columns:1fr}.top .text{padding:44px var(--gut) 34px}.top :global(img){min-height:0;height:min(74vw,520px);order:-1}}
+  @media(max-width:420px){form{grid-template-columns:1fr}}
+</style>

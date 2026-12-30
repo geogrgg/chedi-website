@@ -3,7 +3,7 @@
  * well as forwards and can stop anywhere. The photograph brings the guest to the edge of the table; from there the
  * round top itself, wood and stone, turns to face them, and the plates are laid.
  */
-import { $, $$, clamp, ease, ends, mix, moves, onPage } from './page';
+import { $, $$, clamp, ease, ends, mix, moves, onPage, since } from './page';
 /** Where the table stands in the two photographs: its middle, half its width, all as parts of the picture. */
 const SHOT = { wide: { u: .5228, v: .6777, a: .1821 }, tall: { u: .4345, v: .6995, a: .2952 } }, TILT = 68.5, DEPTH = 3.4;
 /** What the falling petals need to know: how far the walk has come, how much closer the room is, and where the table stands. */
@@ -34,7 +34,7 @@ onPage((signal) => {
     glow.style.opacity = ease(p, .44, .74).toFixed(3); dusk.style.opacity = ease(p, .47, .92).toFixed(3); table.style.setProperty('--end', ease(p, .62, .95).toFixed(3)); const c = ease(p, .9, .995); words.style.opacity = c.toFixed(3); words.style.transform = `translate3d(0,${((1 - c) * 14).toFixed(1)}px,0)`;
     html.classList.toggle('past', p > .1); const now = p > .93; if (now !== open) { open = now; table.classList.toggle('open', open); if (open) table.dispatchEvent(new Event('table-open')); }
   };
-  const step = (t: number) => { const dt = Math.min(.05, (t - last) / 1000 || .016); last = t; cur += (goal - cur) * (1 - Math.exp(-dt * (fine ? 9 : 20))); px += (mx - px) * (1 - Math.exp(-dt * 4)); py += (my - py) * (1 - Math.exp(-dt * 4)); if (Math.abs(goal - cur) < .0004) cur = goal; draw(); raf = cur !== goal || (cur < .2 && Math.abs(mx - px) + Math.abs(my - py) > .004) ? requestAnimationFrame(step) : 0; };
+  const step = (t: number) => { const dt = since(t, last); last = t; cur += (goal - cur) * (1 - Math.exp(-dt * (fine ? 9 : 20))); px += (mx - px) * (1 - Math.exp(-dt * 4)); py += (my - py) * (1 - Math.exp(-dt * 4)); if (Math.abs(goal - cur) < .0004) cur = goal; draw(); raf = cur !== goal || (cur < .2 && Math.abs(mx - px) + Math.abs(my - py) > .004) ? requestAnimationFrame(step) : 0; };
   const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
   const read = () => { goal = clamp((scrollY - top) / travel); if (goal !== cur) run(); };
   const size = () => {

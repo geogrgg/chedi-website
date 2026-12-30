@@ -14,6 +14,8 @@ export const moves = () => document.documentElement.classList.contains('moves');
 export const $ = <T extends HTMLElement = HTMLElement>(q: string, r: ParentNode = document) => r.querySelector<T>(q);
 export const $$ = <T extends HTMLElement = HTMLElement>(q: string, r: ParentNode = document) => [...r.querySelectorAll<T>(q)];
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+/** Seconds since the last picture. A stalled device can hand over a time that lies in the past: time never runs backwards here, and never leaps. */
+export const since = (now: number, last: number, most = .05) => Math.min(most, Math.max(.001, (now - last) / 1000));
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 /** 0 before a, 1 after b, and a soft slope between them. */
 export const ease = (v: number, a = 0, b = 1) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };

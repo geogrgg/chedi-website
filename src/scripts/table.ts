@@ -3,7 +3,7 @@
  * The surface stays under the finger while it is held and comes to rest softly when it is let go. Nothing is
  * measured while it moves, nothing is drawn while it stands still, and the page itself always scrolls past it.
  */
-import { $, $$, clamp, ends, moves, onPage } from './page'; import { chosen } from './place';
+import { $, $$, clamp, ends, moves, onPage, since } from './page'; import { chosen } from './place';
 const RAD = Math.PI / 180, OMEGA = 9.6, DAMP = .94;
 type Plate = { id: string; li: HTMLElement; box: HTMLElement; food: HTMLElement; shade: HTMLElement; tall: number; turn: number };
 /** Where the stone stands now, for the petals that lie on it. */
@@ -28,7 +28,7 @@ onPage((signal) => {
   const text = () => { const rest = Math.abs(angle - goal); if (held) { words.classList.toggle('away', Math.abs(((angle + shown * STEP) % 360 + 540) % 360 - 180) > 13); return; } if (rest < 17 && aim() !== shown) tell(aim()); words.classList.toggle('away', rest > 17 || aim() !== shown); };
   const done = () => { if (!asked) return; asked = false; const li = plates[shown].li; say.textContent = `${$('h3', li)!.textContent}, ${$('.num', li)!.textContent}`; };
   const step = (now: number) => {
-    const dt = Math.min(.034, (now - last) / 1000 || .016); last = now;
+    const dt = since(now, last, .034); last = now;
     if (!held) { const n = 2; for (let k = 0; k < n; k++) { const h = dt / n; speed += (-OMEGA * OMEGA * (angle - goal) - 2 * DAMP * OMEGA * speed) * h; angle += speed * h; } if (Math.abs(angle - goal) < .02 && Math.abs(speed) < .4) { angle = goal; speed = 0; draw(); text(); raf = 0; root.classList.remove('moving'); done(); return; } if (Math.abs(angle - goal) < 1.5 && Math.abs(speed) < 30) done(); }
     draw(); text(); raf = requestAnimationFrame(step);
   };

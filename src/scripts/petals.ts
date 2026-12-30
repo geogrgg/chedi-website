@@ -3,7 +3,7 @@
  * two or three after each other. They flutter as thin curved sheets in real depth, catch the light when they turn, pass behind
  * the table when they fall far away, and keep clear of the words. Two lie on the stone and turn with it.
  */
-import { $$, clamp, ease, ends, onPage } from './page'; import { lively, onStill } from './still'; import { stand } from './table'; import { view } from './opening';
+import { $$, clamp, ease, ends, onPage, since } from './page'; import { lively, onStill } from './still'; import { stand } from './table'; import { view } from './opening';
 type Petal = { x: number; y: number; z: number; vx: number; vy: number; a: number; b: number; c: number; va: number; vb: number; vc: number; ph: number; w: number; size: number; curl: number; tint: number; life: number; out: number };
 const N = 7, MAX = 40, rnd = (a = 1, b = 0) => b + Math.random() * (a - b);
 const VS = `#version 300 es
@@ -50,7 +50,7 @@ onPage((signal) => {
     const f = view.frame, list = BOUGH[view.tall ? 'tall' : 'wide'], b = list[Math.random() < .62 ? 0 : Math.random() < .6 ? 1 : 2], q = Math.random(), z = q < .5 ? rnd(.72, .5) : rnd(1.15, .85); let x = f.x + (b[0] + b[2] * Math.random()) * f.w, y = f.y + (b[1] + b[3] * rnd(1, -1)) * f.h; x = view.x + (x - view.x) * view.far; y = view.y + (y - view.y) * view.far; petals.push(make1(x, y, z));
   };
   const step = (now: number) => {
-    raf = requestAnimationFrame(step); if (!draw || !scene) return; const dt = Math.min(.05, (now - last) / 1000 || .016), t = now / 1000; last = now; const open = scene.dataset.petals === 'opening', on = table(), most = (small ? 6 : 10) * (on ? .4 : 1) * (stand.held ? .5 : 1);
+    raf = requestAnimationFrame(step); if (!draw || !scene) return; const dt = since(now, last), t = now / 1000; last = now; const open = scene.dataset.petals === 'opening', on = table(), most = (small ? 6 : 10) * (on ? .4 : 1) * (stand.held ? .5 : 1);
     /* Long quiet, then two or three in loose succession */
     wait -= dt; if (wait <= 0) { if (petals.length < most) drop(); if (more > 0) { more--; wait = rnd(.9, .25); } else { more = Math.random() < .45 ? Math.round(rnd(2.4, .6)) : 0; wait = on ? rnd(7, 3) : rnd(3.4, 1); } }
     nearIn -= dt; if (nearIn < 0 && open && view.p < .3) { nearIn = rnd(22, 12); petals.push(make1(W * rnd(1, .72), -70, rnd(3, 2.4))); }

@@ -1,18 +1,7 @@
 ---
-/** The end of the evening: the logo, one last invitation, and a floor that keeps the petals which have fallen. */
-import { copy } from '../data/copy'; import type { Lang } from '../data/site'; import Book from './Book.astro'; import Oks from './Oks.astro';
+/** The last screen: the whole logo, the way to a table and the petals that have come down so far. */
+import Rise from './Rise.astro'; import Eave from './Eave.astro'; import Book from './Book.astro'; import { copy } from '../data/copy'; import type { Lang } from '../data/site';
 const { lang } = Astro.props as { lang: Lang }; const t = copy[lang];
 ---
-<section class="end oak" data-fall="1">
-  <Oks kind="oks" side="left" class="e1" slow={1} /><Oks kind="kobar" side="right" class="e2" slow={5} />
-  <img src="/brand/chedi-logo-white.svg" alt="Chedi, Far East Fine Dining" width="420" height="471" loading="lazy" data-in />
-  <h2 data-in>{t.end.h}</h2><div data-in><Book lang={lang} at="closing" /></div>
-  <canvas aria-hidden="true" data-floor></canvas>
-</section>
-<style>
-  .end{position:relative;overflow:clip;display:grid;justify-items:center;text-align:center;padding:clamp(96px,9vw,150px) var(--gut) clamp(170px,16vw,260px);background:var(--oak),radial-gradient(60% 60% at 50% 36%,#4a1210,var(--night))}
-  img{position:relative;z-index:3;width:clamp(210px,24vw,380px);height:auto}h2{position:relative;z-index:3;font-size:clamp(28px,3.200vw,54px);margin:34px 0 28px}div{position:relative;z-index:3}
-  .end :global(.e1){position:absolute;z-index:2;width:clamp(300px,38vw,700px);left:-7vw;top:-2vw}.end :global(.e2){position:absolute;z-index:2;width:clamp(280px,33vw,620px);right:-4vw;top:-2vw}
-  canvas{position:absolute;inset:auto 0 0;width:100%;height:clamp(150px,15vw,240px);z-index:1}
-  @media(max-width:900px){.end{padding-top:clamp(170px,46vw,300px)}.end :global(.e1){width:78vw;left:-34vw;top:-4px}.end :global(.e2){width:62vw;right:-16vw;top:-20px}}
-</style>
+<section class="end" data-g="red" data-fall="1"><Eave /><span class="logo" role="img" aria-label="Chedi, Far East Fine Dining"></span><Rise lines={t.end.h} /><Book lang={lang} at="closing" /><canvas data-floor aria-hidden="true"></canvas></section>
+<style>.end{position:relative;display:grid;justify-items:center;text-align:center;padding:clamp(50px,5vw,90px) var(--gut) clamp(170px,17vw,290px)}.logo{width:clamp(190px,21vw,380px)}.end :global(h2){margin:clamp(34px,4vw,70px) 0 clamp(26px,3vw,50px);font-size:clamp(46px,9vw,176px)}canvas{position:absolute;left:0;bottom:0;width:100%;height:clamp(110px,12vw,200px);pointer-events:none}.end :global(.btn){min-height:64px;padding:0 40px;font-size:18px}</style>

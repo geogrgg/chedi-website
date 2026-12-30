@@ -1,0 +1,15 @@
+---
+/** Chedi's own cherry tree and laid table, cut out of two photographs from the same evening and set on plain colour. */
+import { Picture } from 'astro:assets'; import tree from '../assets/scene/puu.png'; import set from '../assets/scene/laud.png';
+import { scene } from '../data/copy';
+const { lang } = Astro.props as { lang: 'et' | 'en' };
+---
+<div class="scene" data-scene>
+  <div class="tree" data-tree><Picture src={tree} formats={['avif']} fallbackFormat="webp" quality={62} widths={[420, 560, 720, 960, 1500]} sizes="(max-width: 900px) 64vw, 59vh" alt={scene[lang]} loading="eager" fetchpriority="high" decoding="async" /></div>
+  <div class="set" data-set><Picture src={set} formats={['avif']} fallbackFormat="webp" quality={64} widths={[420, 560, 780, 1100, 1616]} sizes="(max-width: 900px) 68vw, 63vh" alt="" loading="eager" decoding="async" /></div>
+</div>
+<style>
+  /* Both layers share one frame of 2319 by 3280, so they always meet */
+  .scene{position:absolute;aspect-ratio:2319/3280}.tree,.set{position:absolute;will-change:transform}.scene :global(img){width:100%;height:auto}
+  .tree{left:29.324%;top:2.317%;width:64.683%;transform-origin:64% 96%}.set{left:.69%;top:67.043%;width:69.685%;transform-origin:50% 60%}
+</style>

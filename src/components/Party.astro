@@ -1,0 +1,6 @@
+---
+import Eave from './Eave.astro'; import Rise from './Rise.astro'; import Mail from './Mail.astro'; import { copy } from '../data/copy'; import { paths, type Lang } from '../data/site';
+const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].groups;
+---
+<section class="party" data-g="blush"><Eave /><div class="row"><Rise lines={t.h} /><div><p>{t.p}</p><a class="more" href={paths.groups[lang]} data-go data-count="nav-groups">{t.more}<span class="sr">: {t.page}</span></a></div></div><Mail lang={lang} /></section>
+<style>.party{position:relative;padding:clamp(60px,6.400vw,120px) var(--gut) var(--gap)}.row{display:grid;grid-template-columns:1fr minmax(0,460px);gap:24px clamp(30px,5vw,90px);align-items:end;margin-bottom:clamp(44px,6vw,110px)}.row p{font-size:clamp(17px,1.400vw,22px)}@media(max-width:900px){.row{grid-template-columns:1fr}}</style>

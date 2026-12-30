@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import Doors from '../components/Doors.astro'; import Bar from '../components/Bar.astro'; import Foot from '../components/Foot.astro';
+import Cover from '../components/Cover.astro'; import Bar from '../components/Bar.astro'; import Foot from '../components/Foot.astro';
 import { copy } from '../data/copy'; import { facts, hours, askByPhone, paths, type Lang, type PageId } from '../data/site'; import { hoursLd, tallinn } from '../data/hours';
 import { SHARE } from 'astro:env/client';
 const { lang, page } = Astro.props as { lang: Lang; page: PageId | 'lost' }; const t = copy[lang];
@@ -14,18 +14,18 @@ const ld = { '@context': 'https://schema.org', '@type': 'Restaurant', '@id': abs
     <title>{title}</title><meta name="description" content={desc} />
     {real ? <><link rel="canonical" href={abs(paths[page as PageId][lang])} /><link rel="alternate" hreflang="et" href={abs(paths[page as PageId].et)} /><link rel="alternate" hreflang="en" href={abs(paths[page as PageId].en)} /><link rel="alternate" hreflang="x-default" href={abs(paths[page as PageId].et)} /></> : <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" /><meta property="og:site_name" content="Chedi" /><meta property="og:locale" content={lang === 'et' ? 'et_EE' : 'en_GB'} /><meta property="og:title" content={title} /><meta property="og:description" content={desc} /><meta property="og:image" content={new URL('/og.jpg', SHARE).href} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />{real && <meta property="og:url" content={abs(paths[page as PageId][lang])} />}<meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#1b0706" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content={page === 'menu' || page === 'groups' ? '#ffc8be' : '#a81e22'} /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/philosopher.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
-    <link rel="preload" href="/brand/chedi-logo-white.svg" as="image" type="image/svg+xml" />
-    <script is:inline>(function(h){h.classList.add('js');try{var s=sessionStorage,k='chedi-uks',was=s.getItem(k);s.setItem(k,'lahti');if(matchMedia('(prefers-reduced-motion:reduce)').matches||(was&&was!=='kinni'))return;h.classList.add('shut','still');h.dataset.first=was?'':'1';setTimeout(function(){h.classList.remove('still','shut')},2600)}catch(e){}})(document.documentElement)</script>
+    <link rel="preload" href="/brand/chedi-logo-white.svg" as="image" type="image/svg+xml" crossorigin />
+    <script is:inline>(function(h){h.classList.add('js');try{var s=sessionStorage,k='chedi-kate',was=s.getItem(k);s.setItem(k,'lahti');if(matchMedia('(prefers-reduced-motion:reduce)').matches||(was&&was!=='kinni'))return;h.classList.add('shut','still');h.dataset.first=was?'':'1';setTimeout(function(){h.classList.remove('still','shut')},2400)}catch(e){}})(document.documentElement)</script>
   </head>
   <body data-page={page} data-hours={JSON.stringify({ hours, askByPhone })}>
     <a class="skip" href="#sisu">{t.skip}</a>
-    <Doors />
+    <Cover />
     <Bar lang={lang} page={page} />
     <main id="sisu" tabindex="-1"><slot /></main>
-    <Foot lang={lang} plain={page === 'privacy' || page === 'lost'} />
+    <Foot lang={lang} />
     <canvas id="petals" aria-hidden="true"></canvas>
     <script>import '../scripts/site';</script>
   </body>

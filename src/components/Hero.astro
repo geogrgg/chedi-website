@@ -1,43 +1,34 @@
 ---
-import { getImage } from 'astro:assets';
-import wide from '../assets/photos/avakaader.jpg'; import tall from '../assets/photos/avakaader-pysti.jpg';
-import { copy, photos } from '../data/copy'; import { facts, paths, type Lang } from '../data/site'; import Book from './Book.astro'; import Oks from './Oks.astro';
+import { copy } from '../data/copy'; import { paths, type Lang } from '../data/site'; import Book from './Book.astro'; import Word from './Word.astro'; import Scene from './Scene.astro'; import Eave from './Eave.astro';
 const { lang } = Astro.props as { lang: Lang }; const t = copy[lang];
-const [w, p] = await Promise.all([getImage({ src: wide, format: 'avif', quality: 60, widths: [900, 1300, 1800, 2400] }), getImage({ src: tall, format: 'avif', quality: 58, widths: [480, 700, 900, 1200, 1600] })]);
-const back = await getImage({ src: wide, format: 'webp', quality: 74, width: 1400 }); const phone = '(max-width: 900px) and (orientation: portrait)';
 ---
-<section class="hero dark" data-hero data-fall="1">
-  <div class="film">
-    <picture><source media={phone} type="image/avif" srcset={p.srcSet.attribute} sizes="max(100vw, 80vh)" /><source type="image/avif" srcset={w.srcSet.attribute} sizes="max(100vw, 134vh)" /><img src={back.src} width="2660" height="1995" alt={photos.avakaader[lang]} fetchpriority="high" /></picture>
-    <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-film="/film/chedi-lai" data-film-phone="/film/chedi-pysti" data-phone={phone}></video>
+<section class="hero" data-g="red" data-hero data-fall="1">
+  <div class="name" data-name><Word /></div>
+  <Scene lang={lang} />
+  <div class="words"><Eave />
+    <h1>{t.hero.h[0]}<br />{t.hero.h[1]}</h1>
+    <div class="side"><p>{t.hero.p}</p><div class="acts"><Book lang={lang} at="hero" /><a class="more" href={paths.menu[lang]} data-go data-count="nav-menu" data-at="hero">{t.seeMenu}</a></div></div>
   </div>
-  <div class="frame" aria-hidden="true"><i class="t"></i><i class="r"></i><i class="b"></i><i class="l"></i><s></s><s></s><s></s><s></s></div>
-  <Oks kind="kobar" side="right" sizes="(max-width: 900px) 62vw, 30vw" first class="hk" /><Oks kind="oks" side="left" sizes="(max-width: 900px) 62vw, 32vw" first slow={3} class="ho" />
-  <img class="logo" src="/brand/chedi-logo-white.svg" alt="Chedi, Far East Fine Dining" width="420" height="471" />
-  <div class="words">
-    <h1>{t.hero.h.map((l) => <span><b>{l}</b></span>)}</h1>
-    <p class="lead">{t.hero.p}</p>
-    <div class="acts"><Book lang={lang} at="hero" /><a class="btn line" href={paths.menu[lang]} data-doors data-count="nav-menu">{t.seeMenu}</a></div>
-    <p class="now"><span data-status></span><a href="#kontakt">{facts.street}</a></p>
-  </div>
-  <button class="stop" type="button" hidden data-stop data-play={t.hero.play} data-pause={t.hero.pause} aria-label={t.hero.pause}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ii" d="M8.500 5v14M15.500 5v14"/><path class="go" d="M8 5l11 7-11 7z"/></svg></button>
 </section>
 <style>
-  .hero{--e:clamp(12px,1.500vw,24px);position:relative;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:end;isolation:isolate;text-align:center}
-  .film{position:absolute;inset:0;z-index:-1}.film::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 40% at 50% 23%,rgba(27,7,6,.74),rgba(27,7,6,.4) 55%,transparent),linear-gradient(rgba(27,7,6,.8),rgba(27,7,6,.16) 30%,rgba(27,7,6,.14) 42%,rgba(27,7,6,.62) 64%,rgba(27,7,6,.95) 94%)}
-  .film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}.film video{opacity:0;transition:opacity .5s}.film video.on{opacity:1}
-  .hero::after{content:"";position:absolute;inset:0 0 auto;height:calc(var(--bar)*1.9);z-index:2;pointer-events:none;background:linear-gradient(rgba(27,7,6,.94),rgba(27,7,6,.72) 42%,transparent)}.frame i{position:absolute;background:var(--gold);opacity:.62;transition:transform 1.300s .5s var(--ease)}.t,.b{height:1px;inset-inline:calc(var(--e) + 34px)}.t{top:var(--e)}.b{bottom:var(--e)}.l,.r{width:1px;inset-block:calc(var(--e) + 34px)}.l{left:var(--e)}.r{right:var(--e)}:global(.shut) .frame .t,:global(.shut) .frame .b{transform:scaleX(0)}:global(.shut) .frame .l,:global(.shut) .frame .r{transform:scaleY(0)}
-  .frame s{position:absolute;width:34px;height:34px;opacity:.75;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke='%23e0bd86'%3E%3Cpath d='M34 .5H9.500V9.500H.5V34M34 9.500H18.500V18.500H9.500V34M9.500 9.500V18.500H18.500V9.500'/%3E%3C/svg%3E")}.frame s:nth-of-type(1){left:var(--e);top:var(--e)}.frame s:nth-of-type(2){right:var(--e);top:var(--e);transform:scaleX(-1)}.frame s:nth-of-type(3){left:var(--e);bottom:var(--e);transform:scaleY(-1)}.frame s:nth-of-type(4){right:var(--e);bottom:var(--e);transform:scale(-1)}
-  .hero :global(.hk){width:clamp(300px,33vw,640px);right:-3vw;top:-3vw}.hero :global(.ho){width:clamp(280px,31vw,600px);left:-5vw;top:-2vw}
-  .logo{position:absolute;z-index:3;top:clamp(74px,10.500vh,120px);width:clamp(130px,min(15vw,23.500vh),270px);height:auto;filter:drop-shadow(0 3px 22px rgba(20,4,3,.85))}
-  .words{position:relative;z-index:3;padding:0 var(--gut) clamp(40px,6.400vh,72px)}h1{font-size:clamp(46px,min(8.200vw,15.500vh),156px);line-height:.98}h1 span{display:block;overflow:hidden;white-space:nowrap;padding:.12em .1em 0;margin-top:-.12em}h1 b{display:block;font-weight:400;transition:transform 1.250s .42s var(--ease)}h1 span+span b{transition-delay:.54s}:global(.shut) h1 b{transform:translateY(112%)}
-  .lead{font:400 clamp(19px,1.700vw,26px)/1.400 var(--title);margin:clamp(12px,2vh,20px) auto clamp(20px,3.200vh,32px)}.acts{justify-content:center;gap:14px}.now{display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px;margin:clamp(14px,2.400vh,24px) auto 0;font-size:15px;color:#f1dfcf}.now a{text-decoration-color:var(--gold);padding:6px 0}.now span{padding:6px 0}.now span:empty{display:none}
-  .stop{position:absolute;z-index:4;right:calc(var(--e) + 8px);bottom:calc(var(--e) + 8px);width:48px;height:48px;display:grid;place-items:center}.stop[hidden]{display:none}.stop svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.700;stroke-linejoin:round;filter:drop-shadow(0 1px 5px rgba(0,0,0,.7))}.stop .go,.stop.off .ii{display:none}.stop.off .go{display:block}
-  @media(max-width:900px) and (orientation:portrait){
-    .hero{min-height:560px;max-height:1100px}.logo{top:calc(var(--bar) + 14px);width:clamp(118px,min(38vw,21svh),230px)}h1{font-size:clamp(38px,12.400vw,104px)}
-    :global(:lang(en)) h1{font-size:clamp(34px,11vw,92px)}.hero :global(.hk){width:66vw;right:-19vw;top:-4vw}.hero :global(.ho){width:72vw;left:-31vw;top:-6px}
-    .words{width:100%;padding:0 26px calc(var(--e) + 24px)}.lead{margin:10px auto 18px;font-size:clamp(17px,4.700vw,24px)}.now{margin-top:10px;font-size:14px;gap:0 18px}.acts{flex-wrap:nowrap;gap:10px}.acts :global(.btn){flex:1 1 0;padding-inline:8px;font-size:15px;max-width:240px}.stop{bottom:auto;top:calc(50% - 66px);right:14px}
+  .hero{position:sticky;top:0;height:100svh;min-height:600px;overflow:clip;isolation:isolate}
+  .name{position:absolute;z-index:-2;left:var(--gut);right:var(--gut);top:calc(47svh - 11vw);color:var(--blush);will-change:transform}.name :global(.word){width:100%;height:auto;fill:currentColor;overflow:hidden}
+  .hero :global(.scene){z-index:-1;height:128svh;min-height:768px;top:-6svh;left:max(50vw - 31svh,29vw)}
+  .words{position:absolute;inset:auto var(--gut) clamp(26px,4svh,46px);display:flex;justify-content:space-between;align-items:flex-end;gap:30px;pointer-events:none}.words>*{pointer-events:auto}.words :global(.eave){display:none}
+  h1{font-size:clamp(46px,min(5vw,9svh),104px)}.side{width:min(21.500vw,310px)}.side p{margin-bottom:18px;font-size:clamp(16px,1.300vw,20px);line-height:1.450}
+  /* Opening: the letters come up, the tree grows, the table is set */
+  :global(.js) .name :global(path){animation:up 1.250s calc(.05s + var(--i)*.07s) var(--out) both}@keyframes up{from{transform:translateY(104%)}}
+  :global(.js) .hero :global(.tree img){transform-origin:64% 96%;animation:grow 1.700s .32s var(--out) both}@keyframes grow{from{transform:translateY(112%) scale(.8)}}:global(.js) .hero :global(.set img){animation:lay 1.500s .5s var(--out) both}@keyframes lay{from{transform:translateY(105%)}}
+  :global(.shut) .hero :global(:is(.name path,.tree img,.set img)){animation-play-state:paused}
+  @media(min-width:901px) and (max-width:1240px){.hero :global(.scene){left:27.500vw;height:112svh;top:6svh;min-height:672px}.name{top:calc(42svh - 11vw)}.side{width:216px}}
+  @media(max-width:900px){
+    .hero{--p:234px;min-height:560px;position:relative}.name{top:128px}
+    .hero :global(.scene){min-height:0;height:calc((100svh - 108px - var(--p))/.83);top:calc(108px - (100svh - 108px - var(--p))*.03);left:50%;translate:-60% 0}
+    .words{--bg:var(--paper);inset:auto 0 0;display:block;height:var(--p);padding:4px var(--gut) 0;background:var(--paper);color:var(--wine);--a:var(--red);--b:#fff;--c:var(--wine);--d:#fff}.words :global(.eave){display:block;height:34px}
+    h1{font-size:clamp(36px,10.600vw,64px)}.side{width:auto}.side p{margin:10px 0 14px;font-size:15.500px;max-width:none}.acts{gap:12px 22px}
   }
-  @media(max-width:359px){.acts :global(.btn){font-size:14px}.words{padding-inline:20px}}
-  @media(max-height:560px) and (orientation:landscape){.hero{min-height:330px}.logo{display:none}h1{font-size:clamp(36px,13vh,60px)}.lead{margin:8px auto 12px}.now{margin-top:6px}.words{padding-bottom:26px}}
+  @media(max-width:374px){.hero{--p:236px}h1{font-size:35px}.side p{font-size:14.500px}.acts{flex-wrap:nowrap;gap:14px}.acts :global(.btn){padding:0 18px;font-size:15px}.acts .more{font-size:15px;white-space:nowrap}}
+  @media(min-width:600px) and (max-width:900px){.hero{--p:268px}.name{top:140px}}
+  /* A phone held sideways */
+  @media(max-width:900px) and (max-height:520px) and (min-aspect-ratio:5/4){.hero{--p:140px;min-height:380px}.name{top:52px;left:150px;right:90px}.hero :global(.scene){height:calc((max(100svh,380px) - 10px - var(--p))/.83);top:6px}.words{display:grid;grid-template-columns:auto 1fr;gap:0 40px;align-items:center;padding-top:22px}h1{font-size:36px}.side p{margin:0 0 8px}}
 </style>

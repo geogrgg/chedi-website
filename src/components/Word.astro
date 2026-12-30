@@ -1,0 +1,5 @@
+---
+/** The five letters out of the logo's own drawing, for use at the full width of the screen. The complete logo always stands on the same page. */
+import w from '../data/word.json';
+---
+<svg class="word" viewBox="318 1189 788 176" aria-hidden="true">{w.map((d, i) => <path d={d} style={`--i:${i}`} />)}</svg>

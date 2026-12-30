@@ -20,7 +20,7 @@ void main(){float v=uv.y,u=uv.x;
  vec3 pale=vec3(1.,.935,.93), pink=vec3(.965,.70,.735), deep=vec3(.80,.36,.44);
  float vein=pow(abs(sin((u/(w+.05))*8.5)),10.)*.10*smoothstep(.05,.5,v)*(1.-smoothstep(.6,.95,v));
  vec3 c=mix(pink,pale,smoothstep(.05,.62,v+.16*abs(u))); c=mix(deep,c,smoothstep(0.,.22,v)); c=mix(c,pink,tint*.55+vein);
- c*=mix(.50,1.06,l); c+=vec3(.14,.05,.05)*back*(1.-l); a*=fade; o=vec4(c*a,a);}`;
+ c=mix(c*vec3(.90,.62,.64),c*1.05,l); c+=vec3(.10,.04,.04)*back*(1.-l); a*=fade; o=vec4(c*a,a);}`;
 
 type Layer = { cv: HTMLCanvasElement; draw(list: Petal[], y: (p: Petal) => number, floor: boolean): void; size(w: number, h: number): void };
 function layer(cv: HTMLCanvasElement): Layer | null {
@@ -32,18 +32,18 @@ function layer(cv: HTMLCanvasElement): Layer | null {
   g.useProgram(pr); const res = g.getUniformLocation(pr, 'res'); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); let w = 0, h = 0, empty = false;
   return { cv,
     size(W, H) { const d = Math.min(2, devicePixelRatio || 1); w = W; h = H; const cw = Math.round(W * d), ch = Math.round(H * d); if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; } g.viewport(0, 0, cw, ch); },
-    draw(list, y, floor) { let n = 0; for (const p of list) { if (n >= MAX) break; const f = floor ? .6 + .4 * p.lie : Math.min(1, p.life * 2) * (p.z < .75 ? .74 : p.z > 1.5 ? .8 : 1); data.set([p.x, y(p), p.z, p.size, p.a, p.b, p.c, floor ? 0 : p.z > 1.5 ? (p.z - 1.2) * 1.05 : p.z < .7 ? .22 : 0, p.curl, p.tint, f], n++ * 11); }
+    draw(list, y, floor) { let n = 0; for (const p of list) { if (n >= MAX) break; const f = floor ? .6 + .4 * p.lie : air * Math.min(1, p.life * 2) * (p.z < .75 ? .74 : p.z > 1.5 ? .8 : 1); data.set([p.x, y(p), p.z, p.size, p.a, p.b, p.c, floor ? 0 : p.z > 1.5 ? (p.z - 1.2) * 1.05 : p.z < .7 ? .22 : 0, p.curl, p.tint, f], n++ * 11); }
       if (!n && empty) return; empty = !n; g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); if (!n) return; g.bufferSubData(g.ARRAY_BUFFER, 0, data.subarray(0, n * 11)); g.uniform2f(res, w, h); g.drawElementsInstanced(g.TRIANGLES, N * N * 6, g.UNSIGNED_SHORT, 0, n); } };
 }
 
-let W = 0, H = 0, petals: Petal[] = [], rest: Petal[] = [], gust = 0, gustV = 0, last = 0, sy = 0, raf = 0, stir = true;
+let air = 1, W = 0, H = 0, petals: Petal[] = [], rest: Petal[] = [], gust = 0, gustV = 0, last = 0, sy = 0, raf = 0, stir = true;
 let floor: { l: Layer; t: number; h: number } | null = null, zones: { t: number; b: number; k: number }[] = []; const mouse = { x: -999, y: -999, vx: 0, vy: 0, t: 0 };
 function make(x: number, y: number): Petal {
   const q = Math.random(), z = q < .46 ? rnd(.95, .55) : q < .88 ? rnd(1.25, .95) : rnd(2.3, 1.6);
   return { x, y, z, vx: rnd(18, -6), vy: 34 * z, a: rnd(6.28), b: rnd(6.28), c: rnd(6.28), va: rnd(1.5, -1.5), vb: rnd(1.2, -1.2), vc: rnd(1, -1), ph: rnd(6.28), w: rnd(2.5, 1.35), size: rnd(23, 15) * z, curl: rnd(1.35, .5), tint: rnd(), life: 0, lie: 0 };
 }
 const lay = (x: number, d: number) => { if (rest.length > 330) rest.shift(); const z = .62 + d * .8; rest.push({ ...make(x, 0), z, size: 26 * z, lie: d, a: rnd(1.12, .62), b: rnd(.35, -.35), c: rnd(6.28), curl: rnd(.9, .3), vx: 0, vy: 0, vc: 0 }); stir = true; };
-const goal = () => { const m = scrollY + innerHeight * .5, z = zones.find((q) => m >= q.t && m < q.b); return Math.round((W < 720 ? 26 : W < 1200 ? 38 : 54) * (z ? z.k : .2)); };
+const goal = () => { const m = scrollY + innerHeight * .5, z = zones.find((q) => m >= q.t && m < q.b); return Math.round((W < 720 ? 26 : W < 1200 ? 38 : 54) * (z ? z.k : 0)); };
 const quiver = (t: number, x: number, y: number) => Math.sin(t * .37 + x * .0021) + .6 * Math.sin(t * .83 + y * .0034 + 1.7) + .35 * Math.sin(t * 1.7 + x * .006);
 /** Reads the page: how much falls where, and where the floor is. */
 function survey() { const at = (e: Element) => { const r = e.getBoundingClientRect(); return { t: r.top + scrollY, b: r.bottom + scrollY, h: r.height }; }; zones = [...document.querySelectorAll<HTMLElement>('[data-fall]')].map((e) => ({ ...at(e), k: Number(e.dataset.fall) })); if (floor) { const r = at(floor.l.cv); floor.t = r.t; floor.h = r.h; floor.l.size(W, r.h); stir = true; } }
@@ -51,7 +51,7 @@ function survey() { const at = (e: Element) => { const r = e.getBoundingClientRe
 function step(now: number, main: Layer) {
   const dt = Math.min(.05, (now - last) / 1000 || .016), t = now / 1000; last = now; const s = scrollY, ds = s - sy; sy = s;
   gustV += (-ds * .012 - gustV) * Math.min(1, dt * 5); gust += (gustV + .22 * quiver(t, 0, 0) - gust) * Math.min(1, dt * 2.2); mouse.vx *= Math.exp(-dt * 7); mouse.vy *= Math.exp(-dt * 7);
-  const g = goal(), low = floor && s + innerHeight > floor.t; if (petals.length < g && Math.random() < dt * (g - petals.length) * .9) petals.push(make(rnd(W * 1.05, -W * .15), -30));
+  const g = goal(); air += ((g ? 1 : 0) - air) * Math.min(1, dt * 4); const low = floor && s + innerHeight > floor.t; if (petals.length < g && Math.random() < dt * (g - petals.length) * .9) petals.push(make(rnd(W * 1.05, -W * .15), -30));
   for (let i = petals.length - 1; i >= 0; i--) {
     const p = petals[i]; p.life += dt; p.ph += p.w * dt; const w = quiver(t, p.x, p.y + s);
     const tx = (16 + w * 26 + gust * 38) * p.z + Math.sin(p.ph) * 46 * p.z, ty = (38 + 17 * Math.cos(p.ph * 2)) * p.z + Math.abs(gust) * 3; p.vx += (tx - p.vx) * Math.min(1, dt * 1.9); p.vy += (ty - p.vy) * Math.min(1, dt * 2.2);

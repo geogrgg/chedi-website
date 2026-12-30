@@ -1,25 +1,21 @@
 ---
 /** The practical end of every page. */
 import { copy } from '../data/copy'; import { facts, hours, paths, type Lang } from '../data/site'; import { rows } from '../data/hours-text';
-const { lang, plain = false } = Astro.props as { lang: Lang; plain?: boolean }; const t = copy[lang]; const other: Lang = lang === 'et' ? 'en' : 'et'; const x = { target: '_blank', rel: 'noopener' };
+const { lang } = Astro.props as { lang: Lang }; const t = copy[lang]; const other: Lang = lang === 'et' ? 'en' : 'et'; const x = { target: '_blank', rel: 'noopener' };
 ---
-<footer id="jalus">
+<footer id="jalus" data-g="wine">
   <div class="cols">
-    {plain && <a class="logo" data-doors href={paths.home[lang]} aria-label={`Chedi, ${t.nav.home}`}><img src="/brand/chedi-logo-white.svg" alt="" width="132" height="148" loading="lazy" /></a>}
-    <div><h2>{t.contact.hours}</h2><dl>{rows(hours, lang).map(([d, h]) => <div><dt>{d}</dt><dd>{h}</dd></div>)}</dl></div>
-    <div><h2>{t.nav.contact}</h2><p>{facts.street}<br />{facts.postal} {facts.city}</p><p><a href={`tel:${facts.tel}`} data-count="phone">{facts.phone}</a><a href={`mailto:${facts.email}`} data-count="email">{facts.email}</a></p></div>
-    <nav aria-label={t.foot.links}><h2>{t.foot.links}</h2><p><a href={paths.menu[lang]} data-doors>{t.nav.menu}</a><a href={paths.groups[lang]} data-doors>{t.nav.groups}</a><a href={facts.booking[lang]} {...x} data-count="reserve" data-at="foot">{t.book}</a><a data-doors href={paths.home[other]} lang={other} hreflang={other} data-count={`language-${other}`}>{t.other.long}</a></p></nav>
-    <div><h2>{t.foot.follow}</h2><p class="soc"><a href={facts.instagram} {...x} data-count="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="2.500" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.300"/><path d="M17.400 6.600h.01"/></svg>Instagram</a><a href={facts.facebook} {...x} data-count="facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.500 2.500h-3a5 5 0 0 0-5 5v3h-3v4h3v7.500h4v-7.500h3l1-4h-4v-3a1 1 0 0 1 1-1h3z"/></svg>Facebook</a></p></div>
+    <div><h2>{t.contact.address}</h2><p>{facts.street}<br />{facts.postal} {facts.city}</p></div>
+    <div><h2>{t.contact.hours}</h2><dl>{rows(hours, lang).map(([d, h]) => <div><dt>{d}</dt><dd class="num">{h}</dd></div>)}</dl></div>
+    <div><h2>{t.nav.contact}</h2><p><a href={`tel:${facts.tel}`} data-count="phone">{facts.phone}</a><a href={`mailto:${facts.email}`} data-count="email">{facts.email}</a><a href={`mailto:${facts.events}`} data-count="events">{facts.events}</a></p></div>
+    <nav aria-label={t.foot.links}><h2>{t.foot.links}</h2><p><a href={paths.menu[lang]} data-go>{t.nav.menu}</a><a href={paths.groups[lang]} data-go>{t.nav.groups}</a><a href={facts.booking[lang]} {...x} data-count="reserve" data-at="foot">{t.book}</a><a data-go href={paths.home[other]} lang={other} hreflang={other} data-count={`language-${other}`}>{t.other.long}</a></p></nav>
+    <div><h2>{t.foot.follow}</h2><p><a href={facts.instagram} {...x} data-count="instagram">Instagram</a><a href={facts.facebook} {...x} data-count="facebook">Facebook</a></p></div>
   </div>
-  <p class="last"><span>© {new Date().getFullYear()} Restoran Chedi</span><a href={paths.privacy[lang]} data-doors>{t.nav.privacy}</a></p>
+  <p class="last"><span>© {new Date().getFullYear()} Restoran Chedi</span><a href={paths.privacy[lang]} data-go>{t.nav.privacy}</a></p>
 </footer>
 <style>
-  footer{position:relative;background:var(--charcoal);color:var(--ivory);padding:clamp(44px,4.500vw,68px) var(--gut) 18px;font-size:15px;line-height:1.6}
-  .cols{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:36px clamp(24px,4vw,64px);max-width:var(--wide);margin:0 auto}.logo{grid-column:1/-1;justify-self:center}.logo img{width:132px;height:auto}
-  h2{letter-spacing:.04em;font:500 14px/1.4 var(--text);color:var(--gold);margin-bottom:10px}p+p{margin-top:10px}p a{display:block;text-decoration:none;padding:4px 0;width:fit-content}@media(hover:hover){a:hover{text-decoration:underline}}
-  dl>div{display:grid;grid-template-columns:4.900em auto;justify-content:start;gap:8px;padding:4px 0}dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}.soc a{display:flex;align-items:center;gap:10px;min-height:40px}.soc svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
-  .last{max-width:var(--wide);margin:clamp(28px,3vw,44px) auto 0;padding-top:14px;border-top:1px solid rgba(183,146,90,.3);display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--mute-d)}
-  @media(max-width:1080px){.logo img{width:104px}}
-  @media(max-width:760px){.cols{grid-template-columns:auto auto;justify-content:start;gap:28px clamp(18px,9vw,72px)}dl>div{grid-template-columns:auto auto;gap:9px}dt{white-space:nowrap;min-width:3em}p a{padding:7px 0}.soc a{min-height:44px;padding:0}}
-  @media(max-width:359px){footer{font-size:13px}h2{font-size:12.500px;letter-spacing:.02em}.cols{gap:26px 12px}dl>div{gap:6px}}
+  footer{position:relative;padding:clamp(44px,4.500vw,80px) var(--gut) 20px;font-size:16px}.cols{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:36px 28px}
+  h2{font:600 16px/1.4 var(--text);letter-spacing:0;color:var(--blush);margin-bottom:8px}p a{display:block;text-decoration:none;padding:5px 0;width:fit-content}@media(hover:hover){a:hover{text-decoration:underline;text-decoration-thickness:1.500px}}dl>div{display:grid;grid-template-columns:4.600em auto;justify-content:start;padding:4px 0}dd{white-space:nowrap}
+  .last{max-width:none;margin-top:clamp(34px,4vw,70px);display:flex;justify-content:space-between;gap:20px}.last a{padding:4px 0}
+  @media(max-width:900px){.cols{grid-template-columns:auto auto;justify-content:start;gap:30px clamp(24px,10vw,90px)}p a{padding:9px 0}}@media(max-width:374px){footer{font-size:14.500px}.cols{gap:26px 18px}dl>div{grid-template-columns:3.600em auto}}
 </style>

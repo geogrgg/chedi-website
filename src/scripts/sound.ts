@@ -15,7 +15,8 @@ async function play() {
   try {
     const c = (ctx ??= new AudioContext()); if (!gain) { gain = new GainNode(c, { gain: 0 }); gain.connect(c.destination); c.addEventListener('statechange', paint); }
     const awake = c.resume(); paint();
-    const buffer = await (song ??= fetch(FILE).then((r) => { if (!r.ok) throw new Error('no music'); return r.arrayBuffer(); }).then((b) => c.decodeAudioData(b))); await awake;
+    const buffer = await (song ??= fetch(FILE).then((r) => { if (!r.ok) throw new Error('no music'); return r.arrayBuffer(); }).then((b) => c.decodeAudioData(b))); /* A browser that refuses to play is taken at its word: the button goes back to rest and can be pressed again. */
+    await Promise.race([awake, new Promise((ok) => setTimeout(ok, 2500))]); if (c.state !== 'running') throw new Error('refused');
     if (!on || node) return; node = new AudioBufferSourceNode(c, { buffer, loop: true, loopStart: EDGE, loopEnd: EDGE + LOOP }); node.connect(gain); began = c.currentTime; node.start(0, from); ramp(LEVEL, .9);
   } catch { song = undefined; on = false; } finally { wait = false; paint(); }
 }

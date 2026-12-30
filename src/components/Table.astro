@@ -3,23 +3,24 @@
  * The sharing table: Chedi's own stone turntable on its dark wood, seen from above. Every dish is one record in the
  * document itself, so the names, prices and links are there before any script runs.
  */
-import { Picture } from 'astro:assets'; import type { ImageMetadata } from 'astro'; import stone from '../assets/table/stone.png'; import wood from '../assets/table/wood.png';
+import { Picture, getImage } from 'astro:assets'; import type { ImageMetadata } from 'astro'; import stone from '../assets/table/stone.png'; import wood from '../assets/table/wood.png'; import dusk from '../assets/table/dusk.png'; import glow from '../assets/table/glow.png'; import bed from '../assets/table/bed.png';
 import { copy } from '../data/copy'; import { price, table } from '../data/menu'; import { paths, type Lang } from '../data/site'; import { plates } from '../data/plates';
 const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].table; const N = table.length, ORBIT = .352;
-const art = import.meta.glob<{ default: ImageMetadata }>('../assets/dishes/*.png', { eager: true }); const pic = (n: string) => art[`../assets/dishes/${n}.png`].default;
+const art = import.meta.glob<{ default: ImageMetadata }>('../assets/dishes/*.png', { eager: true }); /* Light and shadow are soft, so tiny pictures of them are enough: they cost a phone almost nothing to lay over the stone. */
+const soft = async (src: ImageMetadata) => (await getImage({ src, format: 'webp', quality: 90 })).src; const pic = (n: string) => art[`../assets/dishes/${n}.png`].default;
 const spot = (i: number) => { const a = (i / N) * Math.PI * 2; return `--x:${Math.sin(a).toFixed(4)};--y:${(-Math.cos(a)).toFixed(4)};--r:${(i / N) * 360}deg`; };
 ---
 <section class="table" id="laud" data-table data-orbit={ORBIT} aria-labelledby="laua-nimi">
   <h2 class="sr" id="laua-nimi">{t.name}</h2>
   <div class="plane" data-plane aria-hidden="true">
-    <div class="wood" data-wood><Picture src={wood} formats={['avif']} fallbackFormat="webp" quality={52} widths={[800, 1200, 1600]} sizes="(max-width: 700px) 280vw, 160vh" alt="" fetchpriority="low" decoding="async" /></div>
-    <i class="bed"></i><i class="side" data-side></i>
-    <div class="stone" data-stone><Picture src={stone} formats={['avif']} fallbackFormat="webp" quality={46} widths={[900, 1300, 1800]} sizes="(max-width: 700px) 195vw, min(95vw, 138vh)" alt="" fetchpriority="low" decoding="async" /></div>
-    <i class="rim"></i><i class="glow" data-glow></i>
+    <Picture class="wood" data-wood src={wood} formats={['avif']} fallbackFormat="webp" quality={52} widths={[800, 1200, 1600]} sizes="(max-width: 700px) 280vw, 160vh" alt="" fetchpriority="low" decoding="async" />
+    <img class="bed" src={await soft(bed)} width="300" height="300" alt="" fetchpriority="low" decoding="async" /><i class="side" data-side></i>
+    <Picture class="stone" data-stone src={stone} formats={['avif']} fallbackFormat="webp" quality={46} widths={[900, 1300, 1800]} sizes="(max-width: 700px) 195vw, min(95vw, 138vh)" alt="" fetchpriority="low" decoding="async" />
+    <i class="rim"></i><img class="glow" data-glow src={await soft(glow)} width="260" height="260" alt="" fetchpriority="low" decoding="async" />
     <div class="dishes">{table.map((d, i) => { const p = plates[d.id], src = pic(d.id); return <div class="dish" data-dish-at={d.id} data-tall={p.tall} data-turn-by={p.turn} style={`${spot(i)};--n:${Math.min(i, N - i)};--w:${p.width};--tall:${p.tall};--turn:${p.turn}deg`}>
-      <img class="shade" data-shade src={pic(`${d.id}-s`).src} width={pic(`${d.id}-s`).width} height={pic(`${d.id}-s`).height} alt="" loading="eager" fetchpriority="low" decoding="async" style={`--k:${p.shade}`} />
+      <i class="shade" data-shade style={`--k:${p.shade};aspect-ratio:${pic(`${d.id}-s`).width}/${pic(`${d.id}-s`).height};background-image:url(${pic(`${d.id}-s`).src})`}></i>
       <div class="food" data-food><Picture src={src} formats={['avif']} fallbackFormat="webp" quality={66} widths={d.id === 'pi-pa-part' ? [420, 760, 1120, 1462] : [240, 400, 600, 858]} sizes={`(max-width: 700px) ${Math.round(p.width * 220)}vw, min(${Math.round(p.width * 107)}vw, ${Math.round(p.width * 156)}vh)`} alt="" fetchpriority="low" decoding="async" /></div></div>; })}</div>
-    <i class="dusk" data-dusk></i>
+    <img class="dusk" data-dusk src={await soft(dusk)} width="440" height="440" alt="" fetchpriority="low" decoding="async" />
   </div>
   <div class="words" data-words><ul>{table.map((d, i) => <li data-id={d.id} class={i === 0 ? 'on' : undefined}>
     <h3>{d[lang].name}</h3>{d.zh && <p class="zh" lang="zh">{d.zh}</p>}{d[lang].text && <p class="txt">{d[lang].text}</p>}
@@ -28,31 +29,33 @@ const spot = (i: number) => { const a = (i / N) * Math.PI * 2; return `--x:${Mat
     <p class="sr" aria-live="polite" data-say></p>
 </section>
 <style>
-  .table{--D:min(138svh,95vw);--m:calc(var(--bar) + 6px);--cy:calc(var(--m) + var(--D)*.488);--ro:calc(var(--D)*.352);--Dw:max(calc(var(--D)*1.72),116vw);--say:clamp(172px,27svh,226px);position:relative;height:100svh;min-height:560px;overflow:hidden;overflow:clip;background:var(--night);user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom}
+  .table{--D:min(calc(138*var(--s)),95vw);--m:calc(var(--bar) + 6px);--cy:calc(var(--m) + var(--D)*.488);--ro:calc(var(--D)*.352);--Dw:max(calc(var(--D)*1.72),116vw);--say:clamp(172px,calc(27*var(--s)),226px);position:relative;height:calc(100*var(--s));min-height:560px;overflow:hidden;overflow:clip;background:var(--night);user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom}
   .plane{position:absolute;left:calc(50% - var(--D)/2);top:calc(var(--cy) - var(--D)/2);width:var(--D);height:var(--D)}.plane>*{position:absolute}
-  .wood,.dusk{left:50%;top:50%;width:var(--Dw);height:var(--Dw);margin:calc(var(--Dw)/-2) 0 0 calc(var(--Dw)/-2)}.wood img,.stone img{width:100%;height:100%}
-  .bed{inset:.4%;border-radius:50%;box-shadow:calc(var(--D)*.012) calc(var(--D)*.022) calc(var(--D)*.05) rgba(0,0,0,.75),0 0 calc(var(--D)*.012) rgba(0,0,0,.8)}
+  .wood,.stone{position:absolute}.wood,.stone,.plane>:is(img,i){max-width:none;pointer-events:none}.wood{left:50%;top:50%;width:var(--Dw);height:var(--Dw);margin:calc(var(--Dw)/-2) 0 0 calc(var(--Dw)/-2);will-change:transform}
+  .bed{left:-15%;top:-15%;width:130%;height:130%;will-change:transform}
   .side{inset:0;border-radius:50%;background:linear-gradient(90deg,#141112,#2b2726 30%,#3a3533 47%,#262221 66%,#110f0f)}
-  .stone{inset:0;will-change:transform}
+  .stone{left:0;top:0;width:100%;height:100%;will-change:transform}
   /* The lamp stays where it is: light on the rim, a pool on the stone, and dusk everywhere else */
   .rim{inset:0;border-radius:50%;background:conic-gradient(from -62deg,rgba(255,226,198,.62),rgba(255,226,198,.16) 52deg,transparent 96deg 262deg,rgba(255,226,198,.2) 312deg,rgba(255,226,198,.62));-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2.200px),#000 calc(100% - 1.700px) calc(100% - .600px),transparent);mask:radial-gradient(closest-side,transparent calc(100% - 2.200px),#000 calc(100% - 1.700px) calc(100% - .600px),transparent)}
-  .glow{inset:0;border-radius:50%;background:radial-gradient(circle at 50% calc(50% - var(--ro)*.94),rgba(255,214,172,.25),rgba(255,204,160,.11) 17%,rgba(255,200,155,.03) 31%,transparent 42%)}
-  .dusk{border-radius:50%;pointer-events:none;background:linear-gradient(rgba(11,9,9,0) 48%,rgba(11,9,9,.66) 74%),radial-gradient(calc(var(--D)*.52) calc(var(--D)*.40) at 50% calc(50% - var(--ro)*.97),rgba(11,9,9,0) 27%,rgba(11,9,9,.20) 50%,rgba(11,9,9,.52) 76%,rgba(11,9,9,.80))}
+  .glow{left:0;top:0;width:100%;height:100%;will-change:opacity}
+  .dusk{left:-60%;top:-60%;width:220%;height:220%;will-change:opacity}
   .dishes{left:50%;top:50%;width:0;height:0}.dish{position:absolute;left:0;top:0;transform:translate(calc(var(--x)*var(--ro)),calc(var(--y)*var(--ro)));will-change:transform}
   .dish>*{position:absolute;width:calc(var(--D)*var(--w));opacity:var(--in,1)}.food{transform:rotate(var(--r));aspect-ratio:1;left:calc(var(--D)*var(--w)/-2);top:calc(var(--D)*var(--w)/-2);display:grid;place-items:center;will-change:transform}
-  .food img{width:100%;height:auto;transform:rotate(var(--turn)) scale(calc(1.090 - .090*var(--in,1)))}
-  .dish>.shade{width:calc(var(--D)*var(--w)*var(--k));max-width:none;height:auto;transform:translate(calc(var(--D)*var(--tall)*.030),calc(var(--D)*var(--tall)*.056)) rotate(calc(var(--r) + var(--turn)));left:calc(var(--D)*var(--w)*var(--k)/-2);top:calc(var(--D)*var(--w)*var(--k)/-2);opacity:calc(var(--in,1)*.62)}
+  .food img{width:100%;height:auto;max-width:none;transform:rotate(var(--turn)) scale(calc(1.090 - .090*var(--in,1)))}
+  .dish>.shade{width:calc(var(--D)*var(--w)*var(--k));background-size:100% 100%;transform:translate(calc(var(--D)*var(--tall)*.030),calc(var(--D)*var(--tall)*.056)) rotate(calc(var(--r) + var(--turn)));left:calc(var(--D)*var(--w)*var(--k)/-2);top:calc(var(--D)*var(--w)*var(--k)/-2);opacity:calc(var(--in,1)*.62)}
   .table:global(.live.open) .plane{cursor:grab}.table:global(.held) .plane{cursor:grabbing}.table:global(.live.open) .food:not([data-now]){cursor:pointer}
-  .words{position:absolute;left:50%;top:calc(var(--cy) - var(--D)*.216 + clamp(14px,2.600svh,30px));width:min(88vw,calc(var(--D)*.40),500px);transform:none;margin-left:calc(min(88vw,var(--D)*.40,500px)/-2);text-align:center;pointer-events:none}
+  /* The table ends in the dark, so that the next scene can begin in it */
+  .table::after{content:"";position:absolute;inset:auto 0 0;height:calc(20*var(--s));background:linear-gradient(transparent,var(--night) 92%);opacity:var(--end,1);pointer-events:none}
+  .words{z-index:1;position:absolute;left:50%;top:calc(var(--cy) - var(--D)*.216 + clamp(14px,calc(2.600*var(--s)),30px));width:min(88vw,calc(var(--D)*.40),500px);transform:none;margin-left:calc(min(88vw,var(--D)*.40,500px)/-2);text-align:center;pointer-events:none}
   .words ul{display:grid;min-height:var(--say,0);transition:opacity .2s,transform .3s var(--out)}.words:global(.away) ul{opacity:0;transform:translateY(5px);transition-duration:.12s}.words li{grid-area:1/1;visibility:hidden}.words li:global(.on){visibility:visible}.table:global(.open) .words li:global(.on) a{pointer-events:auto}
-  h3{font-size:clamp(28px,min(3.100vw,5.200svh),50px);line-height:1.080}.words .zh{font-size:clamp(17px,2.100svh,20px);color:var(--soft);margin-top:.55em;line-height:1.300}.txt{margin-top:.5em;font-size:16.500px;line-height:1.500;color:var(--soft)}
-  .row{margin-top:clamp(4px,1.200svh,14px);display:flex;justify-content:center;align-items:baseline;gap:26px}.row .num{font:400 27px/1 var(--title);font-variant-numeric:lining-nums tabular-nums}
-  .ctl{display:flex;justify-content:center;gap:clamp(18px,2.400vw,34px);margin-top:clamp(6px,2.200svh,24px)}.table:global(.open) .ctl{pointer-events:auto}.ctl button{width:84px;height:56px;display:grid;place-items:center;color:var(--bone);transition:transform .3s var(--out)}.ctl svg{width:66px;height:auto;fill:none;stroke:currentColor;stroke-width:1.600;stroke-linecap:round;stroke-linejoin:round}
+  h3{font-size:clamp(28px,min(3.100vw,calc(5.200*var(--s))),50px);line-height:1.080}.words .zh{font-size:clamp(17px,calc(2.100*var(--s)),20px);color:var(--soft);margin-top:.55em;line-height:1.300}.txt{margin-top:.5em;font-size:16.500px;line-height:1.500;color:var(--soft)}
+  .row{margin-top:clamp(4px,calc(1.200*var(--s)),14px);display:flex;justify-content:center;align-items:baseline;gap:26px}.row .num{font:400 27px/1 var(--title);font-variant-numeric:lining-nums tabular-nums}
+  .ctl{display:flex;justify-content:center;gap:clamp(18px,2.400vw,34px);margin-top:clamp(6px,calc(2.200*var(--s)),24px)}.table:global(.open) .ctl{pointer-events:auto}.ctl button{width:84px;height:56px;display:grid;place-items:center;color:var(--bone);transition:transform .3s var(--out)}.ctl svg{width:66px;height:auto;fill:none;stroke:currentColor;stroke-width:1.600;stroke-linecap:round;stroke-linejoin:round}
   @media(hover:hover){.ctl button:hover{transform:rotate(-6deg)}.ctl button+button:hover{transform:rotate(6deg)}}.ctl button:active svg{transform:scale(.92)}:global(html:not(.js)) .ctl{display:none}
-  @media(max-width:700px){.table{--D:min(195vw,112svh);--m:calc(var(--bar) + 2px);--Dw:calc(var(--D)*1.460)}.words{width:min(86vw,330px);margin-left:calc(min(86vw,330px)/-2);top:calc(var(--cy) - var(--D)*.216 + clamp(12px,3.200svh,34px))}h3{font-size:clamp(25px,7.200vw,30px);max-width:270px;margin:0 auto}.txt{font-size:15.500px}}
-  @media(min-width:701px) and (max-aspect-ratio:1/1){.table{--D:min(138vw,98svh);--Dw:calc(var(--D)*1.500)}}
+  @media(max-width:700px){.table{--D:min(195vw,calc(112*var(--s)));--m:calc(var(--bar) + 2px);--Dw:calc(var(--D)*1.460)}.words{width:min(86vw,330px);margin-left:calc(min(86vw,330px)/-2);top:calc(var(--cy) - var(--D)*.216 + clamp(12px,calc(3.200*var(--s)),34px))}h3{font-size:clamp(25px,7.200vw,30px);max-width:270px;margin:0 auto}.txt{font-size:15.500px}}
+  @media(min-width:701px) and (max-aspect-ratio:1/1){.table{--D:min(138vw,calc(98*var(--s)));--Dw:calc(var(--D)*1.500)}}
   /* A phone held sideways: the plate on the left, its words on the right */
-  @media(max-height:500px) and (min-aspect-ratio:1/1){.table{--D:148svh;--m:calc(var(--bar) - 2px);--Dw:max(calc(var(--D)*1.720),190vw);--say:150px;min-height:0}.plane{left:calc(31vw - var(--D)/2)}.words{left:56vw;width:38vw;margin:0;top:calc(var(--bar) + 16px)}h3{font-size:25px}.txt{font-size:15px}.ctl{margin-top:2px}.ctl button{height:46px}}
+  @media(max-height:500px) and (min-aspect-ratio:1/1){.table{--D:calc(148*var(--s));--m:calc(var(--bar) - 2px);--Dw:max(calc(var(--D)*1.720),190vw);--say:150px;min-height:0}.plane{left:calc(31vw - var(--D)/2)}.words{left:56vw;width:38vw;margin:0;top:calc(var(--bar) + 16px)}h3{font-size:25px}.txt{font-size:15px}.ctl{margin-top:2px}.ctl button{height:46px}}
   /* Joined with the opening: the same screen, one after the other */
   :global(.moves) [data-table]{position:absolute;inset:0;height:auto;min-height:0;background:none;overflow:visible}:global(.moves) .words{opacity:0}:global(.moves) .plane{visibility:hidden}
   :global(.moves [data-table]:not(.open)){pointer-events:none}

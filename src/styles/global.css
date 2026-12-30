@@ -3,6 +3,7 @@
 @font-face{font-family:Montserrat;src:url(/fonts/montserrat-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-17F}
 @font-face{font-family:"Chedi Zh";src:url(/fonts/chedi-zh-1.woff2) format("woff2");font-display:swap;unicode-range:U+2E80-9FFF}
 /* One dark evening room. The strongest red is kept for what can be pressed and for real things in the photographs. */
+:root{--s:1vh;--l:1vh}@supports(height:1svh){:root{--s:1svh;--l:1lvh}}
 :root{
   --night:#0d0b0b;--coal:#171212;--lacquer:#321115;--red:#761f28;--lit:#8f2833;--bone:#f4ebdf;--soft:#c9beb3;--blossom:#d4a8a4;--line:rgba(244,235,223,.17);
   --title:Philosopher,Georgia,serif;--text:Montserrat,"Helvetica Neue",Arial,sans-serif;--zh:"Chedi Zh","Noto Serif SC","Songti SC",serif;

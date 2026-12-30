@@ -29,7 +29,7 @@ onPage((signal) => {
   const done = () => { if (!asked) return; asked = false; const li = plates[shown].li; say.textContent = `${$('h3', li)!.textContent}, ${$('.num', li)!.textContent}`; };
   const step = (now: number) => {
     const dt = Math.min(.034, (now - last) / 1000 || .016); last = now;
-    if (!held) { const n = 2; for (let k = 0; k < n; k++) { const h = dt / n; speed += (-OMEGA * OMEGA * (angle - goal) - 2 * DAMP * OMEGA * speed) * h; angle += speed * h; } if (Math.abs(angle - goal) < .02 && Math.abs(speed) < .4) { angle = goal; speed = 0; draw(); text(); raf = 0; root.classList.remove('moving'); done(); return; } }
+    if (!held) { const n = 2; for (let k = 0; k < n; k++) { const h = dt / n; speed += (-OMEGA * OMEGA * (angle - goal) - 2 * DAMP * OMEGA * speed) * h; angle += speed * h; } if (Math.abs(angle - goal) < .02 && Math.abs(speed) < .4) { angle = goal; speed = 0; draw(); text(); raf = 0; root.classList.remove('moving'); done(); return; } if (Math.abs(angle - goal) < 1.5 && Math.abs(speed) < 30) done(); }
     draw(); text(); raf = requestAnimationFrame(step);
   };
   const run = () => { if (raf) return; last = performance.now(); raf = requestAnimationFrame(step); root.classList.add('moving'); };
@@ -45,26 +45,28 @@ onPage((signal) => {
   root.addEventListener('keydown', (e) => { if (e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') { turn(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { turn(-1); e.preventDefault(); } }, { signal });
 
   /* By hand. A finger that moves up or down scrolls the page; only a sideways one takes hold of the table. */
-  type Grip = { id: number; x: number; y: number; ox: number; oy: number; a: number; from: number; inner: boolean; mouse: boolean; trail: [number, number][] }; let grip: Grip | null = null, moved = false;
+  type Grip = { id: number; x: number; y: number; ox: number; oy: number; a: number; from: number; inner: boolean; end: number; mouse: boolean; trail: [number, number][] }; let grip: Grip | null = null, moved = false;
   const bearing = (g: Grip, x: number, y: number) => Math.atan2(y - g.oy, x - g.ox) / RAD;
   root.addEventListener('pointerdown', (e) => {
     moved = false; if (grip || e.button || !root.classList.contains('open')) return; const r = root.getBoundingClientRect(), ox = r.left + cx, oy = r.top + cy, d = Math.hypot(e.clientX - ox, e.clientY - oy), mouse = e.pointerType === 'mouse';
     if (d > D * .52 || (mouse && (d < D * .2 || (e.target as Element).closest('a,button,p,h3')))) return; if ((e.target as Element).closest('button')) return;
-    grip = { id: e.pointerId, x: e.clientX, y: e.clientY, ox, oy, a: 0, from: angle, inner: d < D * .2, mouse, trail: [] }; grip.a = bearing(grip, e.clientX, e.clientY);
+    grip = { id: e.pointerId, x: e.clientX, y: e.clientY, ox, oy, a: 0, from: angle, inner: d < D * .2, end: e.clientX, mouse, trail: [] }; grip.a = bearing(grip, e.clientX, e.clientY);
     if (mouse) e.preventDefault();
   }, { signal });
   addEventListener('pointermove', (e) => {
     const g = grip; if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x, dy = e.clientY - g.y;
     if (!held) { if (Math.hypot(dx, dy) < (g.mouse ? 4 : 8)) return; if (!g.mouse && Math.abs(dy) > Math.abs(dx)) { grip = null; return; } held = moved = touched = true; g.from = angle; g.a = bearing(g, e.clientX, e.clientY); g.x = e.clientX; speed = 0; try { root.setPointerCapture(g.id); } catch { /* already gone */ } root.classList.add('held'); run(); }
     /* Over the words in the middle a finger moves the top edge of the table instead of spinning round the centre. */
-    if (g.inner) angle = g.from + ((e.clientX - g.x) / R) / RAD; else { const b = bearing(g, e.clientX, e.clientY); let d = b - g.a; d -= Math.round(d / 360) * 360; g.a = b; g.from += d; angle = g.from; }
+    g.end = e.clientX; if (g.inner) angle = g.from + ((e.clientX - g.x) / R) / RAD; else { const b = bearing(g, e.clientX, e.clientY); let d = b - g.a; d -= Math.round(d / 360) * 360; g.a = b; g.from += d; angle = g.from; }
     const t = performance.now(); g.trail.push([t, angle]); while (g.trail.length > 2 && t - g.trail[0][0] > 95) g.trail.shift();
   }, { signal, passive: true });
   const free = (e: PointerEvent) => {
     /* When a finger goes from the plate to the table, the plate reports it as lost: that is not letting go. */
     if (e.type === 'lostpointercapture' && e.target !== root) return; const g = grip; if (!g || e.pointerId !== g.id) return; grip = null; if (!held) return; held = false; root.classList.remove('held');
     const t = performance.now(), a = g.trail[0], b = g.trail.at(-1), v = a && b && t - b[0] < 60 && b[0] - a[0] > 12 ? ((b[1] - a[1]) / (b[0] - a[0])) * 1000 : 0; speed = clamp(v, -520, 520);
-    goal = Math.round((angle + clamp(speed * .2, -58, 58)) / STEP) * STEP; go();
+    const was = goal; goal = Math.round((angle + clamp(speed * .2, -58, 58)) / STEP) * STEP;
+    /* A short swipe across the words means the next dish, as everywhere else on a phone. */
+    if (g.inner && goal === was && Math.abs(g.end - g.x) > 40) goal += Math.sign(g.end - g.x) * STEP; go();
   };
   (['pointerup', 'pointercancel', 'lostpointercapture'] as const).forEach((n) => addEventListener(n, free as EventListener, { signal }));
   root.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; } const p = (e.target as Element).closest<HTMLElement>('[data-dish-at]'); if (!p) return; const i = plates.findIndex((q) => q.box === p); if (i !== aim()) { touched = true; to(i); } }, { signal, capture: true });

@@ -1,8 +1,9 @@
 ---
 /**
- * Chedi's button. Lacquer, cut like a petal lying on its side, with one thread round it and a petal that rests on the thread and goes once round the
- * edge when somebody comes near (scripts/orbit.ts). The words never move, and the link works from the first moment. `kind="open"` is the quieter one.
+ * Chedi's button: a cherry petal lying on its side, narrow at its foot and with the small cleft every cherry petal has at its tip, in dark lacquer. One warm thread follows its
+ * real edge. A loose petal rests in the cleft, goes once round the edge when the button first comes into view or when somebody comes near, and lies down again (scripts/orbit.ts).
+ * The words never move, and the link works from the first moment. `kind="open"` is the quieter one.
  */
 interface Props { href: string; kind?: 'full' | 'open'; small?: boolean; class?: string; [k: string]: unknown } const { kind = 'full', small, class: cls, ...rest } = Astro.props;
 ---
-<a class:list={['btn', kind === 'open' && 'open', small && 'small', cls]} {...rest}><span class="lab"><slot /></span><svg aria-hidden="true" focusable="false"><path class="a" /><path class="b" pathLength="1000" /></svg><b aria-hidden="true"></b></a>
+<a class:list={['btn', kind === 'open' && 'open', small && 'small', cls]} {...rest}><i class="skin" aria-hidden="true"></i><span class="lab"><slot /></span><svg aria-hidden="true" focusable="false"><path class="a" /><path class="b" pathLength="1000" /></svg><b aria-hidden="true"></b></a>

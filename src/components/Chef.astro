@@ -1,17 +1,22 @@
 ---
-/** The person at the wok: Kok Mang Lee, among the blossoms of his own dining room. */
+/** The person at the wok: Kok Mang Lee, first over his own fire, then face to face among the blossoms of his dining room. */
 import Photo from './Photo.astro'; import { copy } from '../data/copy'; import { paths, type Lang } from '../data/site'; const { lang } = Astro.props as { lang: Lang }; const t = copy[lang];
 ---
 <section class="chef" id="peakokk" data-spot aria-labelledby="koka-nimi">
   <div class="who"><div class="in" data-drift=".045"><Photo name="kok-mang-lee" lang={lang} sizes="(max-width: 900px) 100vw, 56vw" quality={66} /></div></div>
-  <div class="say" data-quiet><h2 id="koka-nimi">{t.chef.name}</h2><p class="role">{t.chef.role}</p><p>{t.chef.a}</p><p>{t.chef.b}</p><a class="more" href={paths.menu[lang]} data-count="nav-menu">{t.seeMenu}</a></div>
+  <div class="left"><div class="work"><div class="in" data-drift="-.03"><Photo name="kokk-voki-juures" lang={lang} sizes="(max-width: 900px) 100vw, 46vw" quality={62} /></div></div>
+  <div class="say" data-quiet><h2 id="koka-nimi">{t.chef.name}</h2><p class="role">{t.chef.role}</p><p>{t.chef.a}</p><p>{t.chef.b}</p><a class="more" href={paths.menu[lang]} data-count="nav-menu">{t.seeMenu}</a></div></div>
 </section>
 <style>
-  .chef{position:relative;z-index:2;min-height:min(calc(108*var(--s)),76vw);display:grid;align-items:center;margin-top:calc(-7*var(--s));padding:60px var(--gut) calc(16*var(--s));overflow:hidden;overflow:clip}
-  .who{position:absolute;right:0;top:0;bottom:0;width:58%;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 14%,#000 76%,transparent 99%),linear-gradient(90deg,transparent,#000 40%);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 14%,#000 76%,transparent 99%) intersect,linear-gradient(90deg,transparent,#000 40%)}
+  .chef{position:relative;z-index:2;display:grid;margin-top:calc(-19*var(--s));padding:0 var(--gut) calc(9*var(--s));overflow:hidden;overflow:clip}
+  .who{position:absolute;right:0;top:calc(14*var(--s));bottom:0;width:57%;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 16%,#000 76%,transparent 99%),linear-gradient(90deg,transparent,#000 40%);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 16%,#000 76%,transparent 99%) intersect,linear-gradient(90deg,transparent,#000 40%)}
   .in{position:absolute;inset:-5% 0}.in :global(img){width:100%;height:100%;object-fit:cover;object-position:50% 34%}
   /* The bright window behind him is kept down, as it would be in the evening */
   .who::after{content:"";position:absolute;inset:0;background:linear-gradient(260deg,rgba(13,11,11,.90) 2%,rgba(13,11,11,.52) 17%,transparent 36%)}
-  .say{position:relative;width:min(47%,560px)}h2{font-size:clamp(56px,7.800vw,120px);line-height:.94;margin-right:-1.6em;white-space:nowrap}.role{font:400 clamp(21px,1.800vw,27px)/1.300 var(--title);color:var(--blossom);margin:16px 0 22px}.say p:not(.role){max-width:41ch;margin-top:14px}.say .more{margin-top:10px}
-  @media(max-width:900px) and (max-aspect-ratio:11/10){.chef{display:block;min-height:0;margin-top:20px;padding:0 20px 10px}.who{position:relative;width:auto;margin:0 -20px;aspect-ratio:1/1.140;-webkit-mask:linear-gradient(transparent,#000 12%,#000 60%,transparent 98%);mask:linear-gradient(transparent,#000 12%,#000 60%,transparent 98%)}.in :global(img){object-position:50% 26%}.say{width:auto;margin-top:-22vw}h2{font-size:clamp(56px,17vw,110px);margin:0;white-space:normal}.role{margin:12px 0 16px}}
+  /* At the wok: the same fire as in the film above, so the picture has no edge of its own and grows out of it */
+  .left{position:relative;width:min(49%,640px)}.work{position:relative;margin-left:calc(-1*var(--gut));width:min(50vw,820px);aspect-ratio:1.180;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 24%,#000 66%,transparent 97%),linear-gradient(90deg,#000 62%,transparent 98%);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 24%,#000 66%,transparent 97%) intersect,linear-gradient(90deg,#000 62%,transparent 98%)}.work .in :global(img){object-position:42% 40%}
+  .say{position:relative;margin-top:-7vw}h2{font-size:clamp(56px,7.400vw,114px);line-height:.94;margin-right:-1.6em;white-space:nowrap}.role{font:400 clamp(21px,1.800vw,27px)/1.300 var(--title);color:var(--blossom);margin:16px 0 22px}.say p:not(.role){max-width:41ch;margin-top:14px}.say .more{margin-top:10px}
+  /* On a phone: his face and his words first, then his hands at work */
+  @media(max-width:900px) and (max-aspect-ratio:11/10){.chef{display:flex;flex-direction:column;margin-top:14px;padding:0 20px 10px}.who{position:relative;top:auto;width:auto;margin:0 -20px;aspect-ratio:1/1.140;-webkit-mask:linear-gradient(transparent,#000 12%,#000 60%,transparent 98%);mask:linear-gradient(transparent,#000 12%,#000 60%,transparent 98%)}.who .in :global(img){object-position:50% 26%}.left{width:auto;display:flex;flex-direction:column}.say{width:auto;margin-top:-22vw}h2{font-size:clamp(56px,17vw,110px);margin:0;white-space:normal}.role{margin:12px 0 16px}
+    .work{order:2;width:auto;margin:10px -20px 0;aspect-ratio:1.080;-webkit-mask:linear-gradient(transparent,#000 20%,#000 74%,transparent 98%);mask:linear-gradient(transparent,#000 20%,#000 74%,transparent 98%)}}
 </style>

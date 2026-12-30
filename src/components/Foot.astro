@@ -1,17 +1,20 @@
 ---
-/** The practical end of every page. */
-import { copy } from '../data/copy'; import { facts, hours, paths, route, type Lang } from '../data/site'; import { rows } from '../data/hours-text';
-const { lang } = Astro.props as { lang: Lang }; const t = copy[lang]; const other: Lang = lang === 'et' ? 'en' : 'et'; const x = { target: '_blank', rel: 'noopener' };
+/** The end of every page: Chedi's sign, an invitation, and the few ways on. The hours and all the addresses stand once, in the contact section. */
+import Book from './Book.astro'; import Act from './Act.astro'; import { copy } from '../data/copy'; import { facts, paths, route, type Lang } from '../data/site';
+const { lang, home } = Astro.props as { lang: Lang; home?: boolean }; const t = copy[lang]; const other: Lang = lang === 'et' ? 'en' : 'et'; const x = { target: '_blank', rel: 'noopener' };
 ---
-<footer id="jalus" data-quiet>
+<footer id="jalus" class:list={[home && 'home']} data-quiet>
   <a class="mark" href={paths.home[lang]} aria-label={`Chedi, ${t.nav.home}`}><span class="logo"></span></a>
-  <div><p>{facts.street}<br />{facts.postal} {facts.city}</p><p><a href={route.google} {...x} data-count="directions">{t.contact.route}</a></p></div>
-  <dl class="num">{rows(hours, lang).map(([d, h]) => <div><dt>{d}</dt><dd>{h}</dd></div>)}</dl>
-  <p><a href={`tel:${facts.tel}`} data-count="phone">{facts.phone}</a><a href={`mailto:${facts.email}`} data-count="email">{facts.email}</a><a href={`mailto:${facts.events}`} data-count="events">{facts.events}</a></p>
-  <p><a href={facts.instagram} {...x} data-count="instagram">Instagram</a><a href={facts.facebook} {...x} data-count="facebook">Facebook</a><a href={paths.privacy[lang]}>{t.nav.privacy}</a><a href={paths.home[other]} lang={other} hreflang={other} data-lang data-count={`language-${other}`}>{t.other.long}</a></p>
+  <div class="bye"><p class="line">{t.end.h}</p><div class="acts"><Book lang={lang} at="closing" /><Act kind="open" href={paths.menu[lang]} data-count="nav-menu">{t.seeMenu}</Act></div></div>
+  <div class="ways">
+    <p><a href={route.google} {...x} data-count="directions">{facts.street}, {facts.city}</a><a href={`tel:${facts.tel}`} data-count="phone">{facts.phone}</a></p>
+    <p><a href={`${paths.home[lang]}#kontakt`} data-count="nav-contact">{t.nav.contact}</a><a href={paths.groups[lang]} data-count="nav-groups">{t.nav.groups}</a><a href={facts.instagram} {...x} data-count="instagram">Instagram</a><a href={facts.facebook} {...x} data-count="facebook">Facebook</a><a href={paths.privacy[lang]}>{t.nav.privacy}</a><a href={paths.home[other]} lang={other} hreflang={other} data-lang={other} data-count={`language-${other}`}>{t.other.long}</a></p>
+  </div>
 </footer>
 <style>
-  footer{position:relative;z-index:3;background:linear-gradient(var(--night),#171011);display:grid;grid-template-columns:auto repeat(4,auto);justify-content:space-between;gap:34px 30px;padding:44px var(--gut) max(40px,env(safe-area-inset-bottom));font-size:15.500px;color:var(--soft)}.mark{color:var(--bone)}.mark .logo{width:104px}
-  a{text-decoration:none}p a{display:block;width:fit-content;padding:5px 0}@media(hover:hover){p a:hover{color:var(--bone);text-decoration:underline;text-decoration-color:#e2b48c}}dl>div{display:grid;grid-template-columns:4.400em auto;justify-content:start;padding:3px 0}:global([lang=en]) dl>div{grid-template-columns:5.200em auto}dt,dd{white-space:nowrap}
-  @media(max-width:900px){footer{grid-template-columns:auto auto;justify-content:start;gap:26px clamp(28px,12vw,90px);padding-top:26px}.mark{grid-column:1/-1}p a{padding:9px 0}}@media(max-width:360px){footer{gap:24px 20px;font-size:14.500px}}@media(max-width:400px){dl>div{grid-template-columns:3.200em auto}:global([lang=en]) dl>div{grid-template-columns:1fr;padding:3px 0 6px}}
+  footer{position:relative;z-index:3;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(40px,7vw,120px);align-items:end;padding:clamp(56px,calc(9*var(--s)),110px) var(--gut) max(34px,env(safe-area-inset-bottom));background:radial-gradient(60% 90% at 12% 100%,rgba(74,22,28,.50),transparent 72%)}footer.home{padding-top:clamp(20px,calc(3*var(--s)),40px)}
+  .mark{grid-row:1/3;color:var(--bone)}.mark .logo{width:clamp(150px,15vw,232px)}
+  .bye{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 50px}.line{font:400 clamp(28px,2.700vw,42px)/1.200 var(--title)}
+  .ways{margin-top:clamp(28px,calc(4.600*var(--s)),54px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 50px;font-size:15px;color:var(--soft)}.ways p{display:flex;flex-wrap:wrap;gap:0 26px}.ways a{text-decoration:none;padding:8px 0}@media(hover:hover){.ways a:hover{color:var(--bone);text-decoration:underline;text-decoration-color:#e2b48c}}
+  @media(max-width:900px){footer{grid-template-columns:1fr;row-gap:22px;padding-inline:20px}.mark{grid-row:auto;justify-self:start}.mark .logo{width:128px}.ways{margin-top:14px;display:block}.ways p+p{margin-top:2px}.ways a{padding:10px 0}}
 </style>

@@ -1,17 +1,17 @@
 ---
-/** The wok, close up. The still picture is the film's first frame, so nothing jumps when it starts to move. */
+/** The wok, close up, and what happens in it. The still picture is the film's first frame, so nothing jumps when it starts to move. The chef follows at once: it is his fire. */
 import { copy } from '../data/copy'; import type { Lang } from '../data/site'; const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].kitchen;
 ---
-<section class="kitchen" id="kook" data-spot aria-label={t.alt}>
+<section class="kitchen" id="kook" data-spot aria-labelledby="koogi-nimi">
   <div class="pic" data-drift=".07">
     <picture><source media="(max-aspect-ratio: 1/1)" srcset="/film/vokk-telefon.webp" /><img src="/film/vokk-lai.webp" alt={t.alt} width="1920" height="1080" loading="lazy" decoding="async" /></picture>
     <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-film data-wide="/film/vokk-lai" data-tall="/film/vokk-telefon"></video>
   </div>
-  <p class="line" data-quiet>{t.line}</p>
+  <div class="words" data-quiet><h2 id="koogi-nimi">{t.line}</h2><p>{t.how}</p></div>
 </section>
 <style>
   .kitchen{position:relative;z-index:3;height:min(calc(104*var(--s)),62vw);min-height:560px;margin-top:calc(-9*var(--s));overflow:hidden;background:none;-webkit-mask:radial-gradient(92% 15% at 50% -1%,transparent 62%,#000 100%),linear-gradient(#000 80%,transparent);-webkit-mask-composite:source-in;mask:radial-gradient(92% 15% at 50% -1%,transparent 62%,#000 100%) intersect,linear-gradient(#000 80%,transparent)}
-  .pic{position:absolute;inset:-7% 0}.pic :global(img),.pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pic video{opacity:0;transition:opacity .5s}.pic video:global(.on){opacity:1}.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,11,11,.78),rgba(13,11,11,.12) 46%,transparent)}
-  .line{position:absolute;left:var(--gut);bottom:27%;font:400 clamp(34px,4.700vw,72px)/1.060 var(--title);max-width:8.5em;text-wrap:balance}
-  @media(max-aspect-ratio:1/1){.kitchen{height:auto;min-height:0;margin-top:calc(-12*var(--s));display:flex;flex-direction:column;-webkit-mask:none;mask:none;overflow:visible}.pic{position:relative;inset:auto;aspect-ratio:1080/1290;overflow:hidden;-webkit-mask:radial-gradient(110% 13% at 50% -1%,transparent 60%,#000 100%),linear-gradient(#000 74%,transparent);-webkit-mask-composite:source-in;mask:radial-gradient(110% 13% at 50% -1%,transparent 60%,#000 100%) intersect,linear-gradient(#000 74%,transparent)}.pic::after{background:none}.line{position:relative;left:auto;bottom:auto;margin:-16vw 20px 0;font-size:clamp(40px,11.500vw,76px)}}
+  .pic{position:absolute;inset:-7% 0}.pic :global(img),.pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pic video{opacity:0;transition:opacity .5s}.pic video:global(.on){opacity:1}.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,11,11,.90),rgba(13,11,11,.66) 26%,rgba(13,11,11,.10) 54%,transparent)}
+  .words{position:absolute;left:var(--gut);bottom:26%;width:min(40vw,520px)}h2{font-size:clamp(38px,4.900vw,76px);line-height:1.040;max-width:8em}p{font-size:clamp(17px,1.350vw,19.500px);line-height:1.580;margin-top:18px;max-width:31ch}
+  @media(max-aspect-ratio:1/1){.kitchen{height:auto;min-height:0;margin-top:calc(-12*var(--s));display:flex;flex-direction:column;-webkit-mask:none;mask:none;overflow:visible}.pic{position:relative;inset:auto;aspect-ratio:1080/1290;overflow:hidden;-webkit-mask:radial-gradient(110% 13% at 50% -1%,transparent 60%,#000 100%),linear-gradient(#000 74%,transparent);-webkit-mask-composite:source-in;mask:radial-gradient(110% 13% at 50% -1%,transparent 60%,#000 100%) intersect,linear-gradient(#000 74%,transparent)}.pic::after{background:none}.words{position:relative;left:auto;bottom:auto;width:auto;margin:-16vw 20px 0}h2{font-size:clamp(40px,11.500vw,76px)}p{margin-top:14px;font-size:17px;max-width:34ch}}
 </style>

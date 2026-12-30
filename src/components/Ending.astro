@@ -1,36 +1,39 @@
 ---
-/** Down on the table once more: every dish in the photograph has its name and leads to its line on the menu, and next to it is the way to a table of one's own. */
-import Art from './Art.astro'; import Book from './Book.astro'; import Foot from './Foot.astro'; import { Picture } from 'astro:assets'; import near from '../assets/scene/oied-1.png'; import wide from '../assets/scene/laud-wide.jpg'; import tall from '../assets/scene/laud-tall.jpg';
+/**
+ * Down on the table once more. As the page is scrolled the eye goes from dish to dish: the octopus, the tuna salsa, the prawns in curry. Then the whole table is there, every dish with its name.
+ * Without movement the whole table stands there from the beginning.
+ */
+import Art from './Art.astro'; import Foot from './Foot.astro'; import wide from '../assets/scene/laud-wide.jpg'; import tall from '../assets/scene/laud-tall.jpg';
 import { copy } from '../data/copy'; import { menu, price } from '../data/menu'; import { paths, type Lang } from '../data/site'; const { lang } = Astro.props as { lang: Lang }; const t = copy[lang];
-/* Where each dish stands in the two pictures, how wide its light is, and where its name goes: all in parts of the picture. */
-const at = [['kaheksajalg', [.230, .433, .150, .230, .650], [.567, .230, .225, .490, .352]], ['tuunikalasalsa', [.510, .553, .215, .700, .245], [.447, .510, .330, .447, .626]], ['karrikrevetid', [.782, .6515, .158, .782, .345], [.3485, .782, .235, .728, .700]]] as const;
-const list = at.map(([id, w, n]) => { const d = menu.flatMap((g) => g.dishes).find((x) => x.id === id)!; const v = (k: string, a: readonly number[]) => ['x', 'y', 'r', 'u', 'v'].map((c, i) => `--${k}${c}:${a[i]}`).join(';'); return { d, style: `${v('w', w)};${v('n', n)}` }; });
+/* Where each dish stands in the two pictures, how large it is, and where its name goes in the end: all in parts of the picture. The upright picture is the same photograph, turned. */
+const at = [['kaheksajalg', [.230, .433, .150, .230, .640], [.567, .230, .225, .530, .352]], ['tuunikalasalsa', [.510, .553, .190, .470, .800], [.447, .510, .285, .690, .614]], ['karrikrevetid', [.782, .6515, .158, .782, .345], [.3485, .782, .235, .742, .740]]] as const;
+const list = at.map(([id, w, n]) => { const d = menu.flatMap((g) => g.dishes).find((x) => x.id === id)!; const v = (k: string, a: readonly number[]) => ['x', 'y', 'r', 'u', 'v'].map((c, i) => `--${k}${c}:${a[i]}`).join(';'); return { d, w, n, style: `${v('w', w)};${v('n', n)}` }; });
 ---
-<section class="spread" id="lopp" data-spread data-spot aria-labelledby="lopu-nimi">
+<section class="spread" id="lopp" data-spread data-spot data-at="0.02" aria-label={t.end.name}>
   <div class="scene">
-    <div class="cut" data-cut><Art wide={wide} tall={tall} alt={t.end.alt} sizesWide="max(100vw, 150vh)" sizesTall="max(100vw, 66vh)" widths={[[1100, 1700, 2400, 2800], [700, 1000, 1400]]} quality={62} lazy /><i class="veil" data-veil></i>
-      {list.map(({ d, style }) => <a class="named" href={`${paths.menu[lang]}#${d.id}`} style={style} data-named data-count="dish"><span class="spot" aria-hidden="true"></span><span class="tag" data-quiet><b>{d[lang].name}</b><span class="txt">{d[lang].text}</span><span class="num">{price(d.price, lang)}</span></span></a>)}</div>
-    <div class="twig" data-twig aria-hidden="true"><Picture src={near} formats={['avif']} fallbackFormat="webp" quality={52} widths={[320, 640]} sizes="(max-width: 700px) 62vw, 34vw" alt="" loading="lazy" decoding="async" /></div>
+    <div class="cut" data-cut><Art wide={wide} tall={tall} alt={t.end.alt} sizesWide="max(150vw, 225vh)" sizesTall="max(140vw, 90vh)" widths={[[1100, 1700, 2400, 2800], [700, 1000, 1400, 1868]]} quality={60} lazy />
+      {list.map(({ d, w, n, style }) => <a href={`${paths.menu[lang]}#${d.id}`} style={style} class:list={['named', d.id]} data-named data-wide={w.join(' ')} data-tall={n.join(' ')} data-count="dish"><span class="spot" aria-hidden="true"></span><span class="tag"><b>{d[lang].name}</b></span></a>)}</div>
+    <i class="veil" data-veil aria-hidden="true"></i>
+    <ul class="focus" data-focus>{list.map(({ d }) => <li data-quiet><h2>{d[lang].name}</h2><p>{d[lang].text}</p><p class="row"><span class="num">{price(d.price, lang)}</span><a class="more" href={`${paths.menu[lang]}#${d.id}`} data-count="dish">{t.table.see}<span class="sr">: {d[lang].name}</span></a></p></li>)}</ul>
   </div>
-  <div class="say" data-quiet><h2 id="lopu-nimi">{t.end.h}</h2><Book lang={lang} at="closing" /></div>
 </section>
-<Foot lang={lang} />
+<Foot lang={lang} home />
 <style>
-  .spread{position:relative;z-index:1;scroll-margin-top:0!important}.scene{position:relative;height:calc(100*var(--l));min-height:520px;overflow:hidden;overflow:clip}
-  .cut{--cw:max(100vw,calc(150*var(--l)));--h:calc(var(--cw)/1.49890);position:absolute;left:calc(50% - var(--cw)/2);top:calc(50*var(--l) - var(--h)/2);width:var(--cw);height:var(--h)}.cut :global(img){width:100%;height:100%}
-  .scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--night),transparent 20%,transparent 70%,var(--night) 98%)}
-  /* One pool of light goes from dish to dish; around it the table waits in the dusk */
-  .veil{display:none;position:absolute;left:-200px;top:-200px;width:400px;height:400px;background:radial-gradient(closest-side,transparent 7.200%,rgba(13,11,11,.46) 9.200%,rgba(13,11,11,.82) 12.500%);will-change:transform,opacity;pointer-events:none}
+  .spread{position:relative;z-index:1;scroll-margin-top:0!important}.scene{position:relative;height:calc(100*var(--l));min-height:520px;overflow:hidden;overflow:clip;background:var(--night)}
+  .cut{--cw:max(100vw,calc(150*var(--l)));--h:calc(var(--cw)/1.49890);position:absolute;left:calc(50% - var(--cw)/2);top:calc(50*var(--l) - var(--h)/2);width:var(--cw);height:var(--h);transform-origin:0 0}.cut :global(img){width:100%;height:100%}
+  .scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--night),transparent 20%,transparent 84%,var(--night) 100%)}
+  /* While one dish is looked at, the photograph has no edge: it goes out into the dark on every side */
+  .cut::after{content:"";position:absolute;inset:-1px;pointer-events:none;opacity:var(--edge,0);background:linear-gradient(90deg,var(--night),transparent 11%,transparent 89%,var(--night)),linear-gradient(var(--night),transparent 11%,transparent 89%,var(--night))}
   .named{--x:var(--wx);--y:var(--wy);--r:var(--wr);--u:var(--wu);--v:var(--wv);text-decoration:none}.spot{position:absolute;left:calc(var(--cw)*(var(--x) - var(--r)*.86));top:calc(var(--h)*var(--y) - var(--cw)*var(--r)*.86);width:calc(var(--cw)*var(--r)*1.72);aspect-ratio:1;border-radius:50%}.named:focus-visible{outline:0}.named:focus-visible .spot{outline:2px solid var(--bone);outline-offset:4px}
-  .tag{position:absolute;z-index:2;left:calc(var(--cw)*var(--u));top:calc(var(--h)*var(--v));transform:translateX(-50%);display:grid;justify-items:center;gap:4px;width:min(440px,76vw);text-align:center;text-shadow:0 0 22px rgba(13,11,11,.95),0 0 8px rgba(13,11,11,.8)}
-  .tag b{font:400 clamp(25px,2.700vw,42px)/1.100 var(--title);text-wrap:balance;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:rgba(244,235,223,.42)}.tag .txt{color:#ddd0c3}.tag .num{font:400 24px/1.200 var(--title)}@media(hover:hover){.named:hover b{text-decoration-color:currentColor}}
-  .twig{position:absolute;right:-5vw;top:calc(-7*var(--s));width:clamp(240px,27vw,540px);transform:rotate(150deg);pointer-events:none}.twig :global(img){width:100%;height:auto}
-  .say{position:relative;z-index:2;margin-top:calc(-4*var(--s) - var(--low));padding:0 var(--gut) 10px;display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap}h2{font-size:clamp(50px,7vw,108px);line-height:.98}
-  @media(max-aspect-ratio:1/1){.cut{--cw:max(100vw,calc(63*var(--s)));--h:calc(var(--cw)*1.49930);top:calc(3*var(--s))}.named{--x:var(--nx);--y:var(--ny);--r:var(--nr);--u:var(--nu);--v:var(--nv)}.twig{width:58vw;right:-22vw;top:calc(-2*var(--s))}.tag{gap:2px;width:min(76vw,330px)}.named:nth-of-type(3) .tag{width:min(44vw,300px);left:calc(var(--cw)/2 + 50vw - min(22vw,150px) - 10px)}.cut :global(img){-webkit-mask:linear-gradient(#000 82%,transparent 99%);mask:linear-gradient(#000 82%,transparent 99%)}.tag b{font-size:clamp(25px,6.800vw,44px)}.tag .txt{font-size:15.500px;line-height:1.400}.say{padding:0 20px 6px;margin-top:calc(-13*var(--s) - var(--low));display:block}.say :global(.btn){margin-top:20px}}
-  /* On a phone the closing words bring their own dusk, so that they never run into a name */
-  @media(max-aspect-ratio:1/1){.spread .say{padding-top:120px;margin-top:calc(-13*var(--s) - var(--low) - 60px);background:linear-gradient(transparent,rgba(13,11,11,.90) 90px,var(--night) 120px)}}
-  @media(max-height:500px) and (min-aspect-ratio:1/1){.scene{min-height:0}.named:nth-of-type(2){--v:.310}.tag b{font-size:22px}.tag .txt{font-size:14px}}
-  :global(html:not(.moves)) .tag :is(.txt,.num){display:none}
-  :global(.moves) .veil{display:block}
-  :global(.moves) .tag{opacity:0;translate:0 10px;transition:opacity .28s,translate .5s var(--out)}:global(.moves) .named:global(.on) .tag{opacity:1;translate:0 0}:global(.moves) .tag :is(.txt,.num){transition:opacity .3s}:global(.moves) .spread:global(.all) .tag{opacity:1;translate:0 0}:global(.moves) .named:not(:global(.on)) .tag :is(.txt,.num){opacity:0}
+  .tag{position:absolute;z-index:2;left:calc(var(--cw)*var(--u));top:calc(var(--h)*var(--v));transform:translateX(-50%);width:min(400px,70vw);text-align:center;text-shadow:0 0 22px rgba(13,11,11,.95),0 0 8px rgba(13,11,11,.8)}.tag b{font:400 clamp(24px,2.300vw,36px)/1.120 var(--title);text-wrap:balance;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:rgba(244,235,223,.42)}@media(hover:hover){.named:hover b{text-decoration-color:currentColor}}
+  /* The words of the dish in focus keep one quiet place in the dusk; only what they say changes */
+  .veil,.focus{display:none}
+  .focus{position:absolute;z-index:3;left:var(--gut);top:50%;width:min(36vw,520px)}.focus li{position:absolute;left:0;top:0;width:100%;transform:translateY(-50%)}.focus h2{font-size:clamp(42px,5vw,80px);line-height:1.020}.focus p{color:#ddd0c3;font-size:18px;margin-top:14px;max-width:26em}.focus .row{display:flex;align-items:baseline;gap:28px;margin-top:10px}.focus .num{font:400 30px/1 var(--title);color:var(--bone)}.focus .more{color:var(--bone)}
+  @media(max-aspect-ratio:1/1){.cut::before{content:"";position:absolute;z-index:1;inset:-1px;pointer-events:none;background:linear-gradient(var(--night),transparent 8%,transparent 91%,var(--night) 99.500%)}.cut{--cw:max(100vw,calc(63*var(--s)));--h:calc(var(--cw)*1.49890);top:calc(50*var(--s) - var(--h)/2)}.named{--x:var(--nx);--y:var(--ny);--r:var(--nr);--u:var(--nu);--v:var(--nv)}.tag{width:min(70vw,320px)}.tag b{font-size:clamp(23px,6.300vw,40px)}.karrikrevetid .tag{width:min(36vw,220px)}
+    .focus{left:20px;right:20px;width:auto;top:auto;bottom:calc(var(--low) + max(26px,5*var(--s)))}.focus li{top:auto;bottom:0;transform:none}.focus h2{font-size:clamp(36px,10.200vw,72px)}.focus p{font-size:16.500px;margin-top:10px}}
+  @media(max-height:500px) and (min-aspect-ratio:1/1){.scene{min-height:0}.tag b{font-size:21px}.focus h2{font-size:34px}.focus p{font-size:15px;margin-top:8px}}
+  /* Four parts of about half a screen each: three dishes, then all of them */
+  :global(.moves) .spread{height:calc(100*var(--l) + 190*var(--s))}:global(.moves) .scene{position:sticky;top:0;min-height:0}:global(.moves) .cut{will-change:transform}:global(.moves) .focus{display:block}:global(.moves) .focus li{visibility:hidden;opacity:0}
+  :global(.moves) .veil{display:block;position:absolute;z-index:2;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;pointer-events:none;background:radial-gradient(closest-side,transparent 13%,rgba(13,11,11,.50) 19%,rgba(13,11,11,.86) 30%,rgba(13,11,11,.90) 99%);will-change:transform,opacity}
+  :global(.moves) .tag{opacity:0;transition:opacity .35s}:global(.moves) .spread:global(.all) .tag{opacity:1}
 </style>

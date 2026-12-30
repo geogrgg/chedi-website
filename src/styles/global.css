@@ -14,7 +14,7 @@
 *{box-sizing:border-box;margin:0}
 html{background:var(--night);-webkit-text-size-adjust:100%;scrollbar-color:#4a3a37 var(--night)}
 body{font:450 17px/1.6 var(--text);background:var(--night);color:var(--bone);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-main{outline:0;display:block}img,video,svg,canvas{display:block;max-width:100%}picture{display:contents}source{display:none}ul,ol,dl,dd{list-style:none;padding:0;margin:0}
+main{outline:0;display:block}:root.nav{overflow:hidden}img,video,svg,canvas{display:block;max-width:100%}picture{display:contents}source{display:none}ul,ol,dl,dd{list-style:none;padding:0;margin:0}
 [id]{scroll-margin-top:var(--bar)}
 a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 h1,h2,h3{font-family:var(--title);font-weight:400;line-height:1.06;letter-spacing:-.005em;text-wrap:balance}p{text-wrap:pretty}
@@ -22,18 +22,18 @@ h1,h2,h3{font-family:var(--title);font-weight:400;line-height:1.06;letter-spacin
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:fixed;left:12px;top:-90px;z-index:99;background:var(--bone);color:var(--night);padding:12px 18px}.skip:focus{top:12px}
 .zh{font-family:var(--zh);font-weight:400}.num{font-variant-numeric:tabular-nums lining-nums}
-/* What can be pressed. See Act.astro: the lacquer button, the open one, and words with a line that lifts at its end. */
-.btn{--h:58px;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:var(--h);padding:8px calc(var(--h)*.6);color:var(--bone);font:600 16.5px/1.2 var(--text);text-align:center;text-decoration:none;-webkit-user-select:none;user-select:none}
-.btn::before,.btn::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:calc(var(--h)*.17) calc(var(--h)*.5) calc(var(--h)*.5);transition:opacity .22s,transform .22s var(--out)}
-.btn::before{background:radial-gradient(120% 130% at 26% -26%,rgba(255,206,170,.20),transparent 56%),linear-gradient(#6a1c27,#4e121b);box-shadow:inset 0 1px 0 rgba(255,220,196,.15),0 10px 26px rgba(0,0,0,.38)}.btn::after{background:radial-gradient(110% 130% at 74% 128%,rgba(240,158,116,.34),transparent 62%),linear-gradient(#83242f,#651a24);opacity:0}
-.lab{position:relative;transition:transform .22s var(--out)}.btn svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;pointer-events:none;transition:transform .22s var(--out);transform-origin:50% 50%}.btn .a{stroke:rgba(226,180,140,.34);stroke-width:1}.btn .b{stroke:#ecc39b;stroke-width:1.5;stroke-linecap:round}
-.btn b{position:absolute;left:0;top:0;width:calc(var(--h)*.30);height:calc(var(--h)*.36);margin:calc(var(--h)*-.18) 0 0 calc(var(--h)*-.15);background:var(--petal) 50%/contain no-repeat;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}.btn:not([data-ring]) :is(svg,b){visibility:hidden}
-@media(hover:hover){.btn:hover::after{opacity:1}}.btn:focus-visible::after{opacity:1}.btn:focus-visible{outline-offset:11px;border-radius:calc(var(--h)*.17) calc(var(--h)*.5) calc(var(--h)*.5)}
+/* What can be pressed. See Act.astro: the petal of lacquer, the open one, and words with a line that lifts at its end. The outline is drawn by scripts/orbit.ts; without it the button is a plain rounded one. */
+.btn{--h:58px;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:var(--h);padding:8px calc(var(--h)*.66) 8px calc(var(--h)*.62);color:var(--bone);font:600 16.5px/1.2 var(--text);text-align:center;text-decoration:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.skin{position:absolute;z-index:-1;inset:0;border-radius:calc(var(--h)*.5);background:radial-gradient(90% 120% at 18% -30%,rgba(255,206,170,.24),transparent 60%),linear-gradient(97deg,#3f0f17,#6d1c28 58%,#7c2531);transition:transform .22s var(--out),filter .22s}.skin::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 130% at 92% 50%,rgba(236,170,128,.24),transparent 66%),linear-gradient(97deg,#51131e,#852835);opacity:0;transition:opacity .25s}
+.btn::before{content:"";position:absolute;z-index:-2;inset:22% 6% -10%;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(12px);pointer-events:none}
+.lab{position:relative;transition:transform .22s var(--out)}.btn svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;pointer-events:none;transition:transform .22s var(--out);transform-origin:50% 50%}.btn .a{stroke:rgba(236,195,155,.40);stroke-width:1}.btn .b{stroke:#f0cda8;stroke-width:1.6;stroke-linecap:round;opacity:var(--full,0)}
+.btn b{position:absolute;left:0;top:0;width:calc(var(--h)*.29);height:calc(var(--h)*.35);margin:calc(var(--h)*-.175) 0 0 calc(var(--h)*-.145);background:var(--petal) 50%/contain no-repeat;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}.btn:not([data-ring]) :is(svg,b){visibility:hidden}
+@media(hover:hover){.btn:hover .skin::after{opacity:1}}.btn:focus-visible .skin::after{opacity:1}.btn:focus-visible{outline-offset:9px;border-radius:calc(var(--h)*.5)}
 /* Pressed: the lacquer gives way under the finger at once and the thread closes round it */
-.btn:active::before,.btn:active::after{transform:scale(.965,.92);transition-duration:.06s}.btn:active::after{opacity:1}.btn:active .lab{transform:scale(.972);transition-duration:.06s}.btn:active svg{transform:scale(.975,.93);transition-duration:.06s}
-/* The open one has no lacquer and no second line: its own outline is the thread, and the petal comes only for the way round */
-.btn.open::before{background:rgba(13,11,11,.42);box-shadow:none}.btn.open::after{background:rgba(106,28,39,.55)}.btn.open .a{stroke:rgba(244,235,223,.58)}.btn.open :is(.b,b){opacity:var(--full,0)}.btn.open b{opacity:var(--full,0)}.nojs .btn.open{box-shadow:inset 0 0 0 1px rgba(244,235,223,.5);border-radius:10px 29px 29px}
-.btn.small{--h:46px;font-size:14.5px;padding-inline:calc(var(--h)*.52)}
+.btn:active .skin{transform:scale(.965,.92);transition-duration:.06s}.btn:active .skin::after{opacity:1;transition-duration:.06s}.btn:active .lab{transform:scale(.972);transition-duration:.06s}.btn:active svg{transform:scale(.975,.93);transition-duration:.06s}
+/* The open one has no lacquer: its own outline is the thread, and the petal comes only for the way round */
+.btn.open .skin{background:rgba(13,11,11,.46)}.btn.open .skin::after{background:rgba(106,28,39,.60)}.btn.open::before{display:none}.btn.open .a{stroke:rgba(244,235,223,.60)}.btn.open b{opacity:var(--full,0)}.nojs .btn.open .skin{box-shadow:inset 0 0 0 1px rgba(244,235,223,.5)}
+.btn.small{--h:44px;font-size:14.5px;padding-inline:calc(var(--h)*.56) calc(var(--h)*.62)}
 @media(forced-colors:active){.btn{border:1px solid}}
 .more{position:relative;display:inline-block;padding:14px 0;font-weight:550;font-size:16px;line-height:1.5;text-decoration:none}.more::after{content:"";position:absolute;left:0;right:-22px;bottom:11px;height:12px;pointer-events:none;background:linear-gradient(#f4ebdf,#f4ebdf) 0 calc(100% - 1.1px)/calc(100% - 22px) 1.15px no-repeat,var(--flick) 100% 100%/23px 12px no-repeat;clip-path:inset(0 22px 0 0);opacity:.72;transition:clip-path .34s var(--out),opacity .2s}
 @media(hover:hover){.more:hover::after{clip-path:inset(0);opacity:1}}.more:focus-visible::after{clip-path:inset(0);opacity:1}

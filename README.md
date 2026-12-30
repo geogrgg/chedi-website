@@ -21,7 +21,7 @@ A holiday goes into `"holidays"`:
 ## Where things are
 
 - `src/data/copy.ts`: all texts in both languages, and descriptions of the photographs
-- `src/components/`: Opening (the walk through the blossoms to the table), Table (the turntable), Kitchen (the wok film), Chef (Kok Mang Lee), Room (through the doors into the dining room), Drape and Feast (the long table behind the curtain), Place (map and contacts), Ending, Foot, Bar (navigation and music), Act (the button with the petal), Book (the booking button), Occasions (the three prepared emails), Photo and Art (pictures), and one file per page
+- `src/components/`: Opening (the walk through the blossoms to the table), Table (the turntable), Kitchen (the wok film), Chef (Kok Mang Lee), Room (through the real doorway into the dining room), Drape and Feast (the long table behind the curtain), Place (map and contacts), Ending, Foot, Bar (navigation and music), Act (the button with the petal), Book (the booking button), Occasions (the three prepared emails), Photo and Art (pictures), and one file per page
 - `src/data/plates.ts`: how large each plate is on the table and how it is turned
 - `src/styles/global.css`: colours, sizes and spacing
 - `src/assets/scene/`, `src/assets/table/` and `src/assets/dishes/`: the layers and cut-outs, made from Chedi's own photographs
@@ -29,6 +29,7 @@ A holiday goes into `"holidays"`:
 - `src/scripts/`: what moves. Every page reads and works without it
   - `begin.ts` switches movement on, `orbit.ts` moves the petal on the buttons, `router.ts` changes pages
 - `src/styles/petal.css`: the drawings of the petal and the thread, used by every button and link
+- `docs/V8.md`: what was wrong in V7 and why, new pictures, tests, and what is still missing
 - `docs/V7.md`: what was wrong in V6 and why, the button, and the test results
 - `docs/V6.md`: the version before
 - `docs/V5.md`: where every picture and sound comes from, which older version is which, and what the kitchen still has to confirm

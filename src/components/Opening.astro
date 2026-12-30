@@ -1,18 +1,16 @@
 ---
 /** The dining room in the evening, one photograph. The guest walks up to the cherry tree, through its blossoms, and looks down on the table on the other side. */
-import sharp from 'sharp'; import { Picture } from 'astro:assets'; import Art from './Art.astro'; import Act from './Act.astro'; import Book from './Book.astro'; import Table from './Table.astro';
-import wide from '../assets/scene/hero-wide.jpg'; import tall from '../assets/scene/hero-tall.jpg'; import near from '../assets/scene/near.png'; import one from '../assets/scene/oied-1.png'; import two from '../assets/scene/oied-2.png';
-import { copy } from '../data/copy'; import { paths, type Lang } from '../data/site'; import { ENTER, REST } from '../data/walk';
+import { Picture } from 'astro:assets'; import Art from './Art.astro'; import Act from './Act.astro'; import Book from './Book.astro'; import Table from './Table.astro';
+import wide from '../assets/scene/hero-wide.jpg'; import tall from '../assets/scene/hero-tall.jpg'; import near from '../assets/scene/near.png'; import one from '../assets/scene/oied-a.png'; import two from '../assets/scene/oied-b.png';
+import { copy } from '../data/copy'; import { paths, type Lang } from '../data/site'; import { ENTER, REST, TURN } from '../data/walk';
 const { lang } = Astro.props as { lang: Lang }; const t = copy[lang];
-/* A few hundred bytes of the same picture stand in for it until it arrives. */
-const tiny = async (f: string, w: number) => `data:image/webp;base64,${(await sharp(`src/assets/scene/${f}`).resize(w).webp({ quality: 34 }).toBuffer()).toString('base64')}`;
 /* The boughs the guest walks through: where each one starts, where it goes, how large it is, and when. */
-const boughs = [[62, 26, 60, -34, 0, .10, .62, 0], [30, 40, -70, -16, 150, .18, .70, 1], [70, 62, 66, 40, 60, .24, .76, 1], [40, 20, -34, -60, 205, .28, .80, 0], [54, 74, -16, 70, 100, .32, .84, 1], [24, 66, -74, 34, 260, .22, .74, 0]] as const;
+const boughs = [[66, 24, 74, -52, -8, .06, .60, 1], [27, 42, -84, -18, 168, .12, .68, 0], [72, 70, 80, 46, 24, .18, .74, 0], [36, 14, -46, -84, 186, .22, .80, 1], [55, 88, -10, 84, 12, .24, .84, 0], [18, 78, -84, 42, 196, .16, .72, 1]] as const;
 ---
-<section class="walk" id="algus" data-walk data-spot aria-label={t.hero.name} style={`--way:${ENTER + REST}`}>
+<section class="walk" id="algus" data-walk data-spot aria-label={t.hero.name} style={`--way:${ENTER + TURN + REST}`}>
   <div class="stage" data-stage>
     <div class="view">
-      <div class="frame" data-frame style={`--lw:url(${await tiny('hero-wide.jpg', 36)});--lt:url(${await tiny('hero-tall.jpg', 20)})`}><div class="room" data-room><Art wide={wide} tall={tall} alt={t.hero.alt} sizesWide="max(130vw, 176vh)" sizesTall="max(100vw, 47vh)" quality={55} first /></div></div>
+      <div class="frame" data-frame><div class="room" data-room><Art wide={wide} tall={tall} alt={t.hero.alt} sizesWide="max(100vw, 136vh)" sizesTall="max(100vw, 47vh)" widths={[[1100, 1600, 2200, 2820, 3400], [560, 840, 1230, 1600, 1968]]} quality={55} first /></div></div>
       <div class="near" data-near aria-hidden="true"><Picture src={near} formats={['avif']} fallbackFormat="webp" quality={48} widths={[320, 560, 900]} sizes="(max-width: 700px) 62vw, 34vw" alt="" decoding="async" /></div>
       <div class="hero" data-hero>
         <h1><span class="whole" role="img" aria-label={t.hero.brand}><i class="logo eaves"></i><i class="logo name"></i></span></h1><p>{t.hero.line}</p>
@@ -21,24 +19,24 @@ const boughs = [[62, 26, 60, -34, 0, .10, .62, 0], [30, 40, -70, -16, 150, .18, 
       <a class="down" href="#laud" data-down><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28.500"/><g>{[0, 1, 2, 3, 4].map((i) => <circle cx={(30 + 17 * Math.sin(i * 1.25664)).toFixed(2)} cy={(30 - 17 * Math.cos(i * 1.25664)).toFixed(2)} r={i ? 4.6 : 6.4} class={i ? undefined : 'first'} />)}</g></svg><span>{t.hero.table}</span></a>
     </div>
     <Table lang={lang} />
-    <div class="pass" data-pass aria-hidden="true">{boughs.map(([x, y, dx, dy, r, a, b, s]) => <i data-bough={[x, y, dx, dy, r, a, b].join(' ')}><Picture src={s ? one : two} formats={['avif']} fallbackFormat="webp" quality={44} widths={[340, 640]} sizes="(max-width: 700px) 340px, 640px" alt="" loading="lazy" fetchpriority="low" decoding="async" /></i>)}</div>
+    <div class="pass" data-pass aria-hidden="true">{boughs.map(([x, y, dx, dy, r, a, b, s]) => <i data-bough={[x, y, dx, dy, r, a, b].join(' ')}><Picture src={s ? one : two} formats={['avif']} fallbackFormat="webp" quality={44} widths={[480, 840, 1400]} sizes="(max-width: 700px) 480px, 1100px" alt="" loading="lazy" fetchpriority="low" decoding="async" /></i>)}</div>
   </div>
 </section>
 <style>
   .walk{position:relative;background:var(--night)}.view{position:relative;height:calc(100*var(--s));min-height:480px;overflow:hidden;overflow:clip}
-  .view{--fw:max(100vw,calc(136*var(--s)));--fh:calc(var(--fw)/1.26650);--v:.6777;--ty:calc(66*var(--s))}.frame{position:absolute;left:calc(50% - var(--fw)/2);top:calc(var(--ty) - var(--v)*var(--fh));width:var(--fw);height:var(--fh);background:var(--lw) 0 0/100% 100%}
+  .view{--fw:max(100vw,calc(136*var(--s)));--fh:calc(var(--fw)/1.26650);--v:.6777;--ty:calc(66*var(--s))}.frame{position:absolute;left:calc(50% - var(--fw)/2);top:calc(var(--ty) - var(--v)*var(--fh));width:var(--fw);height:var(--fh);background:radial-gradient(34% 26% at 52% 70%,#2a1a13,transparent),radial-gradient(30% 30% at 70% 26%,#33232a,transparent) var(--night)}
   .room{position:absolute;inset:0;will-change:transform}.frame :global(img){width:100%;height:100%}
   .near{position:absolute;right:-4vw;bottom:calc(-9*var(--s));width:clamp(300px,31vw,620px);will-change:transform;transform-origin:70% 70%}.near :global(img){width:100%;height:auto}
   .hero{position:absolute;left:var(--gut);top:calc(var(--bar) + clamp(8px,calc(3.400*var(--s)),44px));width:min(480px,36vw)}.whole{position:relative;display:block;width:clamp(150px,min(18vw,calc(31*var(--s))),292px);aspect-ratio:1444/1619}.whole .logo{position:absolute;inset:0}.eaves{clip-path:inset(0 0 28% 0)}.name{clip-path:inset(72% 0 0 0)}.hero p{font:400 clamp(25px,2.350vw,37px)/1.200 var(--title);margin:clamp(18px,calc(3.200*var(--s)),34px) 0 clamp(14px,calc(2.600*var(--s)),28px);max-width:12.5em;text-wrap:balance}
   /* The way to the table is written on the table itself: a small ring of plates that turns under the pointer */
   .down{position:absolute;left:calc(50% + var(--fw)*.020);top:min(calc(var(--ty) + var(--fh)*.118),calc(100*var(--s) - 100px));translate:-50% 0;display:grid;justify-items:center;gap:7px;padding:6px 16px;font:400 21px/1.200 var(--title);text-decoration:none;color:var(--bone);text-shadow:0 0 14px #0d0b0b,0 0 5px #0d0b0b}.down svg{width:54px;height:54px;fill:rgba(13,11,11,.55);stroke:#e9d9c6;stroke-width:1.200}.down g{fill:#e9d9c6;stroke:none;transform-origin:50% 50%;transition:transform .7s var(--out)}.down .first{fill:#c9505a}@media(hover:hover){.down:hover g{transform:rotate(72deg)}.down:hover svg{stroke:#e2b48c}}.down:focus-visible g{transform:rotate(72deg)}@media(max-height:620px){.down{display:none}}
-  .pass{display:none;position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;overflow:clip}.pass i{position:absolute;left:0;top:0;width:min(560px,86vw);margin:-22% 0 0 max(-280px,-43vw);visibility:hidden;will-change:transform,opacity}.pass :global(img){width:100%;height:auto}
+  .pass{display:none;position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;overflow:clip}.pass i{position:absolute;left:0;top:0;width:min(620px,92vw);margin:-22% 0 0 max(-310px,-46vw);visibility:hidden;will-change:transform,opacity}.pass :global(img){width:100%;height:auto}
   .view::before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:calc(var(--bar)*2.400);background:linear-gradient(rgba(13,11,11,.86),rgba(13,11,11,.60) 38%,transparent);pointer-events:none}
   /* On a phone the words stand below the table and always above the browser's own bar, whichever browser it is */
-  @media(max-aspect-ratio:1/1){.down{display:none}.view{--fw:max(100vw,calc(47*var(--s)));--fh:calc(var(--fw)/.46230);--v:.6995;--ty:calc(57*var(--s))}.frame{background-image:var(--lt)}.near{width:min(58vw,420px);right:-14vw;bottom:calc(var(--low) + 15*var(--s));-webkit-mask:linear-gradient(#000 52%,transparent 92%);mask:linear-gradient(#000 52%,transparent 92%)}
+  @media(max-aspect-ratio:1/1){.down{display:none}.view{--fw:max(100vw,calc(47*var(--s)));--fh:calc(var(--fw)/.46230);--v:.6995;--ty:calc(57*var(--s))}.near{width:min(58vw,420px);right:-14vw;bottom:calc(var(--low) + 15*var(--s));-webkit-mask:linear-gradient(#000 52%,transparent 92%);mask:linear-gradient(#000 52%,transparent 92%)}
     .hero{left:20px;right:20px;top:calc(var(--bar) + 6px);bottom:calc(var(--low) + max(34px,env(safe-area-inset-bottom) + 14px));width:auto;display:flex;flex-direction:column}.hero .acts{gap:14px 19px}.hero :global(.btn){--h:56px;padding-inline:26px}.whole{width:clamp(108px,min(32vw,calc(18.500*var(--s))),214px)}.hero p{margin:auto 0 10px;font-size:clamp(23px,6.500vw,36px);line-height:1.180;max-width:15em}.hero::before{content:"";position:absolute;z-index:-1;inset:56% -20px calc(-60px - var(--low));background:linear-gradient(transparent,rgba(13,11,11,.76) 34%,var(--night) 62%)}}
   @media(max-height:500px) and (min-aspect-ratio:1/1){.hero{top:calc(var(--bar) - 8px)}.whole{width:104px}.hero p{font-size:20px;margin:10px 0 6px}.hero :global(.btn){min-height:46px}}
-  /* The room, the blossoms and the table share one screen for less than one screen of scrolling */
+  /* The room, the blossoms and the table share one screen: first the way in, then one turn of the table */
   :global(.moves) .walk{height:calc(100*var(--l) + var(--way)*var(--s))}:global(.moves) .stage{position:sticky;top:0;height:calc(100*var(--l));overflow:hidden;overflow:clip;background:var(--night)}:global(.moves) .view{position:static;height:auto;min-height:0;overflow:visible}:global(.moves) .stage:global(.near-by) .pass{display:block}
   :global(.moves) .stage :global([data-table]){z-index:2}:global(.moves) .near{z-index:4}:global(.moves) :is(.hero,.down){z-index:5}
   /* The first evening light: once, on the first visit, while everything can already be used */

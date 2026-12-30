@@ -1,6 +1,5 @@
 ---
-import Page from '../layouts/Page.astro'; import Hero from './Hero.astro'; import Idea from './Idea.astro'; import Dishes from './Dishes.astro'; import Columns from './Columns.astro'; import Room from './Room.astro'; import Party from './Party.astro'; import Plan from './Plan.astro'; import Ending from './Ending.astro';
-import type { Lang } from '../data/site';
+import Page from '../layouts/Page.astro'; import Opening from './Opening.astro'; import Kitchen from './Kitchen.astro'; import Feast from './Feast.astro'; import Room from './Room.astro'; import Place from './Place.astro'; import Ending from './Ending.astro'; import type { Lang } from '../data/site';
 const { lang } = Astro.props as { lang: Lang };
 ---
-<Page lang={lang} page="home"><div class="open"><Hero lang={lang} /><Idea lang={lang} /></div><Dishes lang={lang} /><Columns lang={lang} /><Room lang={lang} /><Party lang={lang} /><Plan lang={lang} /><Ending lang={lang} /></Page>
+<Page lang={lang} page="home"><Opening lang={lang} /><Kitchen lang={lang} /><Feast lang={lang} /><Room lang={lang} /><Place lang={lang} /><Ending lang={lang} /></Page>

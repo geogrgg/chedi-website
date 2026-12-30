@@ -1,5 +1,0 @@
----
-/** A heading whose lines rise from behind their own edge. */
-const { as: T = 'h2', lines, id } = Astro.props as { as?: 'h1' | 'h2'; lines: string[]; id?: string };
----
-<T data-rise id={id}>{lines.map((l, i) => <><span><span style={`--i:${i}`}>{l}</span></span>{' '}</>)}</T>

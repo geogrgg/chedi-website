@@ -4,10 +4,10 @@ import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { photos } from '../data/copy';
 import type { Lang } from '../data/site';
-interface Props { name: string; lang: Lang; sizes: string; class?: string; first?: boolean; alt?: string; at?: string; widths?: number[]; quality?: number }
-const { name, lang, sizes, class: cls, first, alt, at, widths = [480, 800, 1200, 1700, 2400], quality = 74 } = Astro.props;
+interface Props { name: string; lang: Lang; sizes: string; class?: string; first?: boolean; alt?: string; at?: string; widths?: number[]; quality?: number; plate?: string }
+const { name, lang, sizes, class: cls, first, alt, at, widths = [480, 800, 1200, 1700, 2400], quality = 74, plate } = Astro.props;
 const all = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
 const src = all[`../assets/photos/${name}.jpg`]?.default; if (!src) throw new Error(`There is no photograph called ${name}`);
 const pos = at ?? photos[name]?.at; const list = widths.filter((w) => w < src.width); if (list.length < widths.length) list.push(src.width);
 ---
-<Picture src={src} formats={['avif']} fallbackFormat="webp" quality={quality} widths={list} sizes={sizes} alt={alt ?? photos[name]?.[lang] ?? ''} loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined} decoding="async" class={cls} style={pos ? `object-position:${pos}` : undefined} />
+<Picture src={src} formats={['avif']} fallbackFormat="webp" quality={quality} widths={list} sizes={sizes} alt={alt ?? photos[name]?.[lang] ?? ''} loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined} decoding="async" class={cls} data-plate={plate} style={pos ? `object-position:${pos}` : undefined} />

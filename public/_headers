@@ -15,3 +15,5 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 https://:project.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
+/sound/*
+  Cache-Control: public, max-age=604800

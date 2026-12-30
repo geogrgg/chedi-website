@@ -6,7 +6,7 @@
   // Only the test address for now. chedi.ee still shows the old website and is left out on purpose.
   "workers_dev": true,
   "preview_urls": true,
-  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*", "/film/*"], "not_found_handling": "404-page" },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*", "/film/*", "/sound/*"], "not_found_handling": "404-page" },
   "observability": { "enabled": true },
   // Daily totals of what is opened and pressed.
   "d1_databases": [{ "binding": "DB", "database_name": "chedi-website", "database_id": "2dd36a79-4723-4387-bac6-1bf797857b82", "migrations_dir": "migrations" }],

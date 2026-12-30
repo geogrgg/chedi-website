@@ -1,6 +1,6 @@
 ---
-import Page from '../layouts/Page.astro'; import { copy } from '../data/copy'; import type { Lang } from '../data/site';
+import Page from '../layouts/Page.astro'; import Foot from './Foot.astro'; import { copy } from '../data/copy'; import type { Lang } from '../data/site';
 const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].privacy;
 ---
-<Page lang={lang} page="privacy"><div class="top" data-g="red"><h1>{t.h}</h1></div><div class="sec" data-g="paper"><div class="in">{t.parts.map(([h, p]) => <section><h2>{h}</h2><p>{p}</p></section>)}</div></div></Page>
-<style>.top{padding:clamp(180px,17vw,300px) var(--gut) clamp(40px,4vw,70px)}h1{font-size:clamp(58px,12vw,220px);line-height:.9;letter-spacing:-.03em}.sec{padding:clamp(30px,4vw,60px) var(--gut) var(--gap)}.in{max-width:760px;margin-left:auto}section{padding-top:30px}h2{font-size:28px;margin-bottom:8px;color:var(--red)}p{max-width:62ch}</style>
+<Page lang={lang} page="privacy"><div class="text"><h1>{t.h}</h1>{t.parts.map(([h, p]) => <section><h2>{h}</h2><p>{p}</p></section>)}</div><Foot lang={lang} /></Page>
+<style>.text{padding:calc(var(--bar) + 40px) var(--gut) 70px}h1{font-size:clamp(46px,6vw,84px);margin-bottom:12px}section{padding-top:28px}h2{font-size:27px;margin-bottom:8px}p{max-width:64ch;color:var(--soft)}@media(max-width:900px){.text{padding:calc(var(--bar) + 20px) 20px 40px}}</style>

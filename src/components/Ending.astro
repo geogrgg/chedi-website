@@ -1,7 +1,16 @@
 ---
-/** The last screen: the whole logo, the way to a table and the petals that have come down so far. */
-import Rise from './Rise.astro'; import Eave from './Eave.astro'; import Book from './Book.astro'; import { copy } from '../data/copy'; import type { Lang } from '../data/site';
-const { lang } = Astro.props as { lang: Lang }; const t = copy[lang];
+/** The same table as in the first frame, now set for a guest, with the blossoms in front of it again. */
+import Photo from './Photo.astro'; import Book from './Book.astro'; import Foot from './Foot.astro'; import { copy } from '../data/copy'; import type { Lang } from '../data/site'; const { lang } = Astro.props as { lang: Lang }; const t = copy[lang];
 ---
-<section class="end" data-g="red" data-fall="1"><Eave /><span class="logo" role="img" aria-label="Chedi, Far East Fine Dining"></span><Rise lines={t.end.h} /><Book lang={lang} at="closing" /><canvas data-floor aria-hidden="true"></canvas></section>
-<style>.end{position:relative;display:grid;justify-items:center;text-align:center;padding:clamp(50px,5vw,90px) var(--gut) clamp(170px,17vw,290px)}.logo{width:clamp(190px,21vw,380px)}.end :global(h2){margin:clamp(34px,4vw,70px) 0 clamp(26px,3vw,50px);font-size:clamp(46px,9vw,176px)}canvas{position:absolute;left:0;bottom:0;width:100%;height:clamp(110px,12vw,200px);pointer-events:none}.end :global(.btn){min-height:64px;padding:0 40px;font-size:18px}</style>
+<section class="end">
+  <div class="pic" data-drift=".06"><Photo name="kirsilaud" lang={lang} sizes="(max-width: 900px) 160vw, 100vw" quality={64} at="50% 50%" /></div>
+  <div class="air" data-petals="end" aria-hidden="true"></div>
+  <div class="say"><h2>{t.end.h}</h2><Book lang={lang} at="closing" /></div>
+</section>
+<Foot lang={lang} />
+<style>
+  .end{position:relative;height:min(108svh,74vw);min-height:520px;overflow:hidden}.pic{position:absolute;inset:-6% 0}.pic :global(img){width:100%;height:100%;object-fit:cover}
+  .end::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--night),transparent 22%,transparent 62%,rgba(13,11,11,.86) 84%,var(--night) 94%)}
+  .pic{bottom:4%}.air{position:absolute;inset:0;z-index:1;pointer-events:none}.say{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:3.500%;display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap}h2{font-size:clamp(40px,5.200vw,80px)}
+  @media(max-width:900px){.end{height:92svh}.pic{bottom:14%}.pic :global(img){object-position:41% 50%!important}.say{left:20px;right:20px;bottom:3%}.end::after{background:linear-gradient(var(--night),transparent 20%,transparent 50%,var(--night) 82%)}}
+</style>

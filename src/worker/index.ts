@@ -1,7 +1,7 @@
 /** The website is plain files. This small program hands out the film in pieces, which iPhones insist on, and adds up what is pressed, one total per day. No address, name or identifier is read or kept. */
 import { tallinn } from '../data/hours';
 interface Env { ASSETS: { fetch(r: Request): Promise<Response> }; DB?: { prepare(q: string): { bind(...v: unknown[]): { run(): Promise<unknown> } } } }
-const WHAT = ['open', 'reserve', 'phone', 'email', 'directions', 'events', 'category', 'instagram', 'facebook', 'language-et', 'language-en', 'nav-menu', 'nav-restaurant', 'nav-groups', 'nav-contact'];
+const WHAT = ['open', 'reserve', 'phone', 'email', 'directions', 'events', 'category', 'instagram', 'facebook', 'language-et', 'language-en', 'nav-menu', 'nav-restaurant', 'nav-groups', 'nav-contact', 'music', 'dish'];
 const DETAIL = ['', 'home', 'menu', 'groups', 'privacy', 'lost', 'bar', 'panel', 'hero', 'contact', 'closing', 'foot', 'eelroad', 'supid', 'kala', 'liha', 'koogiviljad', 'magustoidud'];
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|monitor|curl|wget|python|facebookexternalhit|whatsapp|telegram/i;
 /** The part of a file that was asked for. Cloudflare's own file server always sends the whole. */
@@ -15,7 +15,7 @@ async function piece(request: Request, env: Env): Promise<Response> {
 }
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const url = new URL(request.url); if (url.pathname.startsWith('/film/')) return piece(request, env); if (url.pathname !== '/api/count') return env.ASSETS.fetch(request);
+    const url = new URL(request.url); if ((url.pathname.startsWith('/film/') || url.pathname.startsWith('/sound/'))) return piece(request, env); if (url.pathname !== '/api/count') return env.ASSETS.fetch(request);
     const done = new Response(null, { status: 204 }), h = request.headers;
     if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
     if (!env.DB || h.get('origin') !== url.origin || h.get('sec-gpc') === '1' || h.get('dnt') === '1' || BOT.test(h.get('user-agent') ?? 'bot')) return done;

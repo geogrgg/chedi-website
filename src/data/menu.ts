@@ -12,7 +12,6 @@ for (const g of menu) {
   for (const x of [g, ...g.dishes]) { if (!/^[a-z0-9-]+$/.test(x.id)) fail(`"${x.id}" may only have small letters, digits and hyphens`); if (ids.has(x.id)) fail(`"${x.id}" is there twice`); ids.add(x.id); }
   for (const d of g.dishes) { if (typeof d.price !== 'number' || !(d.price > 0)) fail(`the price of "${d.id}" has to be a number, without a euro sign or quotation marks`); if (!d.et?.name || !d.en?.name) fail(`"${d.id}" needs a name in both languages`); }
 }
-export const count = menu.reduce((n, g) => n + g.dishes.length, 0);
 /** 15 stays 15, and 15.5 becomes 15.50 (15,50 in Estonian). */
 export const price = (n: number, lang: Lang) => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', lang === 'et' ? ',' : '.'));
 /** The dishes on the turning table, in the order they stand on it. */

@@ -1,0 +1,76 @@
+/**
+ * The sharing table. One angle is the truth: the stone, the plates and the words all follow from it.
+ * The surface stays under the finger while it is held and comes to rest softly when it is let go. Nothing is
+ * measured while it moves, nothing is drawn while it stands still, and the page itself always scrolls past it.
+ */
+import { $, $$, clamp, ends, moves, onPage } from './page'; import { chosen } from './place';
+const RAD = Math.PI / 180, OMEGA = 9.6, DAMP = .94;
+type Plate = { id: string; li: HTMLElement; box: HTMLElement; food: HTMLElement; shade: HTMLElement; tall: number; turn: number };
+/** Where the stone stands now, for the petals that lie on it. */
+export const stand = { angle: 0, held: false };
+onPage((signal) => {
+  const root = $('[data-table]'); if (!root) return; const plane = $('[data-plane]', root)!, stone = $('[data-stone]', root)!, words = $('[data-words]', root)!, say = $('[data-say]', root)!;
+  const plates: Plate[] = $$('[data-dish-at]', root).map((box) => ({ id: box.dataset.dishAt!, li: $(`[data-words] [data-id="${box.dataset.dishAt}"]`, root)!, box, food: $('[data-food]', box)!, shade: $('[data-shade]', box)!, tall: Number(box.dataset.tall), turn: Number(box.dataset.turnBy) })), N = plates.length, STEP = 360 / N;
+  let D = 1, R = 1, cx = 0, cy = 0, angle = 0, speed = 0, goal = 0, raf = 0, last = 0, shown = -1, held = false, asked = false, touched = false, hinted = false;
+  const wrap = (i: number) => ((i % N) + N) % N, aim = () => wrap(Math.round(-goal / STEP));
+
+  const draw = () => {
+    stand.angle = angle; stand.held = held; stone.style.transform = `rotate(${angle.toFixed(3)}deg)`;
+    plates.forEach((p, i) => {
+      const a = angle + i * STEP, d = Math.abs(((a % 360) + 540) % 360 - 180), s = 1 + .13 * Math.exp(-((d / 27) ** 2)), x = Math.sin(a * RAD) * R, y = -Math.cos(a * RAD) * R;
+      p.box.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`; p.food.style.transform = `rotate(${a.toFixed(3)}deg) scale(${s.toFixed(4)})`;
+      /* The lamp does not turn with the table, so the shadow always falls to the same side. */
+      p.shade.style.transform = `translate(${(D * p.tall * .030 * s).toFixed(2)}px,${(D * p.tall * .056 * s).toFixed(2)}px) rotate(${(a + p.turn).toFixed(3)}deg) scale(${s.toFixed(4)})`;
+    });
+  };
+  /* Name, description, price and link change together, as one record. */
+  const tell = (i: number) => { if (i === shown) return; shown = i; plates.forEach((p, j) => { p.li.classList.toggle('on', j === i); p.li.toggleAttribute('inert', j !== i); p.food.toggleAttribute('data-now', j === i); if (j === i) p.food.dataset.plate = p.id; else delete p.food.dataset.plate; }); chosen.dish = plates[i].id; };
+  const text = () => { const rest = Math.abs(angle - goal); if (held) { words.classList.toggle('away', Math.abs(((angle + shown * STEP) % 360 + 540) % 360 - 180) > 13); return; } if (rest < 17 && aim() !== shown) tell(aim()); words.classList.toggle('away', rest > 17 || aim() !== shown); };
+  const done = () => { if (!asked) return; asked = false; const li = plates[shown].li; say.textContent = `${$('h3', li)!.textContent}, ${$('.num', li)!.textContent}`; };
+  const step = (now: number) => {
+    const dt = Math.min(.034, (now - last) / 1000 || .016); last = now;
+    if (!held) { const n = 2; for (let k = 0; k < n; k++) { const h = dt / n; speed += (-OMEGA * OMEGA * (angle - goal) - 2 * DAMP * OMEGA * speed) * h; angle += speed * h; } if (Math.abs(angle - goal) < .02 && Math.abs(speed) < .4) { angle = goal; speed = 0; draw(); text(); raf = 0; root.classList.remove('moving'); done(); return; } }
+    draw(); text(); raf = requestAnimationFrame(step);
+  };
+  const run = () => { if (raf) return; last = performance.now(); raf = requestAnimationFrame(step); root.classList.add('moving'); };
+  const to = (i: number) => { /* the short way round */ const k = Math.round((-goal / STEP - i) / N); goal = -(i + k * N) * STEP; go(); };
+  const go = () => { asked = true; if (moves()) run(); else { angle = goal; speed = 0; draw(); text(); done(); } };
+  const turn = (n: number) => { touched = true; goal -= n * STEP; go(); };
+
+  const size = () => { D = plane.offsetWidth; R = D * Number(root.dataset.orbit); cx = plane.offsetLeft + D / 2; cy = plane.offsetTop + D / 2; draw(); };
+  const first = Math.max(0, plates.findIndex((p) => p.id === chosen.dish)); angle = goal = -first * STEP; tell(first); size(); root.classList.add('live');
+  const ro = new ResizeObserver(size); ro.observe(root); ends(signal, () => { ro.disconnect(); cancelAnimationFrame(raf); });
+
+  $$('[data-turn]', root).forEach((b) => b.addEventListener('click', () => turn(Number(b.dataset.turn)), { signal }));
+  root.addEventListener('keydown', (e) => { if (e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') { turn(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { turn(-1); e.preventDefault(); } }, { signal });
+
+  /* By hand. A finger that moves up or down scrolls the page; only a sideways one takes hold of the table. */
+  type Grip = { id: number; x: number; y: number; ox: number; oy: number; a: number; from: number; inner: boolean; mouse: boolean; trail: [number, number][] }; let grip: Grip | null = null, moved = false;
+  const bearing = (g: Grip, x: number, y: number) => Math.atan2(y - g.oy, x - g.ox) / RAD;
+  root.addEventListener('pointerdown', (e) => {
+    moved = false; if (grip || e.button || !root.classList.contains('open')) return; const r = root.getBoundingClientRect(), ox = r.left + cx, oy = r.top + cy, d = Math.hypot(e.clientX - ox, e.clientY - oy), mouse = e.pointerType === 'mouse';
+    if (d > D * .52 || (mouse && (d < D * .2 || (e.target as Element).closest('a,button,p,h3')))) return; if ((e.target as Element).closest('button')) return;
+    grip = { id: e.pointerId, x: e.clientX, y: e.clientY, ox, oy, a: 0, from: angle, inner: d < D * .2, mouse, trail: [] }; grip.a = bearing(grip, e.clientX, e.clientY);
+    if (mouse) e.preventDefault();
+  }, { signal });
+  addEventListener('pointermove', (e) => {
+    const g = grip; if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!held) { if (Math.hypot(dx, dy) < (g.mouse ? 4 : 8)) return; if (!g.mouse && Math.abs(dy) > Math.abs(dx)) { grip = null; return; } held = moved = touched = true; g.from = angle; g.a = bearing(g, e.clientX, e.clientY); g.x = e.clientX; speed = 0; try { root.setPointerCapture(g.id); } catch { /* already gone */ } root.classList.add('held'); run(); }
+    /* Over the words in the middle a finger moves the top edge of the table instead of spinning round the centre. */
+    if (g.inner) angle = g.from + ((e.clientX - g.x) / R) / RAD; else { const b = bearing(g, e.clientX, e.clientY); let d = b - g.a; d -= Math.round(d / 360) * 360; g.a = b; g.from += d; angle = g.from; }
+    const t = performance.now(); g.trail.push([t, angle]); while (g.trail.length > 2 && t - g.trail[0][0] > 95) g.trail.shift();
+  }, { signal, passive: true });
+  const free = (e: PointerEvent) => {
+    /* When a finger goes from the plate to the table, the plate reports it as lost: that is not letting go. */
+    if (e.type === 'lostpointercapture' && e.target !== root) return; const g = grip; if (!g || e.pointerId !== g.id) return; grip = null; if (!held) return; held = false; root.classList.remove('held');
+    const t = performance.now(), a = g.trail[0], b = g.trail.at(-1), v = a && b && t - b[0] < 60 && b[0] - a[0] > 12 ? ((b[1] - a[1]) / (b[0] - a[0])) * 1000 : 0; speed = clamp(v, -520, 520);
+    goal = Math.round((angle + clamp(speed * .2, -58, 58)) / STEP) * STEP; go();
+  };
+  (['pointerup', 'pointercancel', 'lostpointercapture'] as const).forEach((n) => addEventListener(n, free as EventListener, { signal }));
+  root.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; } const p = (e.target as Element).closest<HTMLElement>('[data-dish-at]'); if (!p) return; const i = plates.findIndex((q) => q.box === p); if (i !== aim()) { touched = true; to(i); } }, { signal, capture: true });
+  root.addEventListener('dragstart', (e) => e.preventDefault(), { signal });
+
+  /* Once in a visit the stone gives a little, as if somebody had touched it: it can be turned. */
+  const hint = () => { if (hinted || touched || !moves()) return; hinted = true; try { if (sessionStorage.getItem('chedi-hint')) return; sessionStorage.setItem('chedi-hint', '1'); } catch { /* private window */ } window.setTimeout(() => { if (touched || signal.aborted || held) return; speed = -58; run(); }, 900); };
+  root.addEventListener('table-open', hint, { signal });
+});

@@ -1,46 +1,40 @@
 ---
-/** The navigation. Over the opening it lies on the colour itself; later it comes back as a slim strip as soon as the guest scrolls up. */
+/** The navigation. On the opening the large logo speaks for itself; the small one and the booking button take over when it has left. */
 import { copy } from '../data/copy'; import { facts, paths, type Lang, type PageId } from '../data/site'; import Book from './Book.astro';
 const { lang, page } = Astro.props as { lang: Lang; page: PageId | 'lost' }; const t = copy[lang]; const other: Lang = lang === 'et' ? 'en' : 'et';
 const home = paths.home[lang]; const there = paths[page === 'lost' ? 'home' : page][other];
-const links = [['menu', paths.menu[lang]], ['restaurant', `${home}#restoran`], ['groups', paths.groups[lang]], ['contact', `${home}#kontakt`]] as const;
-const now = (k: string) => (k === page ? 'page' : undefined); const white = page === 'home' || page === 'lost' || page === 'privacy';
+const links = [['menu', paths.menu[lang]], ['restaurant', `${home}#restoran`], ['groups', paths.groups[lang]], ['contact', `${home}#kontakt`]] as const; const now = (k: string) => (k === page ? 'page' : undefined);
 ---
-<header class:list={['bar', white && 'white', page === 'home' && 'home']} data-bar>
-  <a class="mark" href={home} aria-label={`Chedi, ${t.nav.home}`} data-go><span class="logo"></span></a>
-  <nav aria-label={t.nav.menu}>{links.map(([k, h]) => <a href={h} aria-current={now(k)} data-go data-count={`nav-${k}`}><span data-t={t.nav[k]}>{t.nav[k]}</span></a>)}</nav>
-  <a class="lang" href={there} hreflang={other} lang={other} aria-label={`${t.other.short}, ${t.other.long}`} data-go data-lang data-count={`language-${other}`}>{t.other.short}</a>
+<header class:list={['bar', page === 'home' && 'home']} data-bar>
+  <a class="mark" href={home} aria-label={`Chedi, ${t.nav.home}`}><span class="logo"></span></a>
+  <nav aria-label={t.nav.menu}>{links.map(([k, h]) => <a href={h} aria-current={now(k)} data-count={`nav-${k}`}>{t.nav[k]}</a>)}</nav>
+  <a class="lang" href={there} hreflang={other} lang={other} aria-label={`${t.other.short}, ${t.other.long}`} data-lang data-count={`language-${other}`}>{t.other.short}</a>
+  <button class="sound" type="button" aria-pressed="false" aria-label={t.sound.play} data-play={t.sound.play} data-pause={t.sound.pause} data-sound><span class="strokes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="word" aria-hidden="true">{t.sound.name}</span></button>
   <Book lang={lang} at="bar" class="small" />
-  <a class="burger" href="#jalus" role="button" aria-haspopup="dialog" aria-label={t.open} data-burger><i></i><i></i></a>
+  <button class="burger" type="button" aria-haspopup="dialog" aria-label={t.open} data-burger><i></i><i></i></button>
 </header>
 <dialog class="panel" aria-label={t.nav.menu} data-panel>
-  <i class="sheet" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="currentColor" d="M0 0C7 6.400 21 9 50 9S93 6.400 100 0V100H0Z"/></svg></i>
   <div class="in">
-    <div class="head"><a href={home} aria-label={`Chedi, ${t.nav.home}`} data-go><span class="logo"></span></a><button type="button" class="x" aria-label={t.close} data-close><i></i><i></i></button></div>
-    <nav aria-label={t.nav.menu}>{links.map(([k, h], i) => <a href={h} aria-current={now(k)} data-go data-count={`nav-${k}`} style={`--i:${i}`}><span>{t.nav[k]}</span></a>)}</nav>
-    <div class="low"><p data-status></p><div class="acts"><Book lang={lang} at="panel" /><a class="more" href={there} hreflang={other} lang={other} data-go data-lang data-count={`language-${other}`}>{t.other.long}</a></div><p class="info"><a href={`tel:${facts.tel}`} data-count="phone">{facts.phone}</a><a href={`mailto:${facts.email}`} data-count="email">{facts.email}</a></p></div>
+    <button type="button" class="burger x" aria-label={t.close} data-close><i></i><i></i></button>
+    <nav aria-label={t.nav.menu}>{links.map(([k, h], i) => <a href={h} aria-current={now(k)} data-count={`nav-${k}`} style={`--i:${i}`}>{t.nav[k]}</a>)}</nav>
+    <div class="low"><p data-status></p><div class="acts"><Book lang={lang} at="panel" /><a class="more" href={`tel:${facts.tel}`} data-count="phone">{facts.phone}</a></div><p><a href={there} hreflang={other} lang={other} data-lang data-count={`language-${other}`}>{t.other.long}</a></p></div>
   </div>
 </dialog>
 <style>
-  .bar{--a:var(--red);--b:#fff;--c:var(--wine);--d:#fff;position:absolute;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:clamp(16px,2.100vw,34px);height:104px;padding:0 var(--gut);color:var(--wine)}.bar.white{color:#fff;--a:#fff;--b:var(--red)}
-  .mark{position:absolute;left:var(--gut);top:22px;color:inherit}.mark .logo{width:clamp(104px,9.200vw,150px)}
-  .bar nav{display:flex;gap:clamp(16px,2.100vw,34px);margin-left:clamp(140px,13.500vw,230px);margin-right:auto}.bar.strip nav{margin-left:clamp(84px,7.500vw,130px)}.bar nav a,.lang{font-weight:600;font-size:16px;text-decoration:none;padding:12px 2px}
-  .bar nav span{display:block;position:relative;overflow:hidden;line-height:1.500}@media(hover:hover){.bar nav span{color:transparent}.bar nav span::before,.bar nav span::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;left:0;top:0;transition:transform .5s var(--out)}.bar nav span::before{color:var(--now,inherit)}.bar nav span::after{transform:translateY(110%)}.bar nav a:hover span::before{transform:translateY(-110%)}.bar nav a:hover span::after{transform:none}.bar nav a{--now:var(--wine)}.bar.white:not(.strip) nav a{--now:#fff}.bar nav span::after{color:var(--now)}}
-  .bar nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
-  .bar nav a[aria-current] span{box-shadow:inset 0 -2px 0 var(--wine)}
-  /* Strip */
-  .bar.strip{position:fixed;height:var(--bar);background:var(--paper);color:var(--wine);--a:var(--red);--b:#fff;transform:translateY(-104%)}.bar.strip.show{transform:none}.bar.strip.move{transition:transform .5s var(--out)}
-  .strip .mark{top:8px}.strip .mark .logo{width:auto;height:calc(var(--bar) - 16px)}
-  .burger,.x{display:none;position:relative;width:52px;height:52px;border-radius:50%;background:var(--a);color:var(--b)}.burger i,.x i{position:absolute;left:16px;right:16px;height:2px;background:currentColor;border-radius:2px}.burger i{top:21px}.burger i+i{top:29px}
-  .panel{--focus:#fff;border:0;padding:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;background:none;color:#fff;overflow:hidden}.panel::backdrop{background:none}
-  .sheet{position:absolute;inset:-14vh 0 0;color:var(--red)}.sheet svg{width:100%;height:100%}
-  .in{position:relative;height:100%;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:max(16px,env(safe-area-inset-top)) var(--gut) max(24px,env(safe-area-inset-bottom))}
-  .head{display:flex;justify-content:space-between;align-items:flex-start}.head .logo{width:clamp(100px,16svh,150px)}.x{display:block;--a:#fff;--b:var(--red)}.x i{top:25px;transform:rotate(45deg)}.x i+i{transform:rotate(-45deg)}
-  .panel nav{display:grid}.panel nav a{display:block;overflow:clip;font:400 clamp(44px,min(15vw,9.400svh),84px)/1.120 var(--title);letter-spacing:-.015em;text-decoration:none}.panel nav a[aria-current]{color:var(--blush)}.panel nav span{display:block}
-  .low{--a:#fff;--b:var(--red);--c:var(--wine);--d:#fff;display:grid;gap:12px}.low p:empty{display:none}.info{display:flex;flex-wrap:wrap;gap:0 24px}.info a{padding:9px 0}
-  .panel[open] .sheet{animation:up .6s var(--io) both}@keyframes up{from{transform:translateY(112%)}}.panel[open] nav span{animation:line .9s calc(.3s + var(--i,0)*.06s) var(--out) both}.panel[open] a:nth-child(2) span{--i:1}.panel[open] a:nth-child(3) span{--i:2}.panel[open] a:nth-child(4) span{--i:3}@keyframes line{from{transform:translateY(115%)}}
-  .panel[open] :is(.head,.low){animation:fade .5s .42s both}@keyframes fade{from{opacity:0;transform:translateY(14px)}}
-  .panel:global(.off) .sheet{animation:up .42s var(--io) reverse both}.panel:global(.hush) .in{opacity:0;transition:opacity .25s}.panel:global(.off) .in{opacity:0;transition:opacity .14s}
-  @media(max-width:900px){.bar{height:84px;gap:8px}.bar nav,.lang{display:none}.bar :global(.btn){margin-left:auto}.burger{display:block}.mark{top:16px}.mark .logo{width:94px}.home:not(.strip) :global(.btn){visibility:hidden}.strip .burger{width:46px;height:46px}.strip .burger i{left:14px;right:14px;top:18px}.strip .burger i+i{top:26px}}
-  @media(max-height:560px){.head .logo{width:72px}}
+  .bar{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:clamp(18px,2.200vw,36px);height:var(--bar);padding:0 var(--gut);pointer-events:none}.bar>*{pointer-events:auto}
+  .bar::before{content:"";position:absolute;z-index:-1;inset:0 0 -26px;background:linear-gradient(rgba(13,11,11,.97) 48%,rgba(13,11,11,.80) 70%,transparent);opacity:0;transition:opacity .3s;pointer-events:none}:global(html:not(.moves)) .bar::before,:global(.past) .bar::before,.bar:not(.home)::before{opacity:1}
+  .mark{margin-right:auto;padding:4px 0}.mark .logo{height:54px}.lang{min-width:30px;text-align:center}.bar nav{display:flex;gap:clamp(18px,2.200vw,36px)}.bar nav a,.lang{font-size:15px;font-weight:500;text-decoration:none;padding:12px 0;background:linear-gradient(var(--bone),var(--bone)) 0 calc(100% - 9px)/0 1px no-repeat;transition:background-size .3s var(--out)}@media(hover:hover){.bar nav a:hover,.lang:hover{background-size:100% 1px}}.bar nav a[aria-current]{background-image:linear-gradient(#b0414b,#b0414b);background-size:100% 1px}
+  :global(.moves:not(.past) .home .mark),:global(.moves:not(.past) .bar.home .btn){opacity:0;visibility:hidden}:global(.asked .bar .btn){opacity:0;visibility:hidden}.mark,.bar :global(.btn){transition:opacity .3s,visibility .3s,background .18s}
+  /* Five strokes: at rest while it is silent, moving only while something is really playing */
+  .sound{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:500}.strokes{display:flex;align-items:center;gap:3px;height:18px}.strokes i{width:2px;height:100%;background:currentColor;border-radius:1px;transform:scaleY(.22);transition:transform .35s var(--out)}.strokes i:nth-child(2),.strokes i:nth-child(4){transform:scaleY(.46)}.strokes i:nth-child(3){transform:scaleY(.30)}
+  @media(hover:hover){.sound:hover i{transform:scaleY(.6)}.sound:hover i:nth-child(odd){transform:scaleY(.4)}}
+  .sound[data-on] i{animation:play 1.150s ease-in-out infinite alternate}.sound[data-on] i:nth-child(2){animation-duration:.830s;animation-delay:-.300s}.sound[data-on] i:nth-child(3){animation-duration:1.370s;animation-delay:-.700s}.sound[data-on] i:nth-child(4){animation-duration:.970s;animation-delay:-.500s}.sound[data-on] i:nth-child(5){animation-duration:1.230s;animation-delay:-.900s}@keyframes play{0%{transform:scaleY(.2)}45%{transform:scaleY(.72)}100%{transform:scaleY(1)}}.sound[data-wait] .strokes{opacity:.5}:global(html:not(.js)) .sound{display:none}
+  :global(.calm) .sound[data-on] i{animation:none;transform:scaleY(.8)}
+  .burger{display:none;position:relative;width:44px;height:44px;margin-right:-10px}.burger i{position:absolute;left:10px;right:10px;height:1.500px;background:currentColor;top:17px}.burger i+i{top:26px}.x i{top:21px;transform:rotate(45deg)}.x i+i{top:21px;transform:rotate(-45deg)}
+  .panel{border:0;padding:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;background:none;color:var(--bone);overflow:hidden}.panel::backdrop{background:none}
+  .in{position:relative;height:100%;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:0 20px max(26px,env(safe-area-inset-bottom));background:radial-gradient(90% 60% at 100% 100%,rgba(50,17,21,.92),transparent),var(--night)}.x{display:block;margin:8px -10px 0 auto;flex:none}
+  .panel nav{display:grid}.panel nav a{font:400 clamp(38px,min(12.500vw,8.600svh),64px)/1.240 var(--title);text-decoration:none;padding:4px 0}.panel nav a[aria-current]{text-decoration:underline;text-decoration-color:#b0414b;text-underline-offset:.16em}
+  .low{display:grid;gap:12px}.low [data-status]{color:var(--soft)}.low [data-status]:empty{display:none}.low p a{display:inline-block;padding:10px 0}
+  .panel[open] .in{animation:come .28s var(--out)}@keyframes come{from{opacity:0}}.panel[open] nav a{animation:slide .42s calc(.05s + var(--i)*.04s) var(--out) both}@keyframes slide{from{opacity:0;transform:translateX(-18px)}}
+  @media(max-width:1080px){.bar{gap:10px;padding:0 max(14px,min(var(--gut),40px))}.bar nav,.lang{display:none}.burger{display:block}.word{display:none}.sound{width:44px;justify-content:center}.mark .logo{height:48px}}
 </style>

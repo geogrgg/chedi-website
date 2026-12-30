@@ -2,17 +2,17 @@
 /** The dining room in the evening, one photograph. The guest walks up to the cherry tree, through its blossoms, and looks down on the table on the other side. */
 import sharp from 'sharp'; import { Picture } from 'astro:assets'; import Art from './Art.astro'; import Act from './Act.astro'; import Book from './Book.astro'; import Table from './Table.astro';
 import wide from '../assets/scene/hero-wide.jpg'; import tall from '../assets/scene/hero-tall.jpg'; import near from '../assets/scene/near.png'; import one from '../assets/scene/oied-1.png'; import two from '../assets/scene/oied-2.png';
-import { copy } from '../data/copy'; import { table } from '../data/menu'; import { paths, type Lang } from '../data/site'; import { ENTER, REST, STEP } from '../data/walk';
-const { lang } = Astro.props as { lang: Lang }; const t = copy[lang]; const N = table.length;
+import { copy } from '../data/copy'; import { paths, type Lang } from '../data/site'; import { ENTER, REST } from '../data/walk';
+const { lang } = Astro.props as { lang: Lang }; const t = copy[lang];
 /* A few hundred bytes of the same picture stand in for it until it arrives. */
 const tiny = async (f: string, w: number) => `data:image/webp;base64,${(await sharp(`src/assets/scene/${f}`).resize(w).webp({ quality: 34 }).toBuffer()).toString('base64')}`;
 /* The boughs the guest walks through: where each one starts, where it goes, how large it is, and when. */
 const boughs = [[62, 26, 60, -34, 0, .10, .62, 0], [30, 40, -70, -16, 150, .18, .70, 1], [70, 62, 66, 40, 60, .24, .76, 1], [40, 20, -34, -60, 205, .28, .80, 0], [54, 74, -16, 70, 100, .32, .84, 1], [24, 66, -74, 34, 260, .22, .74, 0]] as const;
 ---
-<section class="walk" id="algus" data-walk data-spot aria-label={t.hero.name} style={`--turns:${ENTER + (N - 1) * STEP + REST}`}>
+<section class="walk" id="algus" data-walk data-spot aria-label={t.hero.name} style={`--way:${ENTER + REST}`}>
   <div class="stage" data-stage>
     <div class="view">
-      <div class="frame" data-frame style={`--lw:url(${await tiny('hero-wide.jpg', 36)});--lt:url(${await tiny('hero-tall.jpg', 20)})`}><div class="room" data-room><Art wide={wide} tall={tall} alt={t.hero.alt} sizesWide="max(130vw, 176vh)" sizesTall="max(100vw, 47vh)" first /></div></div>
+      <div class="frame" data-frame style={`--lw:url(${await tiny('hero-wide.jpg', 36)});--lt:url(${await tiny('hero-tall.jpg', 20)})`}><div class="room" data-room><Art wide={wide} tall={tall} alt={t.hero.alt} sizesWide="max(130vw, 176vh)" sizesTall="max(100vw, 47vh)" quality={55} first /></div></div>
       <div class="near" data-near aria-hidden="true"><Picture src={near} formats={['avif']} fallbackFormat="webp" quality={48} widths={[320, 560, 900]} sizes="(max-width: 700px) 62vw, 34vw" alt="" decoding="async" /></div>
       <div class="hero" data-hero>
         <h1><span class="whole" role="img" aria-label={t.hero.brand}><i class="logo eaves"></i><i class="logo name"></i></span></h1><p>{t.hero.line}</p>
@@ -36,10 +36,10 @@ const boughs = [[62, 26, 60, -34, 0, .10, .62, 0], [30, 40, -70, -16, 150, .18, 
   .view::before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:calc(var(--bar)*2.400);background:linear-gradient(rgba(13,11,11,.86),rgba(13,11,11,.60) 38%,transparent);pointer-events:none}
   /* On a phone the words stand below the table and always above the browser's own bar, whichever browser it is */
   @media(max-aspect-ratio:1/1){.down{display:none}.view{--fw:max(100vw,calc(47*var(--s)));--fh:calc(var(--fw)/.46230);--v:.6995;--ty:calc(57*var(--s))}.frame{background-image:var(--lt)}.near{width:min(58vw,420px);right:-14vw;bottom:calc(var(--low) + 15*var(--s));-webkit-mask:linear-gradient(#000 52%,transparent 92%);mask:linear-gradient(#000 52%,transparent 92%)}
-    .hero{left:20px;right:20px;top:calc(var(--bar) + 6px);bottom:calc(var(--low) + max(34px,env(safe-area-inset-bottom) + 14px));width:auto;display:flex;flex-direction:column}.hero .acts{gap:10px 14px}.hero :global(.btn){--h:58px;padding-inline:27px}.whole{width:clamp(108px,min(32vw,calc(18.500*var(--s))),214px)}.hero p{margin:auto 0 10px;font-size:clamp(23px,6.500vw,36px);line-height:1.180;max-width:15em}.hero::before{content:"";position:absolute;z-index:-1;inset:56% -20px calc(-60px - var(--low));background:linear-gradient(transparent,rgba(13,11,11,.76) 34%,var(--night) 62%)}}
+    .hero{left:20px;right:20px;top:calc(var(--bar) + 6px);bottom:calc(var(--low) + max(34px,env(safe-area-inset-bottom) + 14px));width:auto;display:flex;flex-direction:column}.hero .acts{gap:14px 19px}.hero :global(.btn){--h:56px;padding-inline:26px}.whole{width:clamp(108px,min(32vw,calc(18.500*var(--s))),214px)}.hero p{margin:auto 0 10px;font-size:clamp(23px,6.500vw,36px);line-height:1.180;max-width:15em}.hero::before{content:"";position:absolute;z-index:-1;inset:56% -20px calc(-60px - var(--low));background:linear-gradient(transparent,rgba(13,11,11,.76) 34%,var(--night) 62%)}}
   @media(max-height:500px) and (min-aspect-ratio:1/1){.hero{top:calc(var(--bar) - 8px)}.whole{width:104px}.hero p{font-size:20px;margin:10px 0 6px}.hero :global(.btn){min-height:46px}}
-  /* The room, the blossoms and the table share one screen; the way through them and one full turn of the table is this section's height */
-  :global(.moves) .walk{height:calc(100*var(--l) + var(--turns)*var(--s))}:global(.moves) .stage{position:sticky;top:0;height:calc(100*var(--l));overflow:hidden;overflow:clip;background:var(--night)}:global(.moves) .view{position:static;height:auto;min-height:0;overflow:visible}:global(.moves) .stage:global(.near-by) .pass{display:block}
+  /* The room, the blossoms and the table share one screen for less than one screen of scrolling */
+  :global(.moves) .walk{height:calc(100*var(--l) + var(--way)*var(--s))}:global(.moves) .stage{position:sticky;top:0;height:calc(100*var(--l));overflow:hidden;overflow:clip;background:var(--night)}:global(.moves) .view{position:static;height:auto;min-height:0;overflow:visible}:global(.moves) .stage:global(.near-by) .pass{display:block}
   :global(.moves) .stage :global([data-table]){z-index:2}:global(.moves) .near{z-index:4}:global(.moves) :is(.hero,.down){z-index:5}
   /* The first evening light: once, on the first visit, while everything can already be used */
   :global(.first) .stage::after{content:"";position:absolute;z-index:6;inset:0;pointer-events:none;background:radial-gradient(70% 60% at 52% 66%,rgba(13,11,11,.30),rgba(13,11,11,.86));animation:lamp .62s .06s var(--out) both}@keyframes lamp{to{opacity:0}}

@@ -1,8 +1,8 @@
 ---
 /**
- * Chedi's button. Its ends are lifted like the eaves in the emblem. Under a pointer, or when it has the keyboard, a warm line runs along its lower
- * edge and a petal comes down on the far corner. The words never move, and the link works from the first moment. `kind="open"` is the quieter one.
+ * Chedi's button. Lacquer, cut like a petal lying on its side, with one thread round it and a petal that rests on the thread and goes once round the
+ * edge when somebody comes near (scripts/orbit.ts). The words never move, and the link works from the first moment. `kind="open"` is the quieter one.
  */
 interface Props { href: string; kind?: 'full' | 'open'; small?: boolean; class?: string; [k: string]: unknown } const { kind = 'full', small, class: cls, ...rest } = Astro.props;
 ---
-<a class:list={['btn', kind === 'open' && 'open', small && 'small', cls]} {...rest}><i class="eave" aria-hidden="true"></i><i class="fly" aria-hidden="true"><i></i></i><span class="lab"><slot /></span></a>
+<a class:list={['btn', kind === 'open' && 'open', small && 'small', cls]} {...rest}><span class="lab"><slot /></span><svg aria-hidden="true" focusable="false"><path class="a" /><path class="b" pathLength="1000" /></svg><b aria-hidden="true"></b></a>

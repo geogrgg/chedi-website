@@ -11,6 +11,8 @@ const paint = () => { const real = on && !!song && !song.paused && song.readySta
 const ramp = (to: number, s: number, then?: () => void) => { cancelAnimationFrame(fade); const a = song!, from = a.volume, t0 = performance.now(); const go = (t: number) => { const k = Math.min(1, Math.max(0, (t - t0) / 1000 / s)); a.volume = from + (to - from) * k; if (k < 1 && !document.hidden) fade = requestAnimationFrame(go); else { a.volume = to; then?.(); } }; fade = requestAnimationFrame(go); };
 const make = () => {
   const a = document.createElement('audio'); a.loop = true; a.preload = 'auto'; a.setAttribute('playsinline', ''); a.volume = 0; for (const [src, type] of FILES) a.append(Object.assign(document.createElement('source'), { src, type }));
+  /* When neither file can be had, the control says so again by standing at "play", and the next press tries anew. */
+  a.lastElementChild!.addEventListener('error', () => { if (song === a) { song = undefined; on = wait = false; paint(); } });
   (['playing', 'pause', 'waiting', 'ended'] as const).forEach((n) => a.addEventListener(n, paint));
   try { const s = (navigator as Navigator & { audioSession?: { type: string } }).audioSession; if (s) s.type = 'playback'; } catch { /* not on this device */ }
   return a;

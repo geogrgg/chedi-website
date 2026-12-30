@@ -1,7 +1,7 @@
 ---
 /** For groups: the real table first, then one address, a letter that is already begun, and a telephone number. No form. */
 import Page from '../layouts/Page.astro'; import Foot from './Foot.astro'; import Photo from './Photo.astro'; import Drape from './Drape.astro'; import Act from './Act.astro'; import Book from './Book.astro';
-import { copy } from '../data/copy'; import { facts, paths, route, type Lang } from '../data/site'; import { letter as begin } from '../data/letter'; import Occasions from './Occasions.astro'; import Edge from './Edge.astro';
+import { copy } from '../data/copy'; import { facts, paths, route, type Lang } from '../data/site'; import { letter as begin } from '../data/letter'; import Occasions from './Occasions.astro';
 const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].groups, c = copy[lang]; const letter = begin(lang);
 ---
 <Page lang={lang} page="groups">
@@ -15,7 +15,7 @@ const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].groups, c =
       <p class="what">{t.what}</p>
       <p class="addr"><a href={letter} data-address data-count="events">{facts.events}</a><button class="ring" type="button" aria-label={t.copy} title={t.copy} data-copy={facts.events} data-done={t.copied} data-failed={t.failed}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8.500h9.500V20H9zM15 8.500V4.500H5.500V16H9"/></svg></button></p><p class="said" role="status" data-copy-say></p>
     </div>
-    <div class="near"><Edge at="top" /><Edge at="low" /><div class="in" data-drift="-.04"><Photo name="pikk-laud" lang={lang} sizes="(max-width: 900px) 100vw, 46vw" quality={64} /></div></div>
+    <div class="near"><div class="in" data-drift="-.04"><Photo name="pikk-laud" lang={lang} sizes="(max-width: 900px) 100vw, 46vw" quality={64} /></div></div>
   </section>
   <section class="calm" id="oied" data-spot>
     <div class="set" data-drift=".05"><Photo name="oied" lang={lang} sizes="100vw" quality={62} at="50% 42%" /></div>
@@ -26,9 +26,10 @@ const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].groups, c =
 <style>
   .open{position:relative;height:calc(100*var(--s));min-height:560px;overflow:hidden}.pic{position:absolute;inset:0}.open::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(13,11,11,.55),transparent 24%,transparent 44%,rgba(13,11,11,.76) 74%,var(--night) 97%)}
   .say{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(20px,calc(4*var(--s)),44px);display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:10px 60px;align-items:end}h1{font-size:clamp(48px,7.200vw,106px);line-height:.98}.say p{font:400 clamp(21px,1.800vw,27px)/1.360 var(--title);max-width:23em}.say .acts{margin-top:22px}
+  @media(max-height:560px){.open{min-height:0}.open::after{background:linear-gradient(rgba(13,11,11,.55),transparent 24%,rgba(13,11,11,.62) 52%,var(--night) 97%)}h1{font-size:clamp(38px,6vw,54px)}.say p{font-size:18px}.say .acts{margin-top:12px}}
   .write{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);align-items:center;gap:clamp(30px,5vw,80px);padding:clamp(50px,calc(10*var(--s)),110px) 0 clamp(50px,calc(10*var(--s)),110px) var(--gut)}.to h2{font-size:clamp(36px,4.200vw,64px)}.addr{margin-top:24px}.addr a{font:400 clamp(28px,3vw,46px)/1.200 var(--title);letter-spacing:-.01em;text-decoration:none;user-select:all;-webkit-user-select:all}@media(hover:hover){.addr a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}}.addr{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.ring svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.500;stroke-linejoin:round}.said{min-height:1.600em;margin-top:8px;color:var(--blossom)}.what{margin-top:26px;max-width:44ch;color:var(--soft)}
-  .near{position:relative;overflow:hidden;aspect-ratio:1.020}.in{position:absolute;inset:0}.near :global(img){width:100%;height:112%;margin-top:-6%;object-fit:cover}
+  .near{position:relative;overflow:hidden;aspect-ratio:1.040;border-radius:26px 0 0 clamp(120px,17vw,260px)}.in{position:absolute;inset:0}.near :global(img){width:100%;height:112%;margin-top:-6%;object-fit:cover}
   .calm{position:relative}.set{height:min(calc(74*var(--s)),50vw);overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 26%,#000 62%,transparent);mask:linear-gradient(transparent,#000 26%,#000 62%,transparent)}.set :global(img){width:100%;height:112%;margin-top:-6%;object-fit:cover}
   .ends{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 60px;padding:0 var(--gut) 34px;margin-top:calc(-5*var(--s));position:relative}.ends p{font:400 clamp(21px,1.900vw,28px)/1.340 var(--title);max-width:22em}
-  @media(max-width:900px){.open{height:calc(96*var(--s))}.pic{inset:0 0 16%}.open::after{background:linear-gradient(rgba(13,11,11,.5),transparent 20%,transparent 36%,rgba(13,11,11,.80) 62%,var(--night) 82%)}.say{left:20px;right:20px;display:block}.say p{margin-top:14px}.say .acts{margin-top:18px}.write{display:block;padding:30px 0 40px}.to{padding:0 20px 40px}.near{aspect-ratio:1.100}.set{height:64vw}.ends{padding:0 20px 30px;margin-top:calc(-2*var(--s))}}
+  @media(max-width:900px){.open{height:calc(96*var(--s))}.pic{inset:0 0 16%}.open::after{background:linear-gradient(rgba(13,11,11,.5),transparent 20%,transparent 36%,rgba(13,11,11,.80) 62%,var(--night) 82%)}.say{left:20px;right:20px;display:block}.say p{margin-top:14px}.say .acts{margin-top:18px}.write{display:block;padding:30px 0 40px}.to{padding:0 20px 40px}.near{aspect-ratio:1.100;margin-left:20px;border-radius:18px 0 0 34vw}.set{height:64vw}.ends{padding:0 20px 30px;margin-top:calc(-2*var(--s))}}
 </style>

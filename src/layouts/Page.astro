@@ -6,7 +6,7 @@ const abs = (p: string) => new URL(p, Astro.site).href; const [title, desc] = t.
 const ld = { '@context': 'https://schema.org', '@type': 'Restaurant', '@id': abs('/#restaurant'), name: lang === 'et' ? 'Restoran Chedi' : 'Restaurant Chedi', url: abs(paths.home[lang]), image: abs('/og.jpg'), servesCuisine: ['Chinese', 'Southeast Asian', 'Asian'], telephone: facts.tel, email: facts.email, address: { '@type': 'PostalAddress', streetAddress: facts.street, postalCode: facts.postal, addressLocality: facts.city, addressCountry: 'EE' }, geo: { '@type': 'GeoCoordinates', latitude: facts.lat, longitude: facts.lon }, acceptsReservations: facts.booking[lang], hasMenu: abs(paths.menu[lang]), sameAs: [facts.instagram, facts.facebook], ...hoursLd(hours, tallinn()) };
 ---
 <!doctype html>
-<html lang={lang} style="background:#0d0b0b">
+<html lang={lang} class="nojs" style="background:#0d0b0b">
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title><meta name="description" content={desc} />
@@ -15,7 +15,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Restaurant', '@id': abs
     <meta name="theme-color" content="#0d0b0b" /><meta name="color-scheme" content="dark" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/philosopher.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/brand/chedi-logo-white.svg" as="image" type="image/svg+xml" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
-    <script is:inline>(function(h,s){h.classList.add('js');if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('ResizeObserver' in window)||![].findLast||!(window.CSS&&CSS.supports('height:1svh')))h.classList.add('calm');else{h.classList.add('moves');window.__late=setTimeout(function(){h.classList.remove('moves','js')},9000)}try{if(!s.getItem('chedi-seen')&&!location.hash)h.classList.add('first');s.setItem('chedi-seen','1')}catch(e){}})(document.documentElement,window.sessionStorage)</script>
+    <script is:inline>(function(h){h.classList.remove('nojs');function plain(){if(!h.classList.contains('js'))h.classList.add('nojs')}addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT')plain()},true);setTimeout(plain,4000);if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('ResizeObserver' in window)||![].findLast||!(window.CSS&&CSS.supports('height:1svh')))h.classList.add('calm');try{var s=sessionStorage;if(!s.getItem('chedi-seen')&&!location.hash)h.classList.add('first');s.setItem('chedi-seen','1')}catch(e){}})(document.documentElement)</script>
   </head>
   <body data-page={page} data-hours={JSON.stringify({ hours, askByPhone })}>
     <a class="skip" href="#sisu">{t.skip}</a>

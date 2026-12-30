@@ -10,6 +10,7 @@ const fresh = () => Math.random().toString(36).slice(2, 10), keyOf = (s: unknown
 let key = keyOf(history.state), away = false, own = false, visit = 0, timer = 0, clean = location.pathname + location.search;
 /** The dish that faces the guest. It outlives the page. */
 export const chosen = { dish: '' };
+let aim = 0;
 const jump = (y: number) => scrollTo({ top: Math.max(0, Math.round(y)), behavior: 'instant' });
 const named = (hash: string) => { try { return hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null; } catch { return null; } };
 /** Where a section starts to make sense: the table at the end of the walk towards it, the dining room once the doors are behind the guest. */
@@ -44,6 +45,8 @@ document.addEventListener('click', (e) => {
   if (a.dataset.lang !== undefined) { put('chedi-language', { ...spot(), at: Date.now() }); return; }
   if (a.origin !== location.origin || a.pathname !== location.pathname || !a.hash) return; const t = named(a.hash); if (!t) return;
   e.preventDefault(); if (a.hash !== location.hash) { key = fresh(); history.pushState({ chedi: key }, '', clean + a.hash); }
-  scrollTo({ top: Math.round(topOf(t)), behavior: a.closest('dialog') || !document.documentElement.classList.contains('moves') ? 'instant' : 'smooth' }); if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
+  /* Near places are scrolled to. A far one is simply there after a short change of light: nobody has to travel through everything that lies between. */
+  const me = ++aim, y = topOf(t), still = !document.documentElement.classList.contains('moves'), far = Math.abs(y - scrollY) > innerHeight * 1.4;
+  if (far && !still && !a.closest('dialog') && document.startViewTransition) { const v = document.startViewTransition(() => { if (me === aim) jump(topOf(t)); }); [v.ready, v.finished].forEach((p) => p.catch(() => {})); } else scrollTo({ top: Math.round(y), behavior: far || still || a.closest('dialog') ? 'instant' : 'smooth' }); if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
 });
 addEventListener('popstate', () => { if (location.pathname + location.search !== clean) return; away = false; key = keyOf(history.state); const s = take<Spot>(`chedi-at:${key}`), t = named(location.hash); if (s) back(s); else jump(t ? topOf(t) : 0); if (!key) mark(); });

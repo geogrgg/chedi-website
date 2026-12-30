@@ -39,10 +39,10 @@ onPage((signal) => {
 /** The curtains are drawn back once: by the scroll on the home page, by themselves on the page for groups. */
 let drawn = false;
 onPage((signal) => {
-  const box = $('[data-drape]'); if (!box || !moves()) return; const [l, r] = $$('[data-cloth]', box), full = [2.02, 1.86]; let cur = NaN, goal = 0, raf = 0, last = 0;
-  const draw = () => { const k = 1 - cur; l.style.transform = `scaleX(${(1 + (full[0] - 1) * k).toFixed(4)})`; r.style.transform = `scaleX(${(1 + (full[1] - 1) * k).toFixed(4)})`; const off = cur > .999 ? 'hidden' : 'visible'; l.style.visibility = r.style.visibility = off; };
+  const box = $('[data-drape]'); if (!box || !moves()) return; const [l, r] = $$('[data-cloth]', box); let cur = NaN, goal = 0, raf = 0, last = 0;
+  const draw = () => { const k = 1 - cur; l.style.transform = `translate3d(${(56 * k).toFixed(3)}%,0,0)`; r.style.transform = `translate3d(${(-56 * k).toFixed(3)}%,0,0)`; const off = cur > .999 ? 'hidden' : 'visible'; l.style.visibility = r.style.visibility = off; };
   if (box.dataset.drape === 'load') {
-    if (drawn) { cur = 1; draw(); return; } cur = 0; draw(); const pic = $<HTMLImageElement>('img', box)!; void pic.decode().catch(() => {}).then(() => { if (signal.aborted) return; let t0 = 0; const go = (t: number) => { t0 ||= t + 140; cur = 1 - (1 - clamp((t - t0) / 1500)) ** 3.2; draw(); if (cur < .999) raf = requestAnimationFrame(go); else { cur = 1; draw(); drawn = true; } }; raf = requestAnimationFrame(go); }); ends(signal, () => cancelAnimationFrame(raf)); return;
+    if (drawn) { cur = 1; draw(); return; } cur = 0; draw(); const pic = $<HTMLImageElement>('img', box)!; void pic.decode().catch(() => {}).then(() => { if (signal.aborted) return; let t0 = 0; const go = (t: number) => { t0 ||= t + 140; cur = 1 - (1 - clamp((t - t0) / 1300)) ** 3.2; draw(); if (cur < .999) raf = requestAnimationFrame(go); else { cur = 1; draw(); drawn = true; } }; raf = requestAnimationFrame(go); }); ends(signal, () => cancelAnimationFrame(raf)); return;
   }
   let top = 0, H = 1; const aim = () => ease((scrollY + innerHeight * .74 - top) / (innerHeight * .70), 0, 1);
   const step = (t: number) => { const dt = since(t, last); last = t; cur += (goal - cur) * (1 - Math.exp(-dt * 7)); if (Math.abs(goal - cur) < .0006) cur = goal; draw(); if (cur > .98) drawn = true; raf = cur !== goal ? requestAnimationFrame(step) : 0; };
@@ -50,15 +50,15 @@ onPage((signal) => {
   size(); const ro = new ResizeObserver(size); ro.observe(document.body); addEventListener('scroll', read, { signal, passive: true }); ends(signal, () => { ro.disconnect(); cancelAnimationFrame(raf); });
 });
 
-/** The last table: the scroll carries one pool of light from dish to dish, then lights them all. A pointer may go ahead of it. */
+/** The last table: as it comes into view the light opens over it, once. A pointer or the keyboard takes the light to one dish. */
 onPage((signal) => {
   const root = $('[data-spread]'); if (!root || !moves()) return; const scene = root.firstElementChild as HTMLElement, cut = $('[data-cut]', root)!, veil = $('[data-veil]', root)!, twig = $('[data-twig]', root)!, names = $$('[data-named]', root), spots = names.map((n) => $('.spot', n)!);
   let top = 0, at: { x: number; y: number; r: number }[] = [], raf = 0, last = 0, over = -1, cur = { x: 0, y: 0, r: 0, o: 0 }, fresh = true, q = -1;
-  const LAST = names.length, aim = () => { const k = over >= 0 ? over : q < .30 ? 0 : q < .58 ? 1 : q < .86 ? 2 : LAST, a = at[Math.min(k, LAST - 1)]; return { ...a, k, o: over >= 0 ? 1 : ease(q, -.50, -.10) * (k === LAST ? 0 : 1) }; };
+  const LAST = names.length, aim = () => { const k = over >= 0 ? over : LAST, a = at[over >= 0 ? over : 1]; return { ...a, k, o: over >= 0 ? .72 : 1 - ease(q, -.62, -.16) }; };
   const draw = () => { veil.style.transform = `translate3d(${cur.x.toFixed(1)}px,${cur.y.toFixed(1)}px,0) scale(${(cur.r / 16).toFixed(3)})`; veil.style.opacity = cur.o.toFixed(3); };
   const step = (t: number) => { const dt = since(t, last); last = t; const a = aim(), k = 1 - Math.exp(-dt * 10); cur.x += (a.x - cur.x) * k; cur.y += (a.y - cur.y) * k; cur.r += (a.r - cur.r) * k; cur.o += (a.o - cur.o) * (1 - Math.exp(-dt * 7)); draw(); raf = Math.abs(a.x - cur.x) + Math.abs(a.y - cur.y) + Math.abs(a.r - cur.r) > .6 || Math.abs(a.o - cur.o) > .004 ? requestAnimationFrame(step) : 0; };
-  const show = () => { const a = aim(); names.forEach((n, i) => n.classList.toggle('on', q > -.22 && (i === a.k || over === i))); root.classList.toggle('all', a.k === LAST); if (fresh) { cur = { x: a.x, y: a.y, r: a.r, o: a.o }; fresh = false; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
-  const read = () => { const v = (scrollY - top) / (innerHeight * 1.18); if (v < -1.2 && q < -1.2) return; q = v; twig.style.transform = `rotate(${(150 + clamp(q, -1, 1) * 5).toFixed(2)}deg)`; show(); };
+  const show = () => { const a = aim(); names.forEach((n, i) => n.classList.toggle('on', i === over)); root.classList.toggle('all', q > -.46); if (fresh) { cur = { x: a.x, y: a.y, r: a.r, o: a.o }; fresh = false; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const read = () => { const v = (scrollY - top) / innerHeight; if (v < -1.2 && q < -1.2) return; q = v; twig.style.transform = `rotate(${(150 + clamp(q, -1, 1) * 5).toFixed(2)}deg)`; show(); };
   const size = () => { top = root.getBoundingClientRect().top + scrollY; const c = cut.getBoundingClientRect(); at = spots.map((s) => { const b = s.getBoundingClientRect(); return { x: b.left - c.left + b.width / 2, y: b.top - c.top + b.height / 2, r: b.width / 1.72 }; }); fresh = true; read(); show(); };
   size(); const ro = new ResizeObserver(size); ro.observe(document.body); ro.observe(scene); addEventListener('scroll', read, { signal, passive: true });
   names.forEach((n, i) => { n.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { over = i; show(); } }, { signal }); n.addEventListener('pointerleave', () => { if (over === i) { over = -1; show(); } }, { signal }); n.addEventListener('focus', () => { if (n.matches(':focus-visible')) { over = i; show(); } }, { signal }); n.addEventListener('blur', () => { over = -1; show(); }, { signal }); });

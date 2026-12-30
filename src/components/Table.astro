@@ -26,7 +26,7 @@ const spot = (i: number) => { const a = (i / N) * Math.PI * 2; return `--x:${Mat
   <div class="words" data-words><ul>{table.map((d, i) => <li data-id={d.id} class={i === 0 ? 'on' : undefined}>
     <h3>{d[lang].name}</h3>{d.zh && <p class="zh" lang="zh">{d.zh}</p>}{d[lang].text && <p class="txt">{d[lang].text}</p>}
     <p class="row"><span class="num">{price(d.price, lang)}</span><a class="more" href={`${paths.menu[lang]}#${d.id}`} data-dish={d.id} data-count="dish">{t.see}<span class="sr">: {d[lang].name}</span></a></p></li>)}</ul>
-    <div class="ctl" data-controls><button type="button" data-turn="-1" aria-label={t.prev}><svg viewBox="0 0 72 40" aria-hidden="true"><path d="M64 27C49 9 25 7 10 19M9.500 8.500 9 20l11.500 1"/></svg></button><button type="button" data-turn="1" aria-label={t.next}><svg viewBox="0 0 72 40" aria-hidden="true"><path d="M8 27C23 9 47 7 62 19M62.500 8.500 63 20l-11.500 1"/></svg></button></div></div>
+    <div class="ctl" data-controls><button type="button" data-turn="-1" aria-label={t.prev}><svg viewBox="0 0 72 44" aria-hidden="true"><path class="arc" d="M66 33C52 11 27 8 9 23"/><path d="M8.200 10.500C8.600 15 8.900 19 8.400 23.400C12.600 23.100 17 23.700 21 25.200"/></svg></button><span aria-hidden="true">{t.cue}</span><button type="button" data-turn="1" aria-label={t.next}><svg viewBox="0 0 72 44" aria-hidden="true"><path class="arc" d="M6 33C20 11 45 8 63 23"/><path d="M63.800 10.500C63.400 15 63.100 19 63.600 23.400C59.400 23.100 55 23.700 51 25.200"/></svg></button></div></div>
     <p class="sr" aria-live="polite" data-say></p>
 </section>
 <style>
@@ -38,26 +38,28 @@ const spot = (i: number) => { const a = (i / N) * Math.PI * 2; return `--x:${Mat
   /* The lamp stays where it is: light on the rim, a pool on the stone, and dusk everywhere else */
   .rim{inset:0;border-radius:50%;background:conic-gradient(from -62deg,rgba(255,226,198,.62),rgba(255,226,198,.16) 52deg,transparent 96deg 262deg,rgba(255,226,198,.2) 312deg,rgba(255,226,198,.62));-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2.200px),#000 calc(100% - 1.700px) calc(100% - .600px),transparent);mask:radial-gradient(closest-side,transparent calc(100% - 2.200px),#000 calc(100% - 1.700px) calc(100% - .600px),transparent)}
   .glow{left:0;top:0;width:100%;height:100%;}
-  .dusk{left:-60%;top:-60%;width:220%;height:220%}
+  .dusk{left:-60%;top:-60%;width:220%;height:220%;opacity:.86}
   .dishes{left:50%;top:50%;width:0;height:0}.dish{position:absolute;left:0;top:0;transform:translate(calc(var(--x)*var(--ro)),calc(var(--y)*var(--ro)));will-change:transform}
   .dish>*{position:absolute;width:calc(var(--D)*var(--w));}.food{transform:rotate(var(--r));aspect-ratio:1;left:calc(var(--D)*var(--w)/-2);top:calc(var(--D)*var(--w)/-2);display:grid;place-items:center;will-change:transform}
   .food img{width:100%;height:auto;max-width:none;transform:rotate(var(--turn))}
+  /* The shadows wait until the first view has loaded */
+  :global(.js:not(.full)) .dish>.shade{background-image:none!important}
   .dish>.shade{width:calc(var(--D)*var(--w)*var(--k));background-size:100% 100%;transform:translate(calc(var(--D)*var(--tall)*.030),calc(var(--D)*var(--tall)*.056)) rotate(calc(var(--r) + var(--turn)));left:calc(var(--D)*var(--w)*var(--k)/-2);top:calc(var(--D)*var(--w)*var(--k)/-2);opacity:.62}
-  .table:global(.live.open) .plane{cursor:grab}.table:global(.held) .plane{cursor:grabbing}.table:global(.live.open) .food:not([data-now]){cursor:pointer}
+  .table:global(.live.open) .plane{cursor:grab}.table:global(.held) .plane{cursor:grabbing}.table:global(.live.open) .food:not([data-now]){cursor:pointer}.food::after{content:"";position:absolute;inset:-3%;border-radius:50%;border:1.400px solid #e2b48c;opacity:0;scale:.95;transition:opacity .2s,scale .35s var(--out)}@media(hover:hover){.table:global(.live.open) .food:not([data-now]):hover::after{opacity:.9;scale:1}}
   /* The table ends in the dark, so that the next scene can begin in it */
   .table::after{content:"";position:absolute;inset:auto 0 0;height:calc(20*var(--s));background:linear-gradient(transparent,var(--night) 92%);pointer-events:none}
   /* A real bough hangs over the corner of the table; the petals come from it */
   .branch{position:absolute;z-index:1;right:-1.500vw;top:calc(-3*var(--s));width:clamp(270px,min(28vw,calc(47*var(--s))),560px);pointer-events:none;transform-origin:100% 20%;filter:brightness(.80)}.branch :global(img){width:100%;height:auto}@media(max-width:900px){.branch{display:none}}
   .words{z-index:1;position:absolute;left:50%;top:calc(var(--cy) - var(--D)*.216 + clamp(14px,calc(2.600*var(--s)),30px));width:min(88vw,calc(var(--D)*.40),500px);transform:none;margin-left:calc(min(88vw,var(--D)*.40,500px)/-2);text-align:center;pointer-events:none}
-  .words ul{display:grid;min-height:var(--say,0);transition:opacity .2s,transform .3s var(--out)}.words:global(.away) ul{opacity:0;transform:translateY(5px);transition-duration:.12s}.words li{grid-area:1/1;visibility:hidden}.words li:global(.on){visibility:visible}.table:global(.open) .words li:global(.on) a{pointer-events:auto}
+  .words ul{display:grid;min-height:var(--say,0)}.words li{grid-area:1/1;visibility:hidden}.words li:global(.on){visibility:visible}.table:global(.open) .words li:global(.on) a{pointer-events:auto}
   h3{font-size:clamp(28px,min(3.100vw,calc(5.200*var(--s))),50px);line-height:1.080}.words .zh{font-size:clamp(17px,calc(2.100*var(--s)),20px);color:var(--soft);margin-top:.55em;line-height:1.300}.txt{margin-top:.5em;font-size:16.500px;line-height:1.500;color:var(--soft)}
   .row{margin-top:clamp(4px,calc(1.200*var(--s)),14px);display:flex;justify-content:center;align-items:baseline;gap:26px}.row .num{font:400 27px/1 var(--title);font-variant-numeric:lining-nums tabular-nums}
-  .ctl{display:flex;justify-content:center;gap:clamp(18px,2.400vw,34px);margin-top:clamp(6px,calc(2.200*var(--s)),24px)}.table:global(.open) .ctl{pointer-events:auto}.ctl button{width:84px;height:56px;display:grid;place-items:center;color:var(--bone);transition:transform .3s var(--out)}.ctl svg{width:66px;height:auto;fill:none;stroke:currentColor;stroke-width:1.600;stroke-linecap:round;stroke-linejoin:round}
-  @media(hover:hover){.ctl button:hover{transform:rotate(-6deg)}.ctl button+button:hover{transform:rotate(6deg)}}.ctl button:active svg{transform:scale(.92)}:global(html:not(.js)) .ctl{display:none}
+  .ctl{display:flex;justify-content:center;align-items:center;gap:clamp(6px,1vw,14px);font:400 19px/1.200 var(--title);color:#e0cdbf;margin-top:clamp(6px,calc(2.200*var(--s)),24px)}.table:global(.open) .ctl{pointer-events:auto}.ctl button{width:84px;height:56px;display:grid;place-items:center;color:var(--bone);transition:transform .3s var(--out)}.ctl svg{width:68px;height:auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+  @media(hover:hover){.ctl button:hover{color:#e2b48c;transform:translateX(-4px) rotate(-9deg)}.ctl button:last-child:hover{transform:translateX(4px) rotate(9deg)}}.ctl button:active svg{transform:scale(.92)}:global(html:not(.js)) .ctl{display:none}
   @media(max-width:700px){.table{--D:min(195vw,calc(112*var(--s)));--m:calc(var(--bar) + 2px);--Dw:calc(var(--D)*1.460)}.words{width:min(86vw,330px);margin-left:calc(min(86vw,330px)/-2);top:calc(var(--cy) - var(--D)*.216 + clamp(12px,calc(3.200*var(--s)),34px))}h3{font-size:clamp(25px,7.200vw,30px);max-width:270px;margin:0 auto}.txt{font-size:15.500px}}
   @media(min-width:701px) and (max-aspect-ratio:1/1){.table{--D:min(138vw,calc(98*var(--s)));--Dw:calc(var(--D)*1.500)}}
   /* A phone held sideways: the plate on the left, its words on the right */
-  @media(max-height:500px) and (min-aspect-ratio:1/1){.table{--D:calc(148*var(--s));--m:calc(var(--bar) - 2px);--Dw:max(calc(var(--D)*1.720),190vw);--say:150px;min-height:0}.plane{left:calc(31vw - var(--D)/2)}.words{left:56vw;width:38vw;margin:0;top:calc(var(--bar) + 16px)}h3{font-size:25px}.txt{font-size:15px}.ctl{margin-top:2px}.ctl button{height:46px}}
+  @media(max-height:500px) and (min-aspect-ratio:1/1){.table{--D:calc(148*var(--s));--m:calc(var(--bar) - 2px);--Dw:max(calc(var(--D)*1.720),190vw);--say:150px;min-height:0}.plane{left:calc(29vw - var(--D)/2)}.words{left:61vw;width:35vw;margin:0;top:calc(var(--bar) + 16px)}h3{font-size:25px}.txt{font-size:15px}.ctl{margin-top:2px}.ctl button{height:46px}}
   /* Joined with the opening: the same screen, one after the other */
   :global(.moves) [data-table]{position:absolute;inset:0;height:auto;min-height:0;background:none;overflow:visible}:global(.moves) .words{opacity:0}:global(.moves) .plane{visibility:hidden}
   :global(.moves [data-table]:not(.open)){pointer-events:none}

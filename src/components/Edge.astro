@@ -1,0 +1,6 @@
+---
+/** Where one part of the page meets the next: not a straight rule but the long sagging line of a roof, high at both ends. */
+interface Props { at: 'top' | 'low'; fill?: string } const { at, fill = '#0d0b0b' } = Astro.props; const R = 'C150 40 360 84 720 84S1290 40 1440 2';
+---
+<svg class:list={['edge', at]} viewBox="0 0 1440 88" preserveAspectRatio="none" aria-hidden="true"><path d={at === 'top' ? `M0-2V2${R}V-2Z` : `M0 2${R}V90H0Z`} fill={fill} /><path d={`M0 2${R}`} fill="none" stroke="#c79a76" stroke-opacity=".62" stroke-width="1.4" vector-effect="non-scaling-stroke" /></svg>
+<style>.edge{position:absolute;z-index:3;left:0;width:100%;height:clamp(26px,5vw,78px);pointer-events:none}.top{top:-1px}.low{bottom:-1px}</style>

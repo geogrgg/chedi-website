@@ -18,7 +18,7 @@ onPage((signal) => {
     const a = new IntersectionObserver(([e]) => { near = e.isIntersecting; go(); }, { rootMargin: '70% 0px' }), b = new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { threshold: .08 }); a.observe(film); b.observe(film); ends(signal, () => { a.disconnect(); b.disconnect(); film.pause(); });
   }
   const map = $('[data-map]');
-  if (map) { const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); void import('./plan').then((m) => { if (!signal.aborted) void m.plan(map, signal); }); }, { rootMargin: '90% 0px' }); io.observe(map); ends(signal, () => io.disconnect()); }
+  if (map) { const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); void import('./plan').then((m) => { if (!signal.aborted) void m.plan(map, signal); }); }, { rootMargin: '260% 0px' }); io.observe(map); ends(signal, () => io.disconnect()); }
 });
 
 /** Walking in: the doors slide apart as they come into view, then stay behind on both sides while the room opens up. The scroll position is the only clock. */
@@ -42,7 +42,7 @@ onPage((signal) => {
   const box = $('[data-drape]'); if (!box || !moves()) return; const [l, r] = $$('[data-cloth]', box), full = [2.02, 1.86]; let cur = NaN, goal = 0, raf = 0, last = 0;
   const draw = () => { const k = 1 - cur; l.style.transform = `scaleX(${(1 + (full[0] - 1) * k).toFixed(4)})`; r.style.transform = `scaleX(${(1 + (full[1] - 1) * k).toFixed(4)})`; const off = cur > .999 ? 'hidden' : 'visible'; l.style.visibility = r.style.visibility = off; };
   if (box.dataset.drape === 'load') {
-    if (drawn) { cur = 1; draw(); return; } cur = 0; draw(); const pic = $<HTMLImageElement>('img', box)!; void pic.decode().catch(() => {}).then(() => { if (signal.aborted) return; const t0 = performance.now() + 180; const go = (t: number) => { cur = 1 - (1 - clamp((t - t0) / 1500)) ** 3.2; draw(); if (cur < .999) raf = requestAnimationFrame(go); else { cur = 1; draw(); drawn = true; } }; raf = requestAnimationFrame(go); }); ends(signal, () => cancelAnimationFrame(raf)); return;
+    if (drawn) { cur = 1; draw(); return; } cur = 0; draw(); const pic = $<HTMLImageElement>('img', box)!; void pic.decode().catch(() => {}).then(() => { if (signal.aborted) return; let t0 = 0; const go = (t: number) => { t0 ||= t + 140; cur = 1 - (1 - clamp((t - t0) / 1500)) ** 3.2; draw(); if (cur < .999) raf = requestAnimationFrame(go); else { cur = 1; draw(); drawn = true; } }; raf = requestAnimationFrame(go); }); ends(signal, () => cancelAnimationFrame(raf)); return;
   }
   let top = 0, H = 1; const aim = () => ease((scrollY + innerHeight * .74 - top) / (innerHeight * .70), 0, 1);
   const step = (t: number) => { const dt = since(t, last); last = t; cur += (goal - cur) * (1 - Math.exp(-dt * 7)); if (Math.abs(goal - cur) < .0006) cur = goal; draw(); if (cur > .98) drawn = true; raf = cur !== goal ? requestAnimationFrame(step) : 0; };

@@ -59,9 +59,9 @@ onPage((signal) => {
   };
   const step = (now: number) => {
     raf = requestAnimationFrame(step); if (!draw) return; const dt = since(now, last), t = now / 1000; last = now; if (--look < 0) { look = 9; survey(); }
-    const tree = where === 'tree' || where === 'through', fixed = where === 'tree' || where === 'table' || where === 'through', most = (small ? 9 : 16) * (calm ? .35 : where === 'table' ? .6 : 1) * (stand.held ? .5 : 1);
+    const tree = where === 'tree' || where === 'through', fixed = where === 'tree' || where === 'table' || where === 'through', most = (small ? 6 : 10) * (calm ? .3 : where === 'table' ? .6 : 1) * (stand.held ? .5 : 1);
     /* A little quiet, then two or three in loose succession. Scrolling stirs a few more loose. */
-    const moved = scrollY - y0; y0 = scrollY; wait -= dt * (1 + Math.min(2.5, Math.abs(moved) / 14)); if (wait <= 0) { if (petals.length < most) drop(); if (more > 0) { more--; wait = rnd(.8, .2); } else { more = Math.random() < .55 ? Math.round(rnd(2.4, .6)) : 0; wait = (calm ? 3 : 1) * rnd(1.7, .5); } }
+    const moved = scrollY - y0; y0 = scrollY; wait -= dt * (1 + Math.min(2.5, Math.abs(moved) / 14)); if (wait <= 0) { if (petals.length < most) drop(); if (more > 0) { more--; wait = rnd(.8, .2); } else { more = Math.random() < .55 ? Math.round(rnd(2.4, .6)) : 0; wait = (calm ? 3 : 1) * rnd(2.4, .8); } }
     nearIn -= dt; if (nearIn < 0 && !calm) { nearIn = rnd(20, 10); petals.push(make1(W * (tree ? rnd(1, .72) : Math.random() < .5 ? rnd(.14, 0) : rnd(1, .86)), -70, rnd(3, 2.3))); }
     const k = tree ? view.far / far : 1; far = view.far; mouse.vx *= Math.exp(-dt * 6); mouse.vy *= Math.exp(-dt * 6); const wind = 7 * Math.sin(t * .31) + 5 * Math.sin(t * .73 + 1.7), out: number[][] = [], slip = fixed ? 0 : clamp(moved, -160, 160);
     for (let i = petals.length - 1; i >= 0; i--) {

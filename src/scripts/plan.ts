@@ -3,7 +3,7 @@ import { moves } from './page';
 export async function plan(box: HTMLElement, signal: AbortSignal) {
   const calm = !moves();
   const r = await fetch('/map/vanalinn.svg').catch(() => null); if (!r?.ok || signal.aborted) return; const doc = new DOMParser().parseFromString(await r.text(), 'image/svg+xml'); const svg = document.adoptNode(doc.documentElement) as unknown as SVGSVGElement;
-  svg.classList.add('ground'); svg.setAttribute('aria-hidden', 'true'); svg.removeAttribute('width'); svg.removeAttribute('height'); box.prepend(svg);
+  svg.classList.add('ground'); box.classList.add('ready'); svg.setAttribute('aria-hidden', 'true'); svg.removeAttribute('width'); svg.removeAttribute('height'); box.prepend(svg);
   const tags = [...box.querySelectorAll<HTMLElement>('[data-at]')].map((e) => ({ e, p: e.dataset.at!.split(' ').map(Number) })), [hx, hy] = box.dataset.c!.split(' ').map(Number);
   const back = box.querySelector<HTMLElement>('[data-zoom-home]'); signal.addEventListener('abort', () => cancelAnimationFrame(raf), { once: true });
   let x = hx, y = hy, z = 1, raf = 0; const goal = { x, y, z };

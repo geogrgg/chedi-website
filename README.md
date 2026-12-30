@@ -21,12 +21,14 @@ A holiday goes into `"holidays"`:
 ## Where things are
 
 - `src/data/copy.ts`: all texts in both languages, and descriptions of the photographs
-- `src/components/`: Opening (the walk through the blossoms to the table), Table (the turntable), Kitchen (the wok film), Chef (Kok Mang Lee), Room (through the doors into the dining room), Drape and Feast (the long table behind the curtains), Place (map and contacts), Ending, Foot, Bar (navigation and music), Book (the booking button), Photo and Art (pictures), and one file per page
+- `src/components/`: Opening (the walk through the blossoms to the table), Table (the turntable), Kitchen (the wok film), Chef (Kok Mang Lee), Room (through the doors into the dining room), Drape and Feast (the long table behind the curtains), Place (map and contacts), Ending, Foot, Bar (navigation and music), Act (the button with the roof line), Book (the booking button), Occasions (the three prepared emails), Edge (the line between sections), Photo and Art (pictures), and one file per page
 - `src/data/plates.ts`: how large each plate is on the table and how it is turned
 - `src/styles/global.css`: colours, sizes and spacing
 - `src/assets/scene/`, `src/assets/table/` and `src/assets/dishes/`: the layers and cut-outs, made from Chedi's own photographs
 - `src/assets/photos/`: whole photographs. The sizes for phones and computers are made during the build
 - `src/scripts/`: what moves. Every page reads and works without it
+- `src/styles/eaves.css`: the drawings of the roof line and the petal, used by every button and link
+- `docs/V6.md`: the design of the controls, what changed since V5 and the test results
 - `docs/V5.md`: where every picture and sound comes from, which older version is which, and what the kitchen still has to confirm
 
 `npm install`, `npm run dev`, `npm test`, `npm run build`.

@@ -3,7 +3,7 @@
 import { copy } from '../data/copy'; import { facts, hours, paths, route, type Lang } from '../data/site'; import { rows } from '../data/hours-text';
 const { lang } = Astro.props as { lang: Lang }; const t = copy[lang]; const other: Lang = lang === 'et' ? 'en' : 'et'; const x = { target: '_blank', rel: 'noopener' };
 ---
-<footer id="jalus">
+<footer id="jalus" data-quiet>
   <a class="mark" href={paths.home[lang]} aria-label={`Chedi, ${t.nav.home}`}><span class="logo"></span></a>
   <div><p>{facts.street}<br />{facts.postal} {facts.city}</p><p><a href={route.google} {...x} data-count="directions">{t.contact.route}</a></p></div>
   <dl class="num">{rows(hours, lang).map(([d, h]) => <div><dt>{d}</dt><dd>{h}</dd></div>)}</dl>
@@ -11,7 +11,7 @@ const { lang } = Astro.props as { lang: Lang }; const t = copy[lang]; const othe
   <p><a href={facts.instagram} {...x} data-count="instagram">Instagram</a><a href={facts.facebook} {...x} data-count="facebook">Facebook</a><a href={paths.privacy[lang]}>{t.nav.privacy}</a><a href={paths.home[other]} lang={other} hreflang={other} data-lang data-count={`language-${other}`}>{t.other.long}</a></p>
 </footer>
 <style>
-  footer{position:relative;z-index:3;display:grid;grid-template-columns:auto repeat(4,auto);justify-content:space-between;gap:34px 30px;padding:34px var(--gut) max(34px,env(safe-area-inset-bottom));font-size:15.500px;color:var(--soft)}.mark{color:var(--bone)}.mark .logo{width:76px}
-  a{text-decoration:none}p a{display:block;width:fit-content;padding:5px 0}@media(hover:hover){p a:hover{color:var(--bone);text-decoration:underline}}dl>div{display:grid;grid-template-columns:4.400em auto;justify-content:start;padding:3px 0}
-  @media(max-width:900px){footer{grid-template-columns:auto auto;justify-content:start;gap:26px clamp(28px,12vw,90px);padding-top:26px}.mark{grid-column:1/-1}p a{padding:9px 0}}@media(max-width:360px){footer{gap:24px 20px;font-size:14.500px}}
+  footer{position:relative;z-index:3;background:linear-gradient(var(--night),#171011);display:grid;grid-template-columns:auto repeat(4,auto);justify-content:space-between;gap:34px 30px;padding:44px var(--gut) max(40px,env(safe-area-inset-bottom));font-size:15.500px;color:var(--soft)}.mark{color:var(--bone)}.mark .logo{width:104px}
+  a{text-decoration:none}p a{display:block;width:fit-content;padding:5px 0}@media(hover:hover){p a:hover{color:var(--bone);text-decoration:underline;text-decoration-color:#e2b48c}}dl>div{display:grid;grid-template-columns:4.400em auto;justify-content:start;padding:3px 0}:global([lang=en]) dl>div{grid-template-columns:5.200em auto}dt,dd{white-space:nowrap}
+  @media(max-width:900px){footer{grid-template-columns:auto auto;justify-content:start;gap:26px clamp(28px,12vw,90px);padding-top:26px}.mark{grid-column:1/-1}p a{padding:9px 0}}@media(max-width:360px){footer{gap:24px 20px;font-size:14.500px}}@media(max-width:400px){dl>div{grid-template-columns:3.200em auto}:global([lang=en]) dl>div{grid-template-columns:1fr;padding:3px 0 6px}}
 </style>

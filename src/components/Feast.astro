@@ -1,20 +1,20 @@
 ---
 /** For groups: a part of the page of its own, on red. The long table behind Chedi's curtains, and three letters that are already begun. */
-import Drape from './Drape.astro'; import { copy } from '../data/copy'; import { facts, paths, type Lang } from '../data/site'; import { letter } from '../data/letter'; const { lang } = Astro.props as { lang: Lang }; const t = copy[lang], g = t.groups;
+import Drape from './Drape.astro'; import { copy } from '../data/copy'; import { facts, paths, type Lang } from '../data/site'; import Act from './Act.astro'; import Edge from './Edge.astro'; import Occasions from './Occasions.astro'; const { lang } = Astro.props as { lang: Lang }; const t = copy[lang], g = t.groups;
 ---
 <section class="feast" id="grupid" data-spot aria-labelledby="gruppide-nimi">
+  <Edge at="top" /><Edge at="low" />
   <div class="pic"><Drape lang={lang} by="scroll" narrow /></div>
   <div class="say" data-quiet>
     <h2 id="gruppide-nimi">{t.nav.groups}</h2><p class="lead">{g.lead}</p>
-    <ul>{g.kinds.map((k) => <li><a href={letter(lang, k)} data-count="events"><span>{k}</span><i>{g.begin}</i></a></li>)}</ul>
-    <p class="also"><a class="more" href={paths.groups[lang]} data-count="nav-groups">{g.more}</a><a class="more" href={`mailto:${facts.events}`} data-count="events">{facts.events}</a></p>
+    <Occasions lang={lang} />
+    <div class="acts"><Act kind="open" href={paths.groups[lang]} data-count="nav-groups">{g.more}</Act><a class="more" href={`mailto:${facts.events}`} data-count="events">{facts.events}</a></div>
   </div>
 </section>
 <style>
-  .feast{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,52fr) minmax(0,48fr);align-items:stretch;min-height:min(calc(96*var(--s)),900px);margin:calc(6*var(--s)) 0;background:linear-gradient(100deg,#431419,var(--lacquer) 46%,#260c0f);scroll-margin-top:0!important}
-  .pic{position:relative;min-height:380px;overflow:hidden}.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 78%,#381318)}
-  .say{align-self:center;padding:clamp(48px,calc(9*var(--s)),100px) var(--gut) clamp(40px,calc(8*var(--s)),90px) clamp(28px,4.400vw,72px)}h2{font-size:clamp(50px,6.200vw,96px);line-height:.98}.lead{font:400 clamp(20px,1.700vw,25px)/1.400 var(--title);margin-top:18px;max-width:24em}
-  ul{margin-top:28px;border-top:1px solid rgba(244,235,223,.26)}li a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:17px 0 15px;border-bottom:1px solid rgba(244,235,223,.26);text-decoration:none;font:400 clamp(25px,2.300vw,35px)/1.150 var(--title);transition:padding .35s var(--out),background .25s}li i{flex:none;font:550 15px/1.500 var(--text);color:#e6cfc4;text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
-  @media(hover:hover){li a:hover{padding-left:16px;background:rgba(244,235,223,.07)}li a:hover i{color:var(--bone);margin-right:14px}}.also{display:flex;flex-wrap:wrap;gap:0 34px;margin-top:14px}
-  @media(max-width:900px) and (max-aspect-ratio:11/10){.feast{display:block;margin:34px 0 30px}.pic{min-height:0;height:min(92vw,calc(56*var(--s)))}.pic::after{background:linear-gradient(transparent 70%,#3f1419)}.say{padding:14px 20px 34px}h2{font-size:clamp(46px,14vw,90px)}ul{margin-top:22px}}
+  .feast{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,52fr) minmax(0,48fr);align-items:stretch;min-height:min(calc(96*var(--s)),900px);margin:calc(2*var(--s)) 0 calc(3*var(--s));background:linear-gradient(100deg,#431419,var(--lacquer) 46%,#260c0f);scroll-margin-top:0!important}
+  .pic{position:relative;min-height:380px;overflow:hidden}.pic{-webkit-mask:linear-gradient(90deg,#000 74%,transparent 94%);mask:linear-gradient(90deg,#000 74%,transparent 94%)}
+  .say{align-self:center;padding:clamp(76px,calc(12*var(--s)),130px) var(--gut) clamp(76px,calc(12*var(--s)),130px) clamp(28px,4.400vw,72px)}h2{font-size:clamp(50px,6.200vw,96px);line-height:.98}.lead{font:400 clamp(20px,1.700vw,25px)/1.400 var(--title);margin-top:18px;max-width:24em}
+  .acts{margin-top:30px}
+  @media(max-width:900px) and (max-aspect-ratio:11/10){.feast{display:block;margin:34px 0 30px}.pic{min-height:0;height:min(92vw,calc(56*var(--s)))}.pic{-webkit-mask:linear-gradient(#000 68%,transparent 99%);mask:linear-gradient(#000 68%,transparent 99%)}.say{padding:14px 20px 62px}h2{font-size:clamp(46px,14vw,90px)}.acts{margin-top:24px}}
 </style>

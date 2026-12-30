@@ -25,8 +25,8 @@ onPage((signal) => {
   };
   /* Name, description, price and link change together, as one record. */
   const tell = (i: number) => { if (i === shown) return; shown = i; plates.forEach((p, j) => { p.li.classList.toggle('on', j === i); p.li.toggleAttribute('inert', j !== i); p.food.toggleAttribute('data-now', j === i); if (j === i) p.food.dataset.plate = p.id; else delete p.food.dataset.plate; }); chosen.dish = plates[i].id; };
-  /* The words belong to the dish that stands at the front, and step back while the table is on its way. */
-  const text = () => { const k = Math.round(-angle / STEP), off = Math.abs(angle + k * STEP), calm = off < STEP * .24 && Math.abs(speed) < 170; if (calm) tell(wrap(k)); words.classList.toggle('away', !calm); };
+  /* The words belong to the dish that is nearest to the front. They thin out only while two dishes are equally far away, so the middle of the table is never empty for long. */
+  const list = $('ul', words)!, text = () => { const k = Math.round(-angle / STEP); tell(wrap(k)); list.style.opacity = (1 - ease(Math.abs(angle + k * STEP) / STEP, .20, .47)).toFixed(3); };
   const done = () => { if (!asked) return; asked = false; const li = plates[shown].li; say.textContent = `${$('h3', li)!.textContent}, ${$('.num', li)!.textContent}`; };
   const step = (now: number) => {
     const dt = since(now, last, .034); last = now;

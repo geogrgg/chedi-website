@@ -1,0 +1,14 @@
+---
+/** What brings a group together. Each row is one link: it opens an email to the events team that is already begun. */
+import { copy } from '../data/copy'; import type { Lang } from '../data/site'; import { letter } from '../data/letter'; const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].groups;
+---
+<ul class="occ">{t.kinds.map((k) => <li><a href={letter(lang, k)} data-count="events"><span>{k}</span><i>{t.begin}</i><b aria-hidden="true"></b></a></li>)}</ul>
+<style>
+  .occ{margin-top:26px}a{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:19px 34px 17px 0;text-decoration:none;font:400 clamp(26px,2.400vw,36px)/1.150 var(--title);transition:padding .4s var(--out)}
+  /* A quiet line at rest; the warm one runs along it to the right and lifts at the end, where the petal lands */
+  a::before,a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;pointer-events:none}a::before{background:linear-gradient(#f4ebdf,#f4ebdf) 0 calc(100% - 1.1px)/calc(100% - 22px) 1.15px no-repeat,var(--flick) 100% 100%/23px 12px no-repeat;opacity:.30}a::after{background:linear-gradient(#e2b48c,#e2b48c) 0 calc(100% - .800px)/calc(100% - 22px) 1.500px no-repeat,var(--flick-warm) 100% 100%/23px 12px no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path .28s cubic-bezier(.4,0,.6,1)}
+  i{flex:none;font:550 15px/1.500 var(--text);color:#e0cdbf}b{position:absolute;right:2px;bottom:12px;width:15px;height:18px;background:var(--petal) 50%/contain no-repeat;opacity:0;transform:translate(-90px,-46px) rotate(-200deg);transition:opacity .14s,transform .3s ease-in}
+  @media(hover:hover){a:hover{padding-left:14px}a:hover::after{clip-path:inset(0);transition:clip-path .52s var(--out)}a:hover i{color:var(--bone)}a:hover b{opacity:1;transform:rotate(28deg);transition:opacity .16s .12s,transform .64s .06s cubic-bezier(.4,.05,.3,1)}}
+  a:focus-visible::after{clip-path:inset(0);transition:clip-path .52s var(--out)}a:focus-visible b{opacity:1;transform:rotate(28deg);transition:opacity .16s .12s,transform .64s .06s cubic-bezier(.4,.05,.3,1)}a:active::after{clip-path:inset(0);transition-duration:.12s}
+  @media(max-width:900px){.occ{margin-top:18px}a{padding:18px 32px 16px 0}}@media(max-width:350px){i{font-size:14px}}
+</style>

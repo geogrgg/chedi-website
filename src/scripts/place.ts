@@ -12,8 +12,8 @@ let key = keyOf(history.state), away = false, own = false, visit = 0, timer = 0,
 export const chosen = { dish: '' };
 const jump = (y: number) => scrollTo({ top: Math.max(0, Math.round(y)), behavior: 'instant' });
 const named = (hash: string) => { try { return hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null; } catch { return null; } };
-/** Where a section starts to make sense: the table is reached at the end of the walk towards it. */
-export const topOf = (e: HTMLElement) => { const walk = e.closest<HTMLElement>('[data-walk]'); if (walk && document.documentElement.classList.contains('moves')) return walk.getBoundingClientRect().bottom + scrollY - walk.firstElementChild!.clientHeight; return e.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(e).scrollMarginTop) || 0); };
+/** Where a section starts to make sense: the table at the end of the walk towards it, the dining room once the doors are behind the guest. */
+export const topOf = (e: HTMLElement) => { const walk = e.closest<HTMLElement>('[data-walk],[data-hall]'); if (walk && document.documentElement.classList.contains('moves')) return walk.getBoundingClientRect().bottom + scrollY - walk.firstElementChild!.clientHeight; return e.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(e).scrollMarginTop) || 0); };
 const spot = (): Spot => { const line = innerHeight * .4, e = $$('[data-spot]').filter((x) => x.getBoundingClientRect().top <= line).at(-1); return { y: scrollY, w: innerWidth, id: e?.id ?? '', off: e ? e.getBoundingClientRect().top : 0, dish: chosen.dish }; };
 const back = (s: Spot) => { const e = document.getElementById(s.id); if (s.w === innerWidth || !e) jump(s.y); else jump(e.getBoundingClientRect().top + scrollY - s.off); };
 const mark = (hash = location.hash) => { key ||= fresh(); history.replaceState({ ...history.state, chedi: key }, '', clean + hash); };

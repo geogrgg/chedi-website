@@ -46,7 +46,8 @@ onPage((signal) => {
   const table = () => scene?.dataset.petals === 'opening' && view.p > .5;
   const drop = () => {
     if (scene?.dataset.petals === 'end') { petals.push(make1(W * rnd(.17, .01), H * rnd(.34, .12), rnd(1.2, .75))); return; }
-    if (table()) { petals.push(make1(W * rnd(1.02, .86), -20, rnd(1.15, .7))); return; }
+    if (scene?.dataset.petals === 'hall') { const tall = W < H; petals.push(make1(W * (tall ? rnd(.96, .34) : Math.random() < .7 ? rnd(.93, .68) : rnd(.67, .58)), H * (tall ? rnd(.56, .36) : rnd(.50, .28)), rnd(.95, .55))); return; }
+    if (table()) { if (W > 900) petals.push(make1(W - Math.min(W * .28, H * .47, 560) * rnd(.92, .10), H * rnd(.25, .10), rnd(1.05, .7))); else petals.push(make1(W * rnd(1.02, .86), -20, rnd(1.15, .7))); return; }
     const f = view.frame, list = BOUGH[view.tall ? 'tall' : 'wide'], b = list[Math.random() < .62 ? 0 : Math.random() < .6 ? 1 : 2], q = Math.random(), z = q < .5 ? rnd(.72, .5) : rnd(1.15, .85); let x = f.x + (b[0] + b[2] * Math.random()) * f.w, y = f.y + (b[1] + b[3] * rnd(1, -1)) * f.h; x = view.x + (x - view.x) * view.far; y = view.y + (y - view.y) * view.far; petals.push(make1(x, y, z));
   };
   const step = (now: number) => {

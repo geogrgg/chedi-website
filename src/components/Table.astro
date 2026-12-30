@@ -3,9 +3,9 @@
  * The sharing table: Chedi's own stone turntable on its dark wood, seen from above. Every dish is one record in the
  * document itself, so the names, prices and links are there before any script runs.
  */
-import { Picture, getImage } from 'astro:assets'; import type { ImageMetadata } from 'astro'; import stone from '../assets/table/stone.png'; import wood from '../assets/table/wood.png'; import dusk from '../assets/table/dusk.png'; import glow from '../assets/table/glow.png'; import bed from '../assets/table/bed.png';
+import { Picture, getImage } from 'astro:assets'; import type { ImageMetadata } from 'astro'; import stone from '../assets/table/stone.png'; import wood from '../assets/table/wood.png'; import dusk from '../assets/table/dusk.png'; import glow from '../assets/table/glow.png'; import bed from '../assets/table/bed.png'; import oks from '../assets/scene/oks.png';
 import { copy } from '../data/copy'; import { price, table } from '../data/menu'; import { paths, type Lang } from '../data/site'; import { plates } from '../data/plates';
-const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].table; const N = table.length, ORBIT = .352;
+const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].table; const N = table.length, ORBIT = .364;
 const art = import.meta.glob<{ default: ImageMetadata }>('../assets/dishes/*.png', { eager: true }); /* Light and shadow are soft, so tiny pictures of them are enough: they cost a phone almost nothing to lay over the stone. */
 const soft = async (src: ImageMetadata) => (await getImage({ src, format: 'webp', quality: 90 })).src; const pic = (n: string) => art[`../assets/dishes/${n}.png`].default;
 const spot = (i: number) => { const a = (i / N) * Math.PI * 2; return `--x:${Math.sin(a).toFixed(4)};--y:${(-Math.cos(a)).toFixed(4)};--r:${(i / N) * 360}deg`; };
@@ -22,6 +22,7 @@ const spot = (i: number) => { const a = (i / N) * Math.PI * 2; return `--x:${Mat
       <div class="food" data-food><Picture src={src} formats={['avif']} fallbackFormat="webp" quality={66} widths={d.id === 'pi-pa-part' ? [420, 760, 1120, 1462] : [240, 400, 600, 858]} sizes={`(max-width: 700px) ${Math.round(p.width * 220)}vw, min(${Math.round(p.width * 107)}vw, ${Math.round(p.width * 156)}vh)`} alt="" fetchpriority="low" decoding="async" /></div></div>; })}</div>
     <img class="dusk" data-dusk src={await soft(dusk)} width="440" height="440" alt="" fetchpriority="low" decoding="async" />
   </div>
+  <div class="branch" data-branch aria-hidden="true"><Picture src={oks} formats={['avif']} fallbackFormat="webp" quality={56} widths={[420, 700, 1165]} sizes="(max-width: 900px) 1px, 29vw" alt="" loading="lazy" decoding="async" /></div>
   <div class="words" data-words><ul>{table.map((d, i) => <li data-id={d.id} class={i === 0 ? 'on' : undefined}>
     <h3>{d[lang].name}</h3>{d.zh && <p class="zh" lang="zh">{d.zh}</p>}{d[lang].text && <p class="txt">{d[lang].text}</p>}
     <p class="row"><span class="num">{price(d.price, lang)}</span><a class="more" href={`${paths.menu[lang]}#${d.id}`} data-dish={d.id} data-count="dish">{t.see}<span class="sr">: {d[lang].name}</span></a></p></li>)}</ul>
@@ -29,7 +30,7 @@ const spot = (i: number) => { const a = (i / N) * Math.PI * 2; return `--x:${Mat
     <p class="sr" aria-live="polite" data-say></p>
 </section>
 <style>
-  .table{--D:min(calc(138*var(--s)),95vw);--m:calc(var(--bar) + 6px);--cy:calc(var(--m) + var(--D)*.488);--ro:calc(var(--D)*.352);--Dw:max(calc(var(--D)*1.72),116vw);--say:clamp(172px,calc(27*var(--s)),226px);position:relative;height:calc(100*var(--s));min-height:560px;overflow:hidden;overflow:clip;background:var(--night);user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom}
+  .table{--D:min(calc(138*var(--s)),95vw);--m:calc(var(--bar) + 6px);--cy:calc(var(--m) + var(--D)*.494);--ro:calc(var(--D)*.364);--Dw:max(calc(var(--D)*1.72),116vw);--say:clamp(172px,calc(27*var(--s)),226px);position:relative;height:calc(100*var(--s));min-height:560px;overflow:hidden;overflow:clip;background:var(--night);user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom}
   .plane{position:absolute;left:calc(50% - var(--D)/2);top:calc(var(--cy) - var(--D)/2);width:var(--D);height:var(--D)}.plane>*{position:absolute}
   .wood,.stone{position:absolute}.wood,.stone,.plane>:is(img,i){max-width:none;pointer-events:none}.wood{left:50%;top:50%;width:var(--Dw);height:var(--Dw);margin:calc(var(--Dw)/-2) 0 0 calc(var(--Dw)/-2);will-change:transform}
   .bed{left:-15%;top:-15%;width:130%;height:130%;will-change:transform}
@@ -46,6 +47,8 @@ const spot = (i: number) => { const a = (i / N) * Math.PI * 2; return `--x:${Mat
   .table:global(.live.open) .plane{cursor:grab}.table:global(.held) .plane{cursor:grabbing}.table:global(.live.open) .food:not([data-now]){cursor:pointer}
   /* The table ends in the dark, so that the next scene can begin in it */
   .table::after{content:"";position:absolute;inset:auto 0 0;height:calc(20*var(--s));background:linear-gradient(transparent,var(--night) 92%);opacity:var(--end,1);pointer-events:none}
+  /* A real bough hangs over the corner of the table; the petals come from it */
+  .branch{position:absolute;z-index:1;right:-1.500vw;top:calc(-3*var(--s));width:clamp(270px,min(28vw,calc(47*var(--s))),560px);pointer-events:none;transform-origin:100% 20%;filter:brightness(.80)}.branch :global(img){width:100%;height:auto}@media(max-width:900px){.branch{display:none}}
   .words{z-index:1;position:absolute;left:50%;top:calc(var(--cy) - var(--D)*.216 + clamp(14px,calc(2.600*var(--s)),30px));width:min(88vw,calc(var(--D)*.40),500px);transform:none;margin-left:calc(min(88vw,var(--D)*.40,500px)/-2);text-align:center;pointer-events:none}
   .words ul{display:grid;min-height:var(--say,0);transition:opacity .2s,transform .3s var(--out)}.words:global(.away) ul{opacity:0;transform:translateY(5px);transition-duration:.12s}.words li{grid-area:1/1;visibility:hidden}.words li:global(.on){visibility:visible}.table:global(.open) .words li:global(.on) a{pointer-events:auto}
   h3{font-size:clamp(28px,min(3.100vw,calc(5.200*var(--s))),50px);line-height:1.080}.words .zh{font-size:clamp(17px,calc(2.100*var(--s)),20px);color:var(--soft);margin-top:.55em;line-height:1.300}.txt{margin-top:.5em;font-size:16.500px;line-height:1.500;color:var(--soft)}

@@ -1,5 +1,5 @@
 {
-  "table": ["dim-sum-krevett", "vesikastan", "pi-pa-part", "karrikrevetid", "krobe-lootosejuur", "vurtsikas-kana", "searibi"],
+  "table": ["dim-sum-krevett", "vesikastan", "karrikrevetid", "krobe-lootosejuur", "vurtsikas-kana"],
   "groups": [
     { "id": "eelroad", "zh": "開胃菜", "et": "Eelroad", "en": "Starters", "photos": ["dimsum", "hirv"], "dishes": [
       {"id": "dim-sum-krevett", "price": 15, "zh": "双式点心拼", "et": {"name": "Dim sum’i valik", "text": "Krevett ja bambus, krevett ja kammkarp"}, "en": {"name": "Dim sum platter", "text": "Prawn and bamboo, prawn and scallop"}},

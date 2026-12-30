@@ -20,6 +20,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Restaurant', '@id': abs
   <body data-page={page} data-hours={JSON.stringify({ hours, askByPhone })}>
     <a class="skip" href="#sisu">{t.skip}</a>
     <Bar lang={lang} page={page} />
+    <div class="air" data-air aria-hidden="true"></div>
     <main id="sisu" tabindex="-1"><slot /></main>
     <script>import '../scripts/site';</script>
   </body>

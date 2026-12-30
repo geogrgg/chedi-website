@@ -1,26 +1,26 @@
 ---
 /**
- * The sharing table: Chedi's own stone turntable on its dark wood, seen from above. Every dish is one record in the
+ * The sharing table: Chedi's own stone turntable on its dark wood, seen from above, one full turn as the page is scrolled. Every dish is one record in the
  * document itself, so the names, prices and links are there before any script runs.
  */
 import { Picture, getImage } from 'astro:assets'; import type { ImageMetadata } from 'astro'; import stone from '../assets/table/stone.png'; import wood from '../assets/table/wood.png'; import dusk from '../assets/table/dusk.png'; import glow from '../assets/table/glow.png'; import bed from '../assets/table/bed.png'; import oks from '../assets/scene/oks.png';
-import { copy } from '../data/copy'; import { price, table } from '../data/menu'; import { paths, type Lang } from '../data/site'; import { plates } from '../data/plates';
+import { copy } from '../data/copy'; import { price, table } from '../data/menu'; import { paths, type Lang } from '../data/site'; import { plates } from '../data/plates'; import { ENTER, REST, STEP } from '../data/walk';
 const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].table; const N = table.length, ORBIT = .364;
 const art = import.meta.glob<{ default: ImageMetadata }>('../assets/dishes/*.png', { eager: true }); /* Light and shadow are soft, so tiny pictures of them are enough: they cost a phone almost nothing to lay over the stone. */
 const soft = async (src: ImageMetadata) => (await getImage({ src, format: 'webp', quality: 90 })).src; const pic = (n: string) => art[`../assets/dishes/${n}.png`].default;
 const spot = (i: number) => { const a = (i / N) * Math.PI * 2; return `--x:${Math.sin(a).toFixed(4)};--y:${(-Math.cos(a)).toFixed(4)};--r:${(i / N) * 360}deg`; };
 ---
-<section class="table" id="laud" data-table data-orbit={ORBIT} aria-labelledby="laua-nimi">
+<section class="table" id="laud" data-table data-at={(ENTER + 4) / (ENTER + (N - 1) * STEP + REST)} data-orbit={ORBIT} aria-labelledby="laua-nimi">
   <h2 class="sr" id="laua-nimi">{t.name}</h2>
   <div class="plane" data-plane aria-hidden="true">
     <Picture class="wood" data-wood src={wood} formats={['avif']} fallbackFormat="webp" quality={52} widths={[800, 1200, 1600]} sizes="(max-width: 700px) 280vw, 160vh" alt="" fetchpriority="low" decoding="async" />
-    <img class="bed" src={await soft(bed)} width="300" height="300" alt="" fetchpriority="low" decoding="async" /><i class="side" data-side></i>
+    <img class="bed" src={await soft(bed)} width="300" height="300" alt="" fetchpriority="low" decoding="async" />
     <Picture class="stone" data-stone src={stone} formats={['avif']} fallbackFormat="webp" quality={46} widths={[900, 1300, 1800]} sizes="(max-width: 700px) 195vw, min(95vw, 138vh)" alt="" fetchpriority="low" decoding="async" />
-    <i class="rim"></i><img class="glow" data-glow src={await soft(glow)} width="260" height="260" alt="" fetchpriority="low" decoding="async" />
-    <div class="dishes">{table.map((d, i) => { const p = plates[d.id], src = pic(d.id); return <div class="dish" data-dish-at={d.id} data-tall={p.tall} data-turn-by={p.turn} style={`${spot(i)};--n:${Math.min(i, N - i)};--w:${p.width};--tall:${p.tall};--turn:${p.turn}deg`}>
+    <i class="rim"></i><img class="glow" src={await soft(glow)} width="260" height="260" alt="" fetchpriority="low" decoding="async" />
+    <div class="dishes">{table.map((d, i) => { const p = plates[d.id], src = pic(d.id); return <div class="dish" data-dish-at={d.id} data-tall={p.tall} data-turn-by={p.turn} style={`${spot(i)};--w:${p.width};--tall:${p.tall};--turn:${p.turn}deg`}>
       <i class="shade" data-shade style={`--k:${p.shade};aspect-ratio:${pic(`${d.id}-s`).width}/${pic(`${d.id}-s`).height};background-image:url(${pic(`${d.id}-s`).src})`}></i>
-      <div class="food" data-food><Picture src={src} formats={['avif']} fallbackFormat="webp" quality={66} widths={d.id === 'pi-pa-part' ? [420, 760, 1120, 1462] : [240, 400, 600, 858]} sizes={`(max-width: 700px) ${Math.round(p.width * 220)}vw, min(${Math.round(p.width * 107)}vw, ${Math.round(p.width * 156)}vh)`} alt="" fetchpriority="low" decoding="async" /></div></div>; })}</div>
-    <img class="dusk" data-dusk src={await soft(dusk)} width="440" height="440" alt="" fetchpriority="low" decoding="async" />
+      <div class="food" data-food><Picture src={src} formats={['avif']} fallbackFormat="webp" quality={66} widths={[240, 400, 600, 858]} sizes={`(max-width: 700px) ${Math.round(p.width * 220)}vw, min(${Math.round(p.width * 107)}vw, ${Math.round(p.width * 156)}vh)`} alt="" fetchpriority="low" decoding="async" /></div></div>; })}</div>
+    <img class="dusk" src={await soft(dusk)} width="440" height="440" alt="" fetchpriority="low" decoding="async" />
   </div>
   <div class="branch" data-branch aria-hidden="true"><Picture src={oks} formats={['avif']} fallbackFormat="webp" quality={56} widths={[420, 700, 1165]} sizes="(max-width: 900px) 1px, 29vw" alt="" loading="lazy" decoding="async" /></div>
   <div class="words" data-words><ul>{table.map((d, i) => <li data-id={d.id} class={i === 0 ? 'on' : undefined}>
@@ -34,19 +34,18 @@ const spot = (i: number) => { const a = (i / N) * Math.PI * 2; return `--x:${Mat
   .plane{position:absolute;left:calc(50% - var(--D)/2);top:calc(var(--cy) - var(--D)/2);width:var(--D);height:var(--D)}.plane>*{position:absolute}
   .wood,.stone{position:absolute}.wood,.stone,.plane>:is(img,i){max-width:none;pointer-events:none}.wood{left:50%;top:50%;width:var(--Dw);height:var(--Dw);margin:calc(var(--Dw)/-2) 0 0 calc(var(--Dw)/-2);will-change:transform}
   .bed{left:-15%;top:-15%;width:130%;height:130%;will-change:transform}
-  .side{inset:0;border-radius:50%;background:linear-gradient(90deg,#141112,#2b2726 30%,#3a3533 47%,#262221 66%,#110f0f)}
   .stone{left:0;top:0;width:100%;height:100%;will-change:transform}
   /* The lamp stays where it is: light on the rim, a pool on the stone, and dusk everywhere else */
   .rim{inset:0;border-radius:50%;background:conic-gradient(from -62deg,rgba(255,226,198,.62),rgba(255,226,198,.16) 52deg,transparent 96deg 262deg,rgba(255,226,198,.2) 312deg,rgba(255,226,198,.62));-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2.200px),#000 calc(100% - 1.700px) calc(100% - .600px),transparent);mask:radial-gradient(closest-side,transparent calc(100% - 2.200px),#000 calc(100% - 1.700px) calc(100% - .600px),transparent)}
-  .glow{left:0;top:0;width:100%;height:100%;will-change:opacity}
-  .dusk{left:-60%;top:-60%;width:220%;height:220%;will-change:opacity}
+  .glow{left:0;top:0;width:100%;height:100%;}
+  .dusk{left:-60%;top:-60%;width:220%;height:220%}
   .dishes{left:50%;top:50%;width:0;height:0}.dish{position:absolute;left:0;top:0;transform:translate(calc(var(--x)*var(--ro)),calc(var(--y)*var(--ro)));will-change:transform}
-  .dish>*{position:absolute;width:calc(var(--D)*var(--w));opacity:var(--in,1)}.food{transform:rotate(var(--r));aspect-ratio:1;left:calc(var(--D)*var(--w)/-2);top:calc(var(--D)*var(--w)/-2);display:grid;place-items:center;will-change:transform}
-  .food img{width:100%;height:auto;max-width:none;transform:rotate(var(--turn)) scale(calc(1.090 - .090*var(--in,1)))}
-  .dish>.shade{width:calc(var(--D)*var(--w)*var(--k));background-size:100% 100%;transform:translate(calc(var(--D)*var(--tall)*.030),calc(var(--D)*var(--tall)*.056)) rotate(calc(var(--r) + var(--turn)));left:calc(var(--D)*var(--w)*var(--k)/-2);top:calc(var(--D)*var(--w)*var(--k)/-2);opacity:calc(var(--in,1)*.62)}
+  .dish>*{position:absolute;width:calc(var(--D)*var(--w));}.food{transform:rotate(var(--r));aspect-ratio:1;left:calc(var(--D)*var(--w)/-2);top:calc(var(--D)*var(--w)/-2);display:grid;place-items:center;will-change:transform}
+  .food img{width:100%;height:auto;max-width:none;transform:rotate(var(--turn))}
+  .dish>.shade{width:calc(var(--D)*var(--w)*var(--k));background-size:100% 100%;transform:translate(calc(var(--D)*var(--tall)*.030),calc(var(--D)*var(--tall)*.056)) rotate(calc(var(--r) + var(--turn)));left:calc(var(--D)*var(--w)*var(--k)/-2);top:calc(var(--D)*var(--w)*var(--k)/-2);opacity:.62}
   .table:global(.live.open) .plane{cursor:grab}.table:global(.held) .plane{cursor:grabbing}.table:global(.live.open) .food:not([data-now]){cursor:pointer}
   /* The table ends in the dark, so that the next scene can begin in it */
-  .table::after{content:"";position:absolute;inset:auto 0 0;height:calc(20*var(--s));background:linear-gradient(transparent,var(--night) 92%);opacity:var(--end,1);pointer-events:none}
+  .table::after{content:"";position:absolute;inset:auto 0 0;height:calc(20*var(--s));background:linear-gradient(transparent,var(--night) 92%);pointer-events:none}
   /* A real bough hangs over the corner of the table; the petals come from it */
   .branch{position:absolute;z-index:1;right:-1.500vw;top:calc(-3*var(--s));width:clamp(270px,min(28vw,calc(47*var(--s))),560px);pointer-events:none;transform-origin:100% 20%;filter:brightness(.80)}.branch :global(img){width:100%;height:auto}@media(max-width:900px){.branch{display:none}}
   .words{z-index:1;position:absolute;left:50%;top:calc(var(--cy) - var(--D)*.216 + clamp(14px,calc(2.600*var(--s)),30px));width:min(88vw,calc(var(--D)*.40),500px);transform:none;margin-left:calc(min(88vw,var(--D)*.40,500px)/-2);text-align:center;pointer-events:none}

@@ -1,5 +1,5 @@
 /** The scenes after the table: photographs that lie at different depths, the film of the wok, and the map. */
-import { $, $$, clamp, ease, ends, mix, moves, onPage, since } from './page'; import { lively, onStill } from './still';
+import { $, $$, clamp, ease, ends, mix, moves, onPage, since } from './page';
 onPage((signal) => {
   /* Pictures drift a little against the page while it is scrolled. One update per frame, only for what is in view. */
   const deep = $$('[data-drift]').map((box) => ({ box, e: (box.querySelector('img') ? [...box.children] : []) as HTMLElement[], k: Number(box.dataset.drift), t: 0, h: 0, on: false }));
@@ -13,8 +13,8 @@ onPage((signal) => {
   const film = $<HTMLVideoElement>('[data-film]');
   if (film) {
     let near = false, seen = false; const saves = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    const go = () => { film.muted = true; if (!near || saves || !lively()) { film.pause(); return; } if (!film.childElementCount) { const f = matchMedia('(max-aspect-ratio: 1/1)').matches ? film.dataset.tall! : film.dataset.wide!; for (const [s, t] of [['-av1.mp4', 'video/mp4; codecs="av01.0.08M.08"'], ['.mp4', 'video/mp4; codecs="avc1.640028"']]) film.append(Object.assign(document.createElement('source'), { src: f + s, type: t })); film.load(); } if (seen && !document.hidden) film.play().catch(() => {}); else film.pause(); };
-    film.addEventListener('playing', () => film.classList.add('on'), { signal, once: true }); onStill(signal, go);
+    const go = () => { film.muted = true; if (!near || saves || !moves()) { film.pause(); return; } if (!film.childElementCount) { const f = matchMedia('(max-aspect-ratio: 1/1)').matches ? film.dataset.tall! : film.dataset.wide!; for (const [s, t] of [['-av1.mp4', 'video/mp4; codecs="av01.0.08M.08"'], ['.mp4', 'video/mp4; codecs="avc1.640028"']]) film.append(Object.assign(document.createElement('source'), { src: f + s, type: t })); film.load(); } if (seen && !document.hidden) film.play().catch(() => {}); else film.pause(); };
+    film.addEventListener('playing', () => film.classList.add('on'), { signal, once: true }); document.addEventListener('visibilitychange', go, { signal });
     const a = new IntersectionObserver(([e]) => { near = e.isIntersecting; go(); }, { rootMargin: '70% 0px' }), b = new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }, { threshold: .08 }); a.observe(film); b.observe(film); ends(signal, () => { a.disconnect(); b.disconnect(); film.pause(); });
   }
   const map = $('[data-map]');
@@ -48,4 +48,19 @@ onPage((signal) => {
   const step = (t: number) => { const dt = since(t, last); last = t; cur += (goal - cur) * (1 - Math.exp(-dt * 7)); if (Math.abs(goal - cur) < .0006) cur = goal; draw(); if (cur > .98) drawn = true; raf = cur !== goal ? requestAnimationFrame(step) : 0; };
   const read = () => { const y = scrollY - top; if (y < -innerHeight * 1.4 || y > H + innerHeight) { goal = aim(); cur = goal; return; } goal = aim(); if (goal !== cur && !raf) { last = performance.now(); raf = requestAnimationFrame(step); } }, size = () => { top = box.getBoundingClientRect().top + scrollY; H = box.clientHeight; goal = aim(); cur = goal; draw(); };
   size(); const ro = new ResizeObserver(size); ro.observe(document.body); addEventListener('scroll', read, { signal, passive: true }); ends(signal, () => { ro.disconnect(); cancelAnimationFrame(raf); });
+});
+
+/** The last table: the scroll carries one pool of light from dish to dish, then lights them all. A pointer may go ahead of it. */
+onPage((signal) => {
+  const root = $('[data-spread]'); if (!root || !moves()) return; const scene = root.firstElementChild as HTMLElement, cut = $('[data-cut]', root)!, veil = $('[data-veil]', root)!, twig = $('[data-twig]', root)!, names = $$('[data-named]', root), spots = names.map((n) => $('.spot', n)!);
+  let top = 0, at: { x: number; y: number; r: number }[] = [], raf = 0, last = 0, over = -1, cur = { x: 0, y: 0, r: 0, o: 0 }, fresh = true, q = -1;
+  const LAST = names.length, aim = () => { const k = over >= 0 ? over : q < .30 ? 0 : q < .58 ? 1 : q < .86 ? 2 : LAST, a = at[Math.min(k, LAST - 1)]; return { ...a, k, o: over >= 0 ? 1 : ease(q, -.50, -.10) * (k === LAST ? 0 : 1) }; };
+  const draw = () => { veil.style.transform = `translate3d(${cur.x.toFixed(1)}px,${cur.y.toFixed(1)}px,0) scale(${(cur.r / 16).toFixed(3)})`; veil.style.opacity = cur.o.toFixed(3); };
+  const step = (t: number) => { const dt = since(t, last); last = t; const a = aim(), k = 1 - Math.exp(-dt * 5.5); cur.x += (a.x - cur.x) * k; cur.y += (a.y - cur.y) * k; cur.r += (a.r - cur.r) * k; cur.o += (a.o - cur.o) * (1 - Math.exp(-dt * 7)); draw(); raf = Math.abs(a.x - cur.x) + Math.abs(a.y - cur.y) + Math.abs(a.r - cur.r) > .6 || Math.abs(a.o - cur.o) > .004 ? requestAnimationFrame(step) : 0; };
+  const show = () => { const a = aim(); names.forEach((n, i) => n.classList.toggle('on', q > -.22 && (i === a.k || over === i))); root.classList.toggle('all', a.k === LAST); if (fresh) { cur = { x: a.x, y: a.y, r: a.r, o: a.o }; fresh = false; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const read = () => { const v = (scrollY - top) / (innerHeight * 1.18); if (v < -1.2 && q < -1.2) return; q = v; twig.style.transform = `rotate(${(150 + clamp(q, -1, 1) * 5).toFixed(2)}deg)`; show(); };
+  const size = () => { top = root.getBoundingClientRect().top + scrollY; const c = cut.getBoundingClientRect(); at = spots.map((s) => { const b = s.getBoundingClientRect(); return { x: b.left - c.left + b.width / 2, y: b.top - c.top + b.height / 2, r: b.width / 1.72 }; }); fresh = true; read(); show(); };
+  size(); const ro = new ResizeObserver(size); ro.observe(document.body); ro.observe(scene); addEventListener('scroll', read, { signal, passive: true });
+  names.forEach((n, i) => { n.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { over = i; show(); } }, { signal }); n.addEventListener('pointerleave', () => { if (over === i) { over = -1; show(); } }, { signal }); n.addEventListener('focus', () => { if (n.matches(':focus-visible')) { over = i; show(); } }, { signal }); n.addEventListener('blur', () => { over = -1; show(); }, { signal }); });
+  ends(signal, () => { ro.disconnect(); cancelAnimationFrame(raf); });
 });

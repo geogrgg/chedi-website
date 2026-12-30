@@ -1,16 +1,34 @@
 ---
-/** The same table as in the first frame, now set for a guest, with the blossoms in front of it again. */
-import Photo from './Photo.astro'; import Book from './Book.astro'; import Foot from './Foot.astro'; import { copy } from '../data/copy'; import type { Lang } from '../data/site'; const { lang } = Astro.props as { lang: Lang }; const t = copy[lang];
+/** Down on the table once more: every dish in the photograph is lit and named as the page is scrolled, then all of them together, and the way to a table of one's own. */
+import Art from './Art.astro'; import Book from './Book.astro'; import Foot from './Foot.astro'; import { Picture } from 'astro:assets'; import near from '../assets/scene/oied-1.png'; import wide from '../assets/scene/laud-wide.jpg'; import tall from '../assets/scene/laud-tall.jpg';
+import { copy } from '../data/copy'; import { menu, price } from '../data/menu'; import { paths, type Lang } from '../data/site'; const { lang } = Astro.props as { lang: Lang }; const t = copy[lang];
+/* Where each dish stands in the two pictures, how wide its light is, and where its name goes: all in parts of the picture. */
+const at = [['kaheksajalg', [.230, .433, .150, .230, .650], [.567, .230, .225, .490, .352]], ['tuunikalasalsa', [.510, .553, .215, .700, .245], [.447, .510, .330, .447, .626]], ['karrikrevetid', [.782, .6515, .158, .782, .345], [.3485, .782, .235, .728, .700]]] as const;
+const list = at.map(([id, w, n]) => { const d = menu.flatMap((g) => g.dishes).find((x) => x.id === id)!; const v = (k: string, a: readonly number[]) => ['x', 'y', 'r', 'u', 'v'].map((c, i) => `--${k}${c}:${a[i]}`).join(';'); return { d, style: `${v('w', w)};${v('n', n)}` }; });
 ---
-<section class="end">
-  <div class="pic" data-drift=".06"><Photo name="kirsilaud" lang={lang} sizes="(max-width: 900px) 160vw, 100vw" quality={64} at="50% 50%" /></div>
-  <div class="air" data-petals="end" aria-hidden="true"></div>
-  <div class="say"><h2>{t.end.h}</h2><Book lang={lang} at="closing" /></div>
+<section class="spread" id="lopp" data-spread data-spot aria-labelledby="lopu-nimi">
+  <div class="scene">
+    <div class="cut" data-cut><Art wide={wide} tall={tall} alt={t.end.alt} sizesWide="max(100vw, 150vh)" sizesTall="max(100vw, 66vh)" widths={[[1100, 1700, 2400, 2800], [700, 1000, 1400]]} quality={62} lazy /><i class="veil" data-veil></i>
+      {list.map(({ d, style }) => <a class="named" href={`${paths.menu[lang]}#${d.id}`} style={style} data-named data-count="dish"><span class="spot" aria-hidden="true"></span><span class="tag"><b>{d[lang].name}</b><span class="txt">{d[lang].text}</span><span class="num">{price(d.price, lang)}</span></span></a>)}</div>
+    <div class="twig" data-twig aria-hidden="true"><Picture src={near} formats={['avif']} fallbackFormat="webp" quality={52} widths={[320, 640]} sizes="(max-width: 700px) 62vw, 34vw" alt="" loading="lazy" decoding="async" /></div>
+  </div>
+  <div class="say" data-quiet><h2 id="lopu-nimi">{t.end.h}</h2><Book lang={lang} at="closing" /></div>
 </section>
 <Foot lang={lang} />
 <style>
-  .end{position:relative;height:min(calc(108*var(--s)),74vw);min-height:520px;overflow:hidden}.pic{position:absolute;inset:-6% 0}.pic :global(img){width:100%;height:100%;object-fit:cover}
-  .end::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--night),transparent 22%,transparent 62%,rgba(13,11,11,.86) 84%,var(--night) 94%)}
-  .pic{bottom:4%}.air{position:absolute;inset:0;z-index:1;pointer-events:none}.say{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:3.500%;display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap}h2{font-size:clamp(40px,5.200vw,80px)}
-  @media(max-width:900px){.end{height:calc(92*var(--s))}.pic{bottom:14%}.pic :global(img){object-position:41% 50%!important}.say{left:20px;right:20px;bottom:3%}.end::after{background:linear-gradient(var(--night),transparent 20%,transparent 50%,var(--night) 82%)}}
+  .spread{position:relative;z-index:1;scroll-margin-top:0!important}.scene{position:relative;height:calc(100*var(--l));min-height:520px;overflow:hidden;overflow:clip}
+  .cut{--cw:max(100vw,calc(150*var(--l)));--h:calc(var(--cw)/1.49890);position:absolute;left:calc(50% - var(--cw)/2);top:calc(50*var(--l) - var(--h)/2);width:var(--cw);height:var(--h)}.cut :global(img){width:100%;height:100%}
+  .scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--night),transparent 20%,transparent 70%,var(--night) 98%)}
+  /* One pool of light goes from dish to dish; around it the table waits in the dusk */
+  .veil{display:none;position:absolute;left:-200px;top:-200px;width:400px;height:400px;background:radial-gradient(closest-side,transparent 7.200%,rgba(13,11,11,.46) 9.200%,rgba(13,11,11,.82) 12.500%);will-change:transform,opacity;pointer-events:none}
+  .named{--x:var(--wx);--y:var(--wy);--r:var(--wr);--u:var(--wu);--v:var(--wv);text-decoration:none}.spot{position:absolute;left:calc(var(--cw)*(var(--x) - var(--r)*.86));top:calc(var(--h)*var(--y) - var(--cw)*var(--r)*.86);width:calc(var(--cw)*var(--r)*1.72);aspect-ratio:1;border-radius:50%}.named:focus-visible{outline:0}.named:focus-visible .spot{outline:2px solid var(--bone);outline-offset:4px}
+  .tag{position:absolute;z-index:2;left:calc(var(--cw)*var(--u));top:calc(var(--h)*var(--v));transform:translateX(-50%);display:grid;justify-items:center;gap:4px;width:min(440px,76vw);text-align:center;text-shadow:0 0 22px rgba(13,11,11,.95),0 0 8px rgba(13,11,11,.8)}
+  .tag b{font:400 clamp(25px,2.700vw,42px)/1.100 var(--title);text-wrap:balance;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:rgba(244,235,223,.42)}.tag .txt{color:#ddd0c3}.tag .num{font:400 24px/1.200 var(--title)}@media(hover:hover){.named:hover b{text-decoration-color:currentColor}}
+  .twig{position:absolute;right:-5vw;top:calc(-7*var(--s));width:clamp(240px,27vw,540px);transform:rotate(150deg);pointer-events:none}.twig :global(img){width:100%;height:auto}
+  .say{position:relative;z-index:2;margin-top:calc(-9*var(--s) - var(--low));padding:0 var(--gut) 40px;display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap}h2{font-size:clamp(44px,6.200vw,96px)}
+  @media(max-aspect-ratio:1/1){.cut{--cw:max(100vw,calc(63*var(--s)));--h:calc(var(--cw)*1.49930);top:calc(3*var(--s))}.named{--x:var(--nx);--y:var(--ny);--r:var(--nr);--u:var(--nu);--v:var(--nv)}.twig{width:58vw;right:-22vw;top:calc(-2*var(--s))}.tag{gap:2px;width:min(76vw,330px)}.named:nth-of-type(3) .tag{width:min(44vw,300px);left:calc(var(--cw)/2 + 50vw - min(22vw,150px) - 10px)}.cut :global(img){-webkit-mask:linear-gradient(#000 82%,transparent 99%);mask:linear-gradient(#000 82%,transparent 99%)}.tag b{font-size:clamp(25px,6.800vw,44px)}.tag .txt{font-size:15.500px;line-height:1.400}.say{padding:0 20px 34px;margin-top:calc(-13*var(--s) - var(--low));display:block}.say :global(.btn){margin-top:18px}}
+  @media(max-height:500px) and (min-aspect-ratio:1/1){.scene{min-height:0}.named:nth-of-type(2){--v:.310}.tag b{font-size:22px}.tag .txt{font-size:14px}}
+  :global(html:not(.moves)) .tag :is(.txt,.num){display:none}
+  :global(.moves) .veil{display:block}:global(.moves) .scene{position:sticky;top:0}:global(.moves) .say{margin-top:calc(128*var(--s))}
+  :global(.moves) .tag{opacity:0;translate:0 10px;transition:opacity .28s,translate .5s var(--out)}:global(.moves) .named:global(.on) .tag{opacity:1;translate:0 0}:global(.moves) .tag :is(.txt,.num){transition:opacity .3s}:global(.moves) .spread:global(.all) .tag{opacity:1;translate:0 0}:global(.moves) .spread:global(.all) .tag :is(.txt,.num){opacity:0}
 </style>

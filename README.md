@@ -21,11 +21,13 @@ A holiday goes into `"holidays"`:
 ## Where things are
 
 - `src/data/copy.ts`: all texts in both languages, and descriptions of the photographs
-- `src/components/`: Cover (the colours between the pages), Bar (navigation), Hero with Scene (the cut-out tree and table) and Word (the letters from the logo), Idea (the large sentence and the wok film), Dishes (the six dishes on the turning table), Columns (the parts of the menu), Room (the dining room and the pictures), Party and Mail (groups), Plan (map and contacts), Ending, Foot, Book (the booking button), Photo, Eave (the curve between the sections), and one file per page
+- `src/components/`: Opening (the walk through the blossoms to the table), Table (the turntable), Kitchen (the wok film), Chef (Kok Mang Lee), Room (through the doors into the dining room), Drape and Feast (the long table behind the curtains), Place (map and contacts), Ending, Foot, Bar (navigation and music), Book (the booking button), Photo and Art (pictures), and one file per page
+- `src/data/plates.ts`: how large each plate is on the table and how it is turned
 - `src/styles/global.css`: colours, sizes and spacing
-- `src/assets/scene/` and `src/assets/dishes/`: the cut-outs, made from Chedi's own photographs
-- `src/assets/photos/`: original photographs, 2800 px. The sizes for phones and computers are made during the build
+- `src/assets/scene/`, `src/assets/table/` and `src/assets/dishes/`: the layers and cut-outs, made from Chedi's own photographs
+- `src/assets/photos/`: whole photographs. The sizes for phones and computers are made during the build
 - `src/scripts/`: what moves. Every page reads and works without it
+- `docs/V5.md`: where every picture and sound comes from, which older version is which, and what the kitchen still has to confirm
 
 `npm install`, `npm run dev`, `npm test`, `npm run build`.
 
@@ -39,4 +41,4 @@ chedi.ee is not connected. On the day it moves, after the owner has said yes: ad
 
 `src/worker/index.ts` counts page openings and button presses per day in the D1 database `chedi-website`. There are no cookies, no addresses and no identifiers.
 
-Map data © OpenStreetMap contributors (ODbL). Fonts: Philosopher, Montserrat, Noto Serif (OFL). Even scrolling on computers by Lenis (MIT). Photographs by R. Kooskora and from Chedi's earlier shoots.
+Map data © OpenStreetMap contributors (ODbL). Fonts: Philosopher, Montserrat, Noto Serif (OFL). Photographs by R. Kooskora and from Chedi's October 2026 shoot. Music: see `docs/V5.md`.

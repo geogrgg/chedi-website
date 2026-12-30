@@ -3,17 +3,18 @@
 import type { ImageMetadata } from 'astro'; import Art from './Art.astro'; import wide from '../assets/scene/pikk-wide.jpg'; import tall from '../assets/scene/pikk-tall.jpg';
 import l from '../assets/scene/kardin-vasak.png'; import r from '../assets/scene/kardin-parem.png'; import lt from '../assets/scene/kardin-vasak-tall.png'; import rt from '../assets/scene/kardin-parem-tall.png';
 import { getImage } from 'astro:assets'; import { copy } from '../data/copy'; import type { Lang } from '../data/site';
-interface Props { lang: Lang; by: 'scroll' | 'load'; first?: boolean } const { lang, by, first } = Astro.props; const t = copy[lang].groups;
+interface Props { lang: Lang; by: 'scroll' | 'load'; first?: boolean; narrow?: boolean } const { lang, by, first, narrow } = Astro.props; const t = copy[lang].groups;
 const cloth = async (src: ImageMetadata, w: number) => (await getImage({ src, width: Math.min(w, src.width), format: 'webp', quality: 72 })).src;
 const L = await cloth(l, 440), R = await cloth(r, 480), LT = await cloth(lt, 420), RT = await cloth(rt, 262); const load = first ? 'eager' : 'lazy';
 ---
-<div class="drape" data-drape={by}>
-  <div class="cut"><Art wide={wide} tall={tall} alt={t.alt} sizesWide="max(100vw, 150vh)" sizesTall="max(100vw, 67vh)" widths={[[1000, 1500, 2048], [560, 960, 1365]]} quality={62} first={first} lazy={!first} attrs={{ 'data-plate': 'pikk-laud' }} />
-    <picture class="hem"><source media="(max-aspect-ratio: 1/1)" srcset={LT} /><img class="c l" data-cloth src={L} width="440" height="1365" alt="" loading={load} decoding="async" /></picture><picture class="hem"><source media="(max-aspect-ratio: 1/1)" srcset={RT} /><img class="c r" data-cloth src={R} width="480" height="1365" alt="" loading={load} decoding="async" /></picture></div>
+<div class:list={['drape', narrow && 'narrow']} data-drape={by}>
+  <div class="cut"><Art wide={narrow ? tall : wide} tall={tall} alt={t.alt} sizesWide={narrow ? 'max(52vw, 67vh)' : 'max(100vw, 150vh)'} sizesTall="max(100vw, 67vh)" widths={[narrow ? [700, 1000, 1365] : [1000, 1500, 2048], [560, 960, 1365]]} quality={62} first={first} lazy={!first} />
+    <picture class="hem"><source media="(max-aspect-ratio: 1/1)" srcset={LT} /><img class="c l" data-cloth src={narrow ? LT : L} width="440" height="1365" alt="" loading={load} decoding="async" /></picture><picture class="hem"><source media="(max-aspect-ratio: 1/1)" srcset={RT} /><img class="c r" data-cloth src={narrow ? RT : R} width="480" height="1365" alt="" loading={load} decoding="async" /></picture></div>
 </div>
 <style>
   .drape{position:absolute;inset:0;overflow:hidden;overflow:clip;container-type:size}
   .cut{--cw:max(100cqw,150.040cqh);position:absolute;left:calc(50% - var(--cw)/2);top:calc(50% - var(--cw)/1.50040*.5);width:var(--cw);height:calc(var(--cw)/1.50040)}.cut :global(img){position:absolute;inset:0;width:100%;height:100%;max-width:none}
   .cut .c{inset:0 auto 0 0;width:21.4844%;transform-origin:0 50%}.cut .c.r{inset:0 0 0 auto;width:23.4375%;transform-origin:100% 50%}.hem{display:contents}:global(html:not(.moves)) .c{display:none}:global(.moves) .c{will-change:transform}
+  .narrow .cut{--cw:max(100cqw,66.650cqh);left:calc(50% - var(--cw)*.555);height:calc(var(--cw)/.66650);top:calc(50% - var(--cw)/.66650*.5)}.narrow .cut .c{width:30.7692%}.narrow .cut .c.r{width:19.1941%}
   @media(max-aspect-ratio:1/1){.cut{--cw:max(100cqw,66.650cqh);left:calc(50% - var(--cw)*.555);height:calc(var(--cw)/.66650);top:calc(50% - var(--cw)/.66650*.5)}.cut .c{width:30.7692%}.cut .c.r{width:19.1941%}}
 </style>

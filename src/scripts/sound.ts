@@ -1,25 +1,22 @@
 /**
- * The music. One player for the whole visit: pages change around it. It never starts by itself; the first press fetches it and
+ * The music. One ordinary player for the whole visit: pages change around it. It never starts by itself; the first press fetches it and
  * plays it, a pause keeps the place, and the five strokes move only while something is really heard. A hidden window rests it.
+ * An ordinary player, unlike a synthesiser, is also heard on an iPhone whose side switch is set to silent.
  */
 import { $$, onPage } from './page'; import { send } from './count';
-const FILE = '/sound/chedi.m4a', LEVEL = .5, EDGE = .25;
-/** Exactly the bars that repeat, in seconds. */
-const LOOP = 96;
-let ctx: AudioContext | undefined, gain: GainNode, song: Promise<AudioBuffer> | undefined, node: AudioBufferSourceNode | undefined, on = false, wait = false, from = EDGE, began = 0, buttons: HTMLButtonElement[] = [];
-const where = () => (ctx && node ? EDGE + ((from - EDGE + ctx.currentTime - began) % LOOP) : from);
-const paint = () => { const real = on && !!node && ctx?.state === 'running'; buttons.forEach((b) => { b.toggleAttribute('data-on', real); b.toggleAttribute('data-wait', wait); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', (on ? b.dataset.pause : b.dataset.play)!); }); };
-const ramp = (v: number, s: number) => { const t = ctx!.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(v, t + s); };
-async function play() {
-  on = true; wait = true;
-  try {
-    const c = (ctx ??= new AudioContext()); if (!gain) { gain = new GainNode(c, { gain: 0 }); gain.connect(c.destination); c.addEventListener('statechange', paint); }
-    const awake = c.resume(); paint();
-    const buffer = await (song ??= fetch(FILE).then((r) => { if (!r.ok) throw new Error('no music'); return r.arrayBuffer(); }).then((b) => c.decodeAudioData(b))); /* A browser that refuses to play is taken at its word: the button goes back to rest and can be pressed again. */
-    await Promise.race([awake, new Promise((ok) => setTimeout(ok, 2500))]); if (c.state !== 'running') throw new Error('refused');
-    if (!on || node) return; node = new AudioBufferSourceNode(c, { buffer, loop: true, loopStart: EDGE, loopEnd: EDGE + LOOP }); node.connect(gain); began = c.currentTime; node.start(0, from); ramp(LEVEL, .9);
-  } catch { song = undefined; on = false; } finally { wait = false; paint(); }
-}
-function pause() { on = false; if (ctx && node) { const n = node; from = where(); node = undefined; ramp(0, .3); n.stop(ctx.currentTime + .34); } paint(); }
-onPage((signal) => { buttons = $$<HTMLButtonElement>('[data-sound]'); buttons.forEach((b) => b.addEventListener('click', () => { if (on) pause(); else { send('music'); void play(); } }, { signal })); paint(); });
-document.addEventListener('visibilitychange', () => { if (!ctx || !on) return; if (document.hidden) void ctx.suspend(); else void ctx.resume().catch(paint); });
+const FILES = [['/sound/chedi.m4a', 'audio/mp4; codecs="mp4a.40.2"'], ['/sound/chedi.mp3', 'audio/mpeg']] as const, LEVEL = .72;
+let song: HTMLAudioElement | undefined, on = false, wait = false, fade = 0, buttons: HTMLButtonElement[] = [];
+const paint = () => { const real = on && !!song && !song.paused && song.readyState > 2; buttons.forEach((b) => { b.toggleAttribute('data-on', real); b.toggleAttribute('data-wait', wait && !real); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', (on ? b.dataset.pause : b.dataset.play)!); }); };
+/** Softly in and out. Where the device keeps the volume to itself, as an iPhone does, this changes nothing. */
+const ramp = (to: number, s: number, then?: () => void) => { cancelAnimationFrame(fade); const a = song!, from = a.volume, t0 = performance.now(); const go = (t: number) => { const k = Math.min(1, Math.max(0, (t - t0) / 1000 / s)); a.volume = from + (to - from) * k; if (k < 1 && !document.hidden) fade = requestAnimationFrame(go); else { a.volume = to; then?.(); } }; fade = requestAnimationFrame(go); };
+const make = () => {
+  const a = document.createElement('audio'); a.loop = true; a.preload = 'auto'; a.setAttribute('playsinline', ''); a.volume = 0; for (const [src, type] of FILES) a.append(Object.assign(document.createElement('source'), { src, type }));
+  (['playing', 'pause', 'waiting', 'ended'] as const).forEach((n) => a.addEventListener(n, paint));
+  try { const s = (navigator as Navigator & { audioSession?: { type: string } }).audioSession; if (s) s.type = 'playback'; } catch { /* not on this device */ }
+  return a;
+};
+/* play() is called within the press itself: a phone allows nothing later. */
+function play() { on = true; wait = true; const a = (song ??= make()); a.play().then(() => { wait = false; if (on) ramp(LEVEL, .9); paint(); }).catch(() => { on = wait = false; if (a.error || a.networkState === 3) song = undefined; paint(); }); paint(); }
+function pause() { on = false; if (song) { const a = song; ramp(0, .3, () => { if (!on) a.pause(); }); } paint(); }
+onPage((signal) => { buttons = $$<HTMLButtonElement>('[data-sound]'); buttons.forEach((b) => b.addEventListener('click', () => { if (on) pause(); else { send('music'); play(); } }, { signal })); paint(); });
+document.addEventListener('visibilitychange', () => { if (!song || !on) return; if (document.hidden) song.pause(); else { song.volume = LEVEL; void song.play().catch(paint); } });

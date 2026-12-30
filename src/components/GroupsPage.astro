@@ -1,33 +1,35 @@
 ---
 /** For groups: the real table first, then one address, a letter that is already begun, and a telephone number. No form. */
 import Page from '../layouts/Page.astro'; import Foot from './Foot.astro'; import Photo from './Photo.astro'; import Drape from './Drape.astro'; import Book from './Book.astro';
-import { copy } from '../data/copy'; import { facts, paths, route, type Lang } from '../data/site';
-const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].groups, c = copy[lang]; const letter = `mailto:${facts.events}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body.join('\r\n'))}`;
+import { copy } from '../data/copy'; import { facts, paths, route, type Lang } from '../data/site'; import { letter as begin } from '../data/letter';
+const { lang } = Astro.props as { lang: Lang }; const t = copy[lang].groups, c = copy[lang]; const letter = begin(lang);
 ---
 <Page lang={lang} page="groups">
   <section class="open" id="tutvustus" data-spot>
     <div class="pic"><Drape lang={lang} by="load" first /></div>
-    <div class="say"><h1>{t.h}</h1><p>{t.lead}</p></div>
+    <div class="say" data-quiet><h1>{t.h}</h1><p>{t.lead}</p></div>
   </section>
   <section class="write" id="kirjuta" data-spot>
-    <div class="to">
+    <div class="to" data-quiet>
+      <h2>{t.which}</h2><ul>{t.kinds.map((k) => <li><a href={begin(lang, k)} data-count="events"><span>{k}</span><i>{t.begin}</i></a></li>)}</ul>
+      <p class="what">{t.what}</p>
       <p class="addr"><a href={letter} data-address data-count="events">{facts.events}</a></p>
       <div class="acts"><a class="btn" href={letter} data-count="events">{t.write}</a><button class="more" type="button" data-copy={facts.events} data-done={t.copied} data-failed={t.failed}>{t.copy}</button></div><p class="said" role="status" data-copy-say></p>
-      <p class="what">{t.what}</p><p class="call">{t.call} <a href={`tel:${facts.tel}`} data-count="phone">{facts.phone}</a></p>
+      <p class="call">{t.call} <a href={`tel:${facts.tel}`} data-count="phone">{facts.phone}</a></p>
     </div>
-    <div class="near" data-drift="-.04"><Photo name="suur-laud" lang={lang} sizes="(max-width: 900px) 100vw, 46vw" quality={64} /></div>
+    <div class="near" data-drift="-.04"><Photo name="pikk-laud" lang={lang} sizes="(max-width: 900px) 100vw, 46vw" quality={64} /></div>
   </section>
-  <section class="calm" id="kaetud" data-spot>
-    <div class="set" data-drift=".05"><Photo name="kaetud" lang={lang} sizes="100vw" quality={62} at="50% 60%" /></div>
-    <div class="ends"><p>{t.online}</p><div class="acts"><Book lang={lang} at="groups" /><a class="more" href={paths.menu[lang]} data-count="nav-menu">{t.menu}</a><a class="more" href={route.google} target="_blank" rel="noopener" data-count="directions">{c.contact.route}</a></div></div>
+  <section class="calm" id="oied" data-spot>
+    <div class="set" data-drift=".05"><Photo name="oied" lang={lang} sizes="100vw" quality={62} at="50% 42%" /></div>
+    <div class="ends" data-quiet><p>{t.online}</p><div class="acts"><Book lang={lang} at="groups" /><a class="more" href={paths.menu[lang]} data-count="nav-menu">{t.menu}</a><a class="more" href={route.google} target="_blank" rel="noopener" data-count="directions">{c.contact.route}</a></div></div>
   </section>
   <Foot lang={lang} />
 </Page>
 <style>
   .open{position:relative;height:calc(100*var(--s));min-height:560px;overflow:hidden}.pic{position:absolute;inset:0}.open::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(13,11,11,.55),transparent 24%,transparent 44%,rgba(13,11,11,.76) 74%,var(--night) 97%)}
   .say{position:absolute;z-index:2;left:var(--gut);right:var(--gut);bottom:clamp(20px,calc(4*var(--s)),44px);display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:10px 60px;align-items:end}h1{font-size:clamp(48px,7.200vw,106px);line-height:.98}.say p{font:400 clamp(21px,1.800vw,27px)/1.360 var(--title);max-width:23em;padding-bottom:.4em}
-  .write{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);align-items:center;gap:clamp(30px,5vw,80px);padding:clamp(50px,calc(10*var(--s)),110px) 0 clamp(50px,calc(10*var(--s)),110px) var(--gut)}.addr a{font:400 clamp(33px,4.700vw,72px)/1.100 var(--title);letter-spacing:-.01em;text-decoration:none;user-select:all;-webkit-user-select:all}@media(hover:hover){.addr a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}}.to .acts{margin-top:18px}.said{min-height:1.600em;margin-top:6px;color:var(--blossom)}.what{margin-top:10px;max-width:44ch;color:var(--soft)}.call{margin-top:16px}.call a{font-weight:600;padding:10px 0;white-space:nowrap}
-  .near{overflow:hidden;aspect-ratio:1.180}.near :global(img){width:100%;height:112%;margin-top:-6%;object-fit:cover}
+  .write{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);align-items:center;gap:clamp(30px,5vw,80px);padding:clamp(50px,calc(10*var(--s)),110px) 0 clamp(50px,calc(10*var(--s)),110px) var(--gut)}.to h2{font-size:clamp(36px,4.200vw,64px)}.to ul{margin-top:20px;border-top:1px solid var(--line)}li a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:16px 0 14px;border-bottom:1px solid var(--line);text-decoration:none;font:400 clamp(24px,2.200vw,33px)/1.150 var(--title);transition:padding .35s var(--out)}li i{flex:none;font:550 15px/1.500 var(--text);color:var(--soft);text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}@media(hover:hover){li a:hover{padding-left:14px}li a:hover i{color:var(--bone)}}.addr{margin-top:24px}.addr a{font:400 clamp(28px,3vw,46px)/1.200 var(--title);letter-spacing:-.01em;text-decoration:none;user-select:all;-webkit-user-select:all}@media(hover:hover){.addr a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}}.to .acts{margin-top:18px}.said{min-height:1.600em;margin-top:6px;color:var(--blossom)}.what{margin-top:10px;max-width:44ch;color:var(--soft)}.call{margin-top:16px}.call a{font-weight:600;padding:10px 0;white-space:nowrap}
+  .near{overflow:hidden;aspect-ratio:1.060}.near :global(img){width:100%;height:112%;margin-top:-6%;object-fit:cover}
   .calm{position:relative}.set{height:min(calc(74*var(--s)),50vw);overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 26%,#000 62%,transparent);mask:linear-gradient(transparent,#000 26%,#000 62%,transparent)}.set :global(img){width:100%;height:112%;margin-top:-6%;object-fit:cover}
   .ends{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 60px;padding:0 var(--gut) 34px;margin-top:calc(-5*var(--s));position:relative}.ends p{font:400 clamp(21px,1.900vw,28px)/1.340 var(--title);max-width:22em}
   @media(max-width:900px){.open{height:calc(96*var(--s))}.pic{inset:0 0 16%}.open::after{background:linear-gradient(rgba(13,11,11,.5),transparent 20%,transparent 36%,rgba(13,11,11,.80) 62%,var(--night) 82%)}.say{left:20px;right:20px;display:block}.say p{margin-top:16px;padding:0}.write{display:block;padding:30px 0 40px}.to{padding:0 20px 40px}.near{aspect-ratio:1.100}.set{height:64vw}.ends{padding:0 20px 30px;margin-top:calc(-2*var(--s))}}

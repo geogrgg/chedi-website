@@ -6,11 +6,10 @@ export const plates: Record<string, { width: number; turn: number; tall: number;
   'dim-sum-krevett': { width: .221, turn: 0, tall: .62, shade: 1.291 },
   karrikrevetid: { width: .224, turn: 0, tall: .46, shade: 1.291 },
   vesikastan: { width: .248, turn: 0, tall: .44, shade: 1.291 },
-  'pi-pa-part': { width: .362, turn: 58, tall: .16, shade: 1.302 },
   'krobe-lootosejuur': { width: .238, turn: 0, tall: .44, shade: 1.291 },
   'vurtsikas-kana': { width: .262, turn: 0, tall: .24, shade: 1.292 },
-  /* These two are beside the menu only. */
-  'dim-sum-hirv': { width: .150, turn: 0, tall: .16, shade: 1.579 },
+  /* These are beside the menu only. */
+  tuunikalasalsa: { width: .170, turn: 0, tall: .16, shade: 1.510 },
+  kaheksajalg: { width: .230, turn: 0, tall: .44, shade: 1.291 },
   supp: { width: .180, turn: 0, tall: .46, shade: 1.291 },
-  searibi: { width: .262, turn: 0, tall: .24, shade: 1.292 },
 };

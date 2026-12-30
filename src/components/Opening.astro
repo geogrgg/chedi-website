@@ -1,21 +1,18 @@
 ---
-/** The dining room in the evening. Three real layers, near blossoms, table and room, so that walking towards the table feels like walking. */
+/** The dining room in the evening, one photograph. The guest walks up to the cherry tree, through its blossoms, and looks down on the table on the other side. */
 import sharp from 'sharp'; import { Picture } from 'astro:assets'; import Art from './Art.astro'; import Book from './Book.astro'; import Table from './Table.astro';
-import roomWide from '../assets/scene/room-wide.jpg'; import roomTall from '../assets/scene/room-tall.jpg'; import setWide from '../assets/scene/set-wide.png'; import setTall from '../assets/scene/set-tall.png'; import near from '../assets/scene/near.png';
-import { copy } from '../data/copy'; import { paths, type Lang } from '../data/site';
-const { lang } = Astro.props as { lang: Lang }; const t = copy[lang];
+import wide from '../assets/scene/hero-wide.jpg'; import tall from '../assets/scene/hero-tall.jpg'; import near from '../assets/scene/near.png'; import one from '../assets/scene/oied-1.png'; import two from '../assets/scene/oied-2.png';
+import { copy } from '../data/copy'; import { table } from '../data/menu'; import { paths, type Lang } from '../data/site'; import { ENTER, REST, STEP } from '../data/walk';
+const { lang } = Astro.props as { lang: Lang }; const t = copy[lang]; const N = table.length;
 /* A few hundred bytes of the same picture stand in for it until it arrives. */
 const tiny = async (f: string, w: number) => `data:image/webp;base64,${(await sharp(`src/assets/scene/${f}`).resize(w).webp({ quality: 34 }).toBuffer()).toString('base64')}`;
-const z = { sizesWide: 'max(100vw, 136vh)', sizesTall: 'max(100vw, 47vh)' }; /* The table comes twice as close, so it is fetched larger. */ const close = { sizesWide: 'max(180vw, 240vh)', sizesTall: 'max(150vw, 70vh)' };
+/* The boughs the guest walks through: where each one starts, where it goes, how large it is, and when. */
+const boughs = [[62, 26, 60, -34, 0, .10, .62, 0], [30, 40, -70, -16, 150, .18, .70, 1], [70, 62, 66, 40, 60, .24, .76, 1], [40, 20, -34, -60, 205, .28, .80, 0], [54, 74, -16, 70, 100, .32, .84, 1], [24, 66, -74, 34, 260, .22, .74, 0]] as const;
 ---
-<section class="walk" id="algus" data-walk data-spot aria-label={t.hero.name}>
-  <div class="stage">
+<section class="walk" id="algus" data-walk data-spot aria-label={t.hero.name} style={`--turns:${ENTER + (N - 1) * STEP + REST}`}>
+  <div class="stage" data-stage>
     <div class="view">
-      <div class="frame" data-frame style={`--lw:url(${await tiny('room-wide.jpg', 36)});--lt:url(${await tiny('room-tall.jpg', 20)})`}>
-        <div class="room" data-room><Art wide={roomWide} tall={roomTall} alt={t.hero.alt} {...z} first /></div>
-        <div class="set" data-set><div class="top"><Art wide={setWide} tall={setTall} alt="" {...close} quality={58} first /></div><div class="glass" data-glass><Art wide={setWide} tall={setTall} alt="" {...close} quality={58} first /></div></div>
-      </div>
-      <div class="air" data-petals="opening" aria-hidden="true"></div>
+      <div class="frame" data-frame style={`--lw:url(${await tiny('hero-wide.jpg', 36)});--lt:url(${await tiny('hero-tall.jpg', 20)})`}><div class="room" data-room><Art wide={wide} tall={tall} alt={t.hero.alt} sizesWide="max(130vw, 176vh)" sizesTall="max(100vw, 47vh)" first /></div></div>
       <div class="near" data-near aria-hidden="true"><Picture src={near} formats={['avif']} fallbackFormat="webp" quality={48} widths={[320, 560, 900]} sizes="(max-width: 700px) 62vw, 34vw" alt="" decoding="async" /></div>
       <div class="hero" data-hero>
         <h1><span class="logo" role="img" aria-label={t.hero.brand}></span></h1><p>{t.hero.line}</p>
@@ -24,24 +21,25 @@ const z = { sizesWide: 'max(100vw, 136vh)', sizesTall: 'max(100vw, 47vh)' }; /* 
       <a class="down" href="#laud" data-down>{t.hero.table}<svg viewBox="0 0 14 30" aria-hidden="true"><path d="M7 1v27M1.500 22.500 7 28l5.500-5.500"/></svg></a>
     </div>
     <Table lang={lang} />
+    <div class="pass" data-pass aria-hidden="true">{boughs.map(([x, y, dx, dy, r, a, b, s]) => <i data-bough={[x, y, dx, dy, r, a, b].join(' ')}><Picture src={s ? one : two} formats={['avif']} fallbackFormat="webp" quality={44} widths={[340, 640]} sizes="(max-width: 700px) 340px, 640px" alt="" loading="lazy" fetchpriority="low" decoding="async" /></i>)}</div>
   </div>
 </section>
 <style>
   .walk{position:relative;background:var(--night)}.view{position:relative;height:calc(100*var(--s));min-height:480px;overflow:hidden;overflow:clip}
   .frame{--fw:max(100vw,calc(136*var(--s)));--fh:calc(var(--fw)/1.26650);--v:.6777;--ty:calc(66*var(--s));position:absolute;left:calc(50% - var(--fw)/2);top:calc(var(--ty) - var(--v)*var(--fh));width:var(--fw);height:var(--fh);background:var(--lw) 0 0/100% 100%}
-  .room,.set{position:absolute;inset:0;will-change:transform}.frame :global(img){width:100%;height:100%;will-change:transform}
-  /* What stands taller than the table, glasses and napkins, is a layer of its own: it leaves just before the top begins to turn */
-  .top,.glass{position:absolute;inset:0}.set{--cut:64.300%;--e:radial-gradient(18.210% 8.790% at 52.280% 67.770%,#000 99.300%,transparent)}.top{-webkit-mask:linear-gradient(90deg,transparent calc(var(--cut) - 2.600%),#000 calc(var(--cut) + .800%)),linear-gradient(transparent 67.770%,#000 0),var(--e);mask:linear-gradient(90deg,transparent calc(var(--cut) - 2.600%),#000 calc(var(--cut) + .800%)),linear-gradient(transparent 67.770%,#000 0),var(--e)}
-  .air{position:absolute;inset:0;pointer-events:none}.near{position:absolute;right:-4vw;bottom:calc(-9*var(--s));width:clamp(300px,31vw,620px);will-change:transform;transform-origin:70% 70%}.near :global(img){width:100%;height:auto}
+  .room{position:absolute;inset:0;will-change:transform}.frame :global(img){width:100%;height:100%}
+  .near{position:absolute;right:-4vw;bottom:calc(-9*var(--s));width:clamp(300px,31vw,620px);will-change:transform;transform-origin:70% 70%}.near :global(img){width:100%;height:auto}
   .hero{position:absolute;left:var(--gut);top:calc(var(--bar) + clamp(8px,calc(3.400*var(--s)),44px));width:min(420px,34vw)}.hero .logo{width:clamp(150px,min(17vw,calc(29*var(--s))),268px)}.hero p{font:400 clamp(24px,2.050vw,32px)/1.220 var(--title);margin:clamp(18px,calc(3.200*var(--s)),34px) 0 clamp(14px,calc(2.600*var(--s)),28px);max-width:12.5em;text-wrap:balance}
-  .down{position:absolute;left:var(--gut);bottom:26px;display:flex;align-items:center;gap:14px;padding:12px 0;font-size:15px;font-weight:500;text-decoration:none;color:var(--soft)}.down svg{width:12px;height:26px;fill:none;stroke:currentColor;stroke-width:1.300;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--out)}@media(hover:hover){.down:hover{color:var(--bone)}.down:hover svg{transform:translateY(4px)}}@media(max-height:620px){.down{display:none}}
-  @media(max-aspect-ratio:1/1){.down{display:none}.frame{--fw:max(100vw,calc(47*var(--s)));--fh:calc(var(--fw)/.46230);--v:.6995;--ty:calc(63.500*var(--s));background-image:var(--lt)}.set{--cut:62.900%;--e:radial-gradient(29.520% 5.200% at 43.450% 69.950%,#000 99.300%,transparent)}.top{-webkit-mask:linear-gradient(90deg,transparent calc(var(--cut) - 2.600%),#000 calc(var(--cut) + .800%)),linear-gradient(transparent 69.950%,#000 0),var(--e);mask:linear-gradient(90deg,transparent calc(var(--cut) - 2.600%),#000 calc(var(--cut) + .800%)),linear-gradient(transparent 69.950%,#000 0),var(--e)}.near{width:min(58vw,420px);right:-12vw;bottom:calc(8*var(--s));-webkit-mask:linear-gradient(#000 52%,transparent 92%);mask:linear-gradient(#000 52%,transparent 92%)}
-    .hero{left:20px;right:20px;top:calc(var(--bar) + 6px);bottom:max(18px,env(safe-area-inset-bottom));width:auto;display:flex;flex-direction:column}.hero .logo{width:clamp(104px,min(31vw,calc(18*var(--s))),210px)}.hero p{margin:auto 0 8px;font-size:clamp(21px,5.700vw,34px);max-width:15em}.hero::before{content:"";position:absolute;z-index:-1;inset:62% -20px -40px;background:linear-gradient(transparent,rgba(13,11,11,.72) 46%,var(--night) 82%)}}
+  .down{position:absolute;left:var(--gut);bottom:calc(var(--low) + 26px);display:flex;align-items:center;gap:14px;padding:12px 0;font-size:15px;font-weight:500;text-decoration:none;color:var(--soft)}.down svg{width:12px;height:26px;fill:none;stroke:currentColor;stroke-width:1.300;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--out)}@media(hover:hover){.down:hover{color:var(--bone)}.down:hover svg{transform:translateY(4px)}}@media(max-height:620px){.down{display:none}}
+  .pass{display:none;position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;overflow:clip}.pass i{position:absolute;left:0;top:0;width:min(560px,86vw);margin:-22% 0 0 max(-280px,-43vw);visibility:hidden;will-change:transform,opacity}.pass :global(img){width:100%;height:auto}
   .view::before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:calc(var(--bar)*2.400);background:linear-gradient(rgba(13,11,11,.86),rgba(13,11,11,.60) 38%,transparent);pointer-events:none}
+  /* On a phone the words stand below the table and always above the browser's own bar, whichever browser it is */
+  @media(max-aspect-ratio:1/1){.down{display:none}.frame{--fw:max(100vw,calc(47*var(--s)));--fh:calc(var(--fw)/.46230);--v:.6995;--ty:calc(57*var(--s));background-image:var(--lt)}.near{width:min(58vw,420px);right:-14vw;bottom:calc(var(--low) + 15*var(--s));-webkit-mask:linear-gradient(#000 52%,transparent 92%);mask:linear-gradient(#000 52%,transparent 92%)}
+    .hero{left:20px;right:20px;top:calc(var(--bar) + 6px);bottom:calc(var(--low) + max(34px,env(safe-area-inset-bottom) + 14px));width:auto;display:flex;flex-direction:column}.hero .logo{width:clamp(104px,min(31vw,calc(18*var(--s))),210px)}.hero p{margin:auto 0 10px;font-size:clamp(23px,6.500vw,36px);line-height:1.180;max-width:15em}.hero::before{content:"";position:absolute;z-index:-1;inset:56% -20px calc(-60px - var(--low));background:linear-gradient(transparent,rgba(13,11,11,.76) 34%,var(--night) 62%)}}
   @media(max-height:500px) and (min-aspect-ratio:1/1){.hero{top:calc(var(--bar) - 8px)}.hero .logo{width:104px}.hero p{font-size:20px;margin:10px 0 6px}.hero :global(.btn){min-height:46px}}
-  /* The room and the table share one screen; the way between them is this section's height */
-  :global(.moves) .walk{height:calc(calc(100*var(--l)) + calc(132*var(--s)))}:global(.moves) .stage{position:sticky;top:0;height:calc(100*var(--l));overflow:hidden;overflow:clip;background:var(--night)}:global(.moves) .view{position:static;height:auto;min-height:0;overflow:visible}
-  :global(.moves) .stage :global([data-table]){z-index:2}:global(.moves) .air{z-index:3}:global(.moves) .near{z-index:4}:global(.moves) :is(.hero,.down){z-index:5}
+  /* The room, the blossoms and the table share one screen; the way through them and one full turn of the table is this section's height */
+  :global(.moves) .walk{height:calc(100*var(--l) + var(--turns)*var(--s))}:global(.moves) .stage{position:sticky;top:0;height:calc(100*var(--l));overflow:hidden;overflow:clip;background:var(--night)}:global(.moves) .view{position:static;height:auto;min-height:0;overflow:visible}:global(.moves) .stage:global(.near-by) .pass{display:block}
+  :global(.moves) .stage :global([data-table]){z-index:2}:global(.moves) .near{z-index:4}:global(.moves) :is(.hero,.down){z-index:5}
   /* The first evening light: once, on the first visit, while everything can already be used */
   :global(.first) .stage::after{content:"";position:absolute;z-index:6;inset:0;pointer-events:none;background:radial-gradient(70% 60% at 52% 66%,rgba(13,11,11,.30),rgba(13,11,11,.86));animation:lamp .62s .06s var(--out) both}@keyframes lamp{to{opacity:0}}
   :global(.first) :is(.hero .logo,.hero p){animation:settle .56s .24s var(--out) both}:global(.first) .hero p{animation-delay:.32s}@keyframes settle{from{opacity:0;transform:translateY(8px)}}

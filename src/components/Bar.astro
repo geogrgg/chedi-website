@@ -36,5 +36,6 @@ const links = [['menu', paths.menu[lang]], ['restaurant', `${home}#restoran`], [
   .panel nav{display:grid}.panel nav a{font:400 clamp(38px,min(12.500vw,calc(8.600*var(--s))),64px)/1.240 var(--title);text-decoration:none;padding:4px 0}.panel nav a[aria-current]{text-decoration:underline;text-decoration-color:#b0414b;text-underline-offset:.16em}
   .low{display:grid;gap:12px}.low [data-status]{color:var(--soft)}.low [data-status]:empty{display:none}.low p a{display:inline-block;padding:10px 0}
   .panel[open] .in{animation:come .28s var(--out)}@keyframes come{from{opacity:0}}.panel[open] nav a{animation:slide .42s calc(.05s + var(--i)*.04s) var(--out) both}@keyframes slide{from{opacity:0;transform:translateX(-18px)}}
-  @media(max-width:1080px){.bar{gap:10px;padding:0 max(14px,min(var(--gut),40px))}.bar nav,.lang{display:none}.burger{display:block}.word{display:none}.sound{width:44px;justify-content:center}.mark .logo{height:48px}}
+  @media(max-width:1080px){.bar{gap:10px;padding:0 max(14px,min(var(--gut),40px))}.bar nav,.lang{display:none}.burger{display:block}.word{display:none}.sound{min-width:44px;justify-content:center}:global(.moves:not(.past)) .home .word{display:inline}.mark .logo{height:48px}}
+  @media(max-width:350px){.bar{gap:4px}.bar :global(.btn){padding:0 12px;font-size:13.500px}.burger{flex:none}}
 </style>
